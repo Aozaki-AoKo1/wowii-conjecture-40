@@ -1,0 +1,1556 @@
+% Version 1.0.0.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tabularx}
+\usepackage[a4paper,margin=27mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\hypersetup{unicode=true,pdfauthor={Mio, Yu Zhang, GPT-6.2Astra (AI), Gemini Neon (AI)},pdftitle={Induced forests and path covers in bounded-degree graphs},pdfsubject={Written on the Wall II, Conjecture 40 (version 1.0.0)}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\ord}{\operatorname{odd}}
+\newcommand{\al}{\alpha}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\setlength{\emergencystretch}{2.4em}
+\raggedbottom
+\pagestyle{myheadings}
+\markboth{Induced forests and path covers}{Written on the Wall II \#40 \quad $\cdot$ \quad v1.0.0}
+\title{\textbf{Induced forests and path covers in bounded-degree graphs}\\[4pt]\large Cases of Written on the Wall II, Conjecture 40}
+\author{Mio\qquad Yu Zhang\qquad GPT-6.2Astra (AI)\qquad Gemini Neon (AI)\\[4pt]
+  \small Repository:
+  \href{https://github.com/Aozaki-AoKo1/wowii-conjecture-40}{\nolinkurl{https://github.com/Aozaki-AoKo1/wowii-conjecture-40}}}
+\date{2 December 2026 \qquad Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a connected graph of order at least two, Graffiti.pc predicts
+\(2f\ge b+p+1\), where \(f,b\) are the maximum orders of an induced forest
+and an induced bipartite subgraph, and \(p\) is the vertex-disjoint path
+cover number. We prove the inequality for all subcubic graphs and all
+bipartite graphs of maximum degree four. In the latter class we prove
+\(2f\ge n+p+2\) whenever \(p\ge2\), with or without a spanning 2-factor.
+Without a spanning 2-factor even \(p=1\) is covered except for \(K_2\);
+in particular \(\ell=n-p\ge52\) or cut matching size \(m\ge3\) suffices.
+A one-vertex and induced-path lift yields the conjecture for a
+corresponding class of nonbipartite graphs. Further combinatorial
+cases include bipartite graphs of maximum degree five and girth at least
+eight, a maximum 2-matching cycle-length threshold
+\(1+\Delta(\Delta-1)/2\) for bipartite graphs of degree at most
+\(\Delta\ge3\), bipartite graphs with
+one part of maximum degree three, and bipartite graphs with feedback
+vertex number at most eight or maximum linear forest size at most
+seventeen. A two-edge-cut reduction applies to general graphs and
+yields a hereditary gluing rule. All of these proofs rely only on
+standard published graph-theoretic theorems, independently of Yu's
+cubic path bound and of computer enumeration.
+Using Yu's stated \(n/10\) bound we obtain \(p\le2n/15\) in the
+4-regular bipartite case. Together with Takazawa's Theorem 18 and the
+Schweser--Stiebitz partition theorem, Yu's bound yields the conjecture for 5-regular
+bipartite graphs when \(20\nmid n\), as well as at order 20. The general
+case of feedback vertex number at most five uses Ozols's published
+order-eleven computation. Arbitrary bipartite graphs and general graphs
+remain open.
+\end{abstract}
+
+\section{Statement, notation and dependencies}\label{sec:intro}
+Graphs are finite, undirected and simple unless an auxiliary multigraph
+is specified. Throughout, a graph to which the conjecture is applied is
+connected and has order \(n\ge2\). A vertex-disjoint path cover partitions
+the vertices into simple paths, allowing singletons. Cycles may have chords
+in the ambient graph. A linear forest is a forest of maximum degree two.
+Put
+\[
+ \tau=n-f,\qquad o=n-b,\qquad \ell=n-p,\qquad
+ \rho=2f-b-p,\qquad \mu=\rho-1 .
+\]
+Thus \(\tau\) and \(o\) are the minimum sizes of a feedback vertex set and
+an odd-cycle transversal. The largest number of edges of a spanning linear
+forest is \(\ell\). The conjecture of DeLaVi\~na's catalogue
+\cite{wow} is equivalent to
+\begin{equation}\label{eq:main}
+ \rho\ge1\qquad\Longleftrightarrow\qquad \ell+o\ge2\tau+1 .
+\end{equation}
+In a bipartite graph \(b=n\); the strengthened bound is \(\rho\ge2\).
+A 2-matching here is a simple edge set with vertex degrees at most two,
+a 2-factor spans with all degrees two, and a 3-factor spans with all
+degrees three. The first may contain isolated vertices. In bipartite
+sections \(X,Y\) have orders \(a,h\), usually \(a\le h\).
+We write \(e(H)\) for edge count and \(m\) for the cut matching size in
+Sections~\ref{sec:quartic}--\ref{sec:strong}. Matching deficiency and
+feedback vertex number play different roles.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.18\linewidth}X p{.22\linewidth}@{}}
+\toprule
+Proof input & Class or reduction & Conclusion\\
+\midrule
+Combinatorial & General subcubic; one part subcubic in a bipartite graph &
+\eqref{eq:main}\\
+ & Bipartite, \(\Delta\le4\), including graphs with a 2-factor &
+\(\rho\ge1\); \(\rho\ge2\) for \(p\ge2\)\\
+ & Bipartite, \(\Delta\le4\), no 2-factor, \(G\ne K_2\)
+(including \(\ell\ge52\) or \(m\ge3\)) &
+\(\rho\ge2\) even for \(p=1\)\\
+ & Path outside a maximum induced bipartite subgraph of maximum degree four; in particular, deletion of one vertex & \eqref{eq:main}\\
+ & Bipartite, \(\Delta\le5\), girth at least eight; or cycles of a maximum 2-matching of length at least \(1+\binom{\Delta}{2}\) & \eqref{eq:main}\\
+ & Bipartite, \(\ell\le17\) or \(\tau\le8\); a nontrivial two-edge cut in a vertex-minimal counterexample & \eqref{eq:main}; cut excluded\\
+Yu's bound & 4-regular bipartite; 5-regular bipartite with \(20\nmid n\) or \(n=20\) & \(p\le2n/15\); \eqref{eq:main}\\
+Published census & General graphs with \(\tau\le5\) & \eqref{eq:main}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The combinatorial arguments in Sections~\ref{sec:general}--\ref{sec:small}
+rely on classical flow, matching, and directed path cover theorems
+\cite{hall,flow,gm}; the subcubic proof uses Alon--Mubayi--Thomas and
+Edmonds; and the strengthened degree-four proof invokes the
+Schweser--Stiebitz partition theorem, Kir\'aly's square-free min--max
+formula, and the small-part super-cyclic theorem. Each external theorem
+is stated where it is used. These proofs are independent of both Yu's
+cubic path bound and computer enumeration, while the quantitative regular
+results in Section~\ref{sec:regular} identify their additional inputs
+separately. Accompanying scripts provide executable checks on specified
+examples and finite families.
+
+Related work on Conjecture~40 includes Ozols \cite{ozols}, who gave the
+deficiency formulation, structural reductions, equality families, and an
+exhaustive verification through order eleven (used here only in
+Proposition~\ref{th:tau5}), as well as HuiyiCharlotte \cite{huiyi}, who
+formalized in Lean~4 a general bipartite 2-matching relaxation together
+with exact special cases such as \(\tau\le3\) and split-dependent girth
+conditions. The conjecture remains open for unrestricted bipartite and
+nonbipartite graphs.
+
+\section{Reduction in general graphs and the subcubic case}\label{sec:general}
+If \(p=1\), take a maximum induced bipartite subgraph of order \(b\).
+It contains an edge: a maximum such set that were independent could be
+enlarged by any outside vertex, and the connected graph itself contains
+an edge. Keep its larger colour class and one vertex of the other.
+This is a star with possible isolated vertices, so \(2f\ge b+2\).
+This observation is also recorded with the original conjecture \cite{wow}.
+
+\begin{lem}\label{th:min}
+A vertex-minimal counterexample is 2-connected. This holds in any class
+closed under taking connected induced subgraphs of order at least two.
+For each vertex \(v\), \(f(G-v)=f(G)\) and \(p(G-v)\le p(G)\).
+If \(b(G-v)=b(G)\), then \(p(G-v)=p(G)-1\) and \(\rho(G-v)=1\).
+\end{lem}
+\begin{proof}
+\(K_2\) satisfies the bound. Adding a leaf increases both \(f,b\) by one
+and \(p\) by at most one, so there is no leaf. At a cut vertex \(v\) let
+\(C_1,\ldots,C_j\) be the components of \(G-v\), each of order at least
+two, and let \(F_*,B_*,P_*\) be their sums of \(f,b,p\).
+Minimality, integrality and adjoining \(v\) as a singleton give
+\[
+ B_*+P_*+j\le2F_*\le2f(G)\le b(G)+p(G)\le B_*+P_*+2.
+\]
+Thus \(j=2\), every inequality is an equality, and \(\rho(C_i)=1\).
+For \(G_i=G[V(C_i)\cup\{v\}]\), a maximum bipartite set in \(G\)
+gives \(b(G_i)=b(C_i)+1\); a shorter cover than \(p(C_i)+1\) would
+combine with the opposite shore to contradict \(p(G)=P_*+1\).
+Applying the conjecture to \(G_i\) yields
+\(2f(G_i)\ge b(C_i)+p(C_i)+3=2f(C_i)+2\).
+The two resulting maximum forests contain \(v\); their union is an
+induced forest of size \(F_*+1\), a contradiction.
+
+For any \(v\), \(G-v\) is now connected. Both \(b\) and \(p\) there
+are at least their old values minus one. If \(f(G-v)=f(G)-1\), its
+inequality implies \eqref{eq:main} for \(G\). Thus \(f(G-v)=f(G)\).
+Comparison of the inequalities for \(G-v\) and \(G\) gives the
+remaining assertions.
+\end{proof}
+
+\begin{thm}\label{th:subcubic}
+Every connected graph of maximum degree at most three satisfies
+\eqref{eq:main}, including graphs containing odd cycles.
+\end{thm}
+\begin{proof}
+Apply Lemma~\ref{th:min} in the subcubic class. Cycles and \(K_4\) are
+traceable, so assume \(p\ge2\) and some vertex has degree three. Put
+\(e=e(G)\), and let \(s_2\) count degree-two vertices. Then
+\(2e=3n-s_2\). By Alon--Mubayi--Thomas \cite[Theorem 1.5]{amt},
+\(4\tau\le e+1\), and \(4\tau\le e\) in the bipartite case because
+every exceptional component in that theorem contains a triangle.
+In either case \(4\tau\le e+o\).
+
+Suppress the maximal paths with degree-two interiors. The cubic
+multigraph obtained is bridgeless and loopless: a bridge would give
+a bridge on its expansion, and a loop at a cubic vertex would leave
+only one edge connecting its cycle to the rest. Give each edge the
+number of suppressed vertices on it as weight. The constant vector
+\(1/3\) lies in Edmonds's perfect matching polytope \cite{edmonds}:
+its vertex sums equal one and every odd cut has odd size at least three.
+Thus a perfect matching has weight \(u_2\le s_2/3\). Its complement
+lifts to \(r_2\) disjoint cycles on \(n-u_2\) vertices. At most \(o\)
+of them are odd, so \(4r_2\le n-u_2+o\). Start with one path per cycle
+and one per remaining vertex. If \(r_2\ge2\), connectedness supplies
+a matching edge between cycles; splice them along its entire expansion.
+If \(r_2=1\), then \(u_2>0\); open the cycle at an attachment and
+append at least one suppressed vertex. In either case
+\[
+ 4(p+1)\le4r_2+4u_2\le n+3u_2+o\le n+s_2+o .
+\]
+Substitution gives \(\ell\ge e/2+1-o/4\); hence
+\(\ell+o\ge(e+o)/2+1\ge2\tau+1\).
+\end{proof}
+
+\begin{thm}\label{th:edgecut}
+A vertex-minimal counterexample has no two-edge cut whose two shores
+are connected and each contain an edge. Cut edges may share an endpoint.
+If all nontrivial connected induced subgraphs of two graphs satisfy
+\eqref{eq:main}, the same is true after joining the two graphs by at
+most two independent edges.
+\end{thm}
+\begin{proof}
+The parameters \(f,b,p,\rho\) are additive on disjoint unions; an
+isolated vertex contributes zero to \(\rho\). In a connected shore \(H\)
+with \(\rho(H)=1\), call \(v\) essential if it occurs in all maximum
+induced forests. Suppose all nontrivial components of \(H-v\) satisfy
+the conjecture. If \(H-v\) has an edge, then
+\[
+ b(H)+p(H)-1=2f(H-v)\ge b(H-v)+p(H-v)+1
+                      \ge b(H)+p(H-v).
+\]
+Since adjoining the singleton costs at most one path, equality holds
+and a minimum cover of \(H\) can use \(v\) as a singleton. If \(H-v\)
+has no edge, \(H\) is a star; a star with at least two leaves has
+\(\rho=2\), and in \(K_2\) either endpoint is available. In particular
+an essential vertex can always be an endpoint of a minimum cover.
+
+Let \(F_*,B_*,P_*\) now be the sums on the two shores. Clearly \(b\le
+B_*,p\le P_*\), and \(f\ge F_*-1\), because two extra edges between
+forests create at most one cycle. If either shore contributes at least
+two to \(\rho\), or some pair of maximum forests creates no cycle, the
+claim follows. Otherwise both contributions are one and every cut endpoint
+is essential on its shore. Take the two minimum covers admitting the ends
+of one cut edge as endpoints and splice them. Now \(p\le P_*-1\) and
+\(2f\ge B_*+P_*\), as required.
+
+For the hereditary statement apply the same proof to each crossing
+connected induced subgraph. If both joining edges survive and both
+parts are connected, the two distinct endpoints on either side imply
+that each part contains an edge. Otherwise contraction of each
+component of each part gives a tree, so all crossing edges are bridges.
+Maximum forests combine without loss; one nontrivial component
+contributes at least one to \(\rho\). If all are singletons the induced
+subgraph is itself a tree. This also permits iterated gluing.
+\end{proof}
+
+\section{The cut and the two forest bounds}\label{sec:quartic}
+Assume \(G\) is bipartite and \(\Delta(G)\le4\). The following cut
+will control both the construction of a forest and the path count.
+
+\begin{lem}\label{th:cut}
+A maximum-cardinality 2-matching \(F\) can be chosen with
+\(\Delta(G-E(F))\le2\). Put \(\nu=|E(F)|,\ d=2a-\nu,\ q=n-\nu\).
+There is a partition \(X=A\cup B,\ Y=C\cup Z\), with \(I=A\cup Z\),
+\(K=B\cup C\), such that \(G[I]\) is a matching \(M\) of size \(m\)
+and isolated vertices. Then
+\begin{equation}\label{eq:cut}
+ |I|=(n+q+m)/2,\qquad |K|=(n-q-m)/2.
+\end{equation}
+Every vertex of \(K\) has \(F\)-degree two, \(M\subseteq F\), and
+\(F\) uses no edge from \(B\) to \(C\).
+\end{lem}
+\begin{proof}
+The bipartite edge-colouring theorem gives four matchings covering
+the edges (empty colours are allowed). Start with two colours. In
+the network with capacities \(2,1,2\) on arcs from source to \(X\),
+from \(X\) to \(Y\) along graph edges, and from \(Y\) to sink,
+augment along simple residual paths. Flipping edges increases the
+two endpoint degrees and preserves internal degrees, hence preserves
+the bound on the complement. The final integral flow has value \(\nu\).
+Its cycles and paths include exactly \(q\) path components, counting
+isolated vertices. Write \(u\) for the number of vertices on those paths.
+
+A minimum cut with source side \(A\cup C\) (besides the source) has
+capacity \(2|B|+e(A,Z)+2|C|\). Minimize \(|A|+|Z|\) among such cuts.
+With \(k=|A|-|C|\), \(d=2k-m\), where \(m=e(A,Z)\). Moving a vertex
+of cross-degree at least two out of \(A\) or out of \(Z\) cannot increase
+the cut capacity and reduces the secondary objective. Thus the crossing
+edges form a matching. Counting gives \eqref{eq:cut}. Moreover
+\[
+ \sum_{x\in B}(2-d_F(x))+\sum_{y\in C}(2-d_F(y))
+       +m-e_F(A,Z)+e_F(B,C)=0 .
+\]
+Every summand is nonnegative. In particular all path ends lie in \(I\);
+a cycle crossing between \(A\cup C\) and \(B\cup Z\) uses at least two
+edges of \(M\). When \(d=0\) we use the trivial minimum cut \(A=C=\varnothing\),
+so \(I=Y,K=X,m=0\). These cut properties, except for the bound on the
+complement, work for any maximum 2-matching in a bipartite graph.
+\end{proof}
+
+Let \(J\) be the graph of the cycle components of \(F\), where adjacency
+means there is an edge of \(G\) between them. Write \(r=|J|,\ s=\al(J)\),
+and \(t_6\) for the number of these cycles of length at least six.
+Empty families have count zero. Put \(w=p-q\) and
+\(\epsilon=m\bmod 2\).
+\begin{lem}\label{th:twoforests}
+With the above choice of \(F\) and cut,
+\begin{align}
+ 2f-n-q&\ge2s+\epsilon, \label{eq:represent}\\
+ 7(2f-n-q)&\ge n-q+3m, \label{eq:random}\\
+ w&\le(r+s)/2,\qquad w\le s+t_6 . \label{eq:paths}
+\end{align}
+In particular \(7(2f-n-q)>n-q\) if \(d>0\).
+\end{lem}
+\begin{proof}
+\emph{Restoring the cut edges.} Given \(L\) distinct marks in a forest,
+delete at most \(\floor{L/2}\) vertices so that each component retains at
+most one mark. Root each tree and delete a deepest vertex whose rooted
+subtree has at least two marks. All child subtrees are now acceptable
+and at least two marks leave the part still to process. Repeat.
+For a matching between two forests apply this on the first shore to its
+marked endpoints; each surviving piece attaches by at most one edge.
+An edge with an isolated first endpoint may be set aside and restored last.
+
+\emph{Representatives.} Choose \(s\) pairwise nonadjacent \(F\)-cycles.
+Keep \(I\) in \(G-M\). Each chosen cycle has at least two candidate
+vertices in \(K\): deleting a single \(K\)-vertex of a cycle would
+otherwise leave a path of at least three vertices inside a matching.
+A candidate has at most two neighbours in \(I\) outside the chosen
+cycles, since its two factor edges are already used. Each such outside
+vertex receives at most two candidate edges, all in the complement of
+\(F\). Encode a candidate by an edge joining its outside neighbours,
+padding with distinct private dummy endpoints up to two. The resulting
+loopless multigraph has maximum degree two. Give a path component of
+\(e\) edges capacity \(e\), and a cycle (including a digon) capacity \(e-1\).
+Each capacity is at least \(e/2\). Any \(j\) chosen cycles provide at least
+\(2j\) different candidates, so Hall's theorem with capacities assigns
+one component to each cycle. Pick one of that cycle's candidates there.
+No multigraph cycle was picked in full. Subdividing the selected edges
+and dropping dummies gives a forest. Each \(I\)-vertex on a chosen
+cycle sees at most its own representative and the representatives are
+independent. Thus we have two forests on the two shores; restore \(M\)
+with the preceding deletion rule. This gives \(f\ge |I|+s-\floor{m/2}\).
+
+\emph{A random order.} Keep \(I\) in \(G-M\) and order \(K\) uniformly.
+Retain a vertex if it has no earlier direct \(K\)-neighbour and at most
+one of its \(I\)-neighbours touches an earlier \(K\)-vertex. Retained
+vertices are independent, and all but at most one of their neighbours
+are isolated when added in this order. For a vertex \(v\) let \(j\) be
+its direct \(K\)-degree, \(H_v\) its number of distinct two-step peers
+through \(I\), and \(P_v\) the number sharing exactly one such neighbour.
+These peers and the direct neighbours have opposite colours relative
+to one another. For \(T=H_v+j\) we have
+\(2H_v-P_v\le3(4-j)\), \(T\le12\), \(2T-P_v\le12-j\).
+Being earliest, or being second behind one of the \(P_v\) single peers,
+therefore gives retention probability
+\[
+ \pi_v\ge\frac1{T+1}+\frac{P_v}{T(T+1)}\ge\frac17 .
+\]
+For \(T=0\) use probability one. For \(T\le6\) use the first term;
+for \(7\le T\le12\) use \((3T-12)/(T(T+1))>1/7\).
+If \(j>0\), even \(T=6\) has \(P_v>0\), and strictness holds throughout.
+
+For \(m>0\), thin the chosen vertices to marginal probabilities \(1/7\).
+An edge \(az\in M\), \(a\in A\), needs attention only if \(a\) touches a
+retained \(C\)-vertex. There are at most three possibilities, so the
+expected number of such edges is at most \(3m/7\). Restore the matching
+at expected cost at most \(3m/14\) deletions. Thus
+\(f\ge |I|+|K|/7-3m/14\), giving \eqref{eq:random}; the unthinned
+construction suffices for \(m=0\). If \(m=0\) and \(d>0\), both
+\(A\) and \(Z\) are nonempty since \(k>0\) and \(|Z|=|B|+h-a+k\).
+Connectedness implies a \(B,C\) edge, whose endpoints have \(j>0\).
+The unthinned expectation is then strict.
+
+\emph{Path covers.} A maximal matching in \(J\) leaves at most \(s\)
+cycles. Open each matched pair at the ends of its connecting edge and
+splice it into a single path. Keeping the original \(q\) paths gives
+the first bound in \eqref{eq:paths}. On the squares alone direct every
+cross edge from its \(X\)-end to its \(Y\)-end, retaining one direction
+for opposite arcs if necessary. The independence number is at most \(s\).
+Gallai--Milgram \cite{gm} gives at most \(s\) directed paths covering
+these squares. At an intermediate square the entrance is in \(Y\)
+and exit in \(X\); any such pair are endpoints of a spanning path in
+a square. Open each remaining long cycle separately. This proves the
+second bound with another cover, without assuming that a single cover
+achieves both constructions.
+\end{proof}
+
+\begin{lem}\label{th:fourteen}
+For a connected bipartite graph of maximum degree at most four with
+\(n_j\) vertices of degree \(j\),
+\[
+ 2f-n\ge n_0+n_1+n_2/4+n_3/5+n_4/7.
+\]
+If \(2f-n=n/7\) the graph has fourteen vertices and a Hamilton cycle.
+\end{lem}
+\begin{proof}
+Order one whole part and retain all of the opposite part using the
+preceding random rule. A degree-\(j\) vertex has at most \(3j\) two-step
+walks to other vertices; writing \(T\) for the number of peers gives
+\(2T-P_v\le3j\). Degrees zero and one are always retained. For \(j=3\)
+the probability is at least \(1/5\): use the first term if \(T\le4\),
+and \((3T-9)/(T(T+1))\) for \(5\le T\le9\). For \(j=2\), use \(1/4\)
+for \(T\le3\), and \((3T-6)/(T(T+1))\ge2/7\) for \(4\le T\le6\).
+Sum the two one-sided bounds. Equality at \(n/7\) forces 4-regularity
+and in both parts forces \(T=6,\ P_v=0\) throughout. All twelve two-step
+walks then occur in pairs: vertices at distance two have exactly two
+common neighbours.
+
+In a breadth-first layering each vertex at distance \(i\) has at least
+\(i\) neighbours in the preceding layer. Indeed, for one predecessor \(v\)
+and each of its \(i-1\) predecessors \(w\), the other common neighbour
+with \(w\) is another predecessor; coincidences would give three common
+neighbours. Bipartiteness fixes the layer. Hence layer sizes are bounded
+by \(1,4,6,4,1\), by counting interlayer edges. The even order is divisible
+by seven and at most sixteen, so is fourteen. In a balanced graph on
+\(7+7\) vertices with degrees at least four, add missing cross edges.
+If an added edge \(xy\) is used by a Hamilton cycle, its removal leaves
+a spanning path \(x=x_1,y_1,\ldots,x_7,y_7=y\).
+There are at least eight incidences \(xy_i,x_i y\) among seven indices;
+a common index closes a Hamilton cycle without \(xy\) by reversing a
+path segment. Undo the additions in reverse order.
+\end{proof}
+
+\begin{thm}\label{th:quartic}
+Every connected bipartite graph with \(\Delta(G)\le4\) satisfies
+\eqref{eq:main}.
+\end{thm}
+\begin{proof}
+Failure gives \(w\ge 2f-n-q\), hence \(2s\le w\). The two path bounds
+give \(r\ge2w-s,\ t_6\ge w-s\), so
+\[
+ n-u\ge4r+2t_6\ge10w-6s\ge7w .
+\]
+For \(d>0\) this contradicts \(7w>n-q\ge n-u\). For \(d=0\)
+use the trivial cut. Unless the graph is 4-regular, some \(x\in X\)
+has degree less than four or a neighbour of degree less than four.
+It gives at most eleven two-step walks, making its probability strictly
+greater than \(1/7\) even at \(T=6\). Again \(7w>n-q\).
+In the regular case \(q=u=0\); equality throughout would require
+\(p=2f-n=n/7\). Lemma~\ref{th:fourteen} gives both \(p=1\) and \(n=14\),
+a contradiction.
+\end{proof}
+
+\paragraph{A cut boundary.}
+Take \(K_{4,2}\) on \(A,C\) and \(K_{2,4}\) on \(B,Z\), joining them
+only by \(a_i z_i,\ i=1,2,3\). The graph remains connected after one
+vertex deletion. The displayed cut bounds \(\nu\le11\); the cycle
+\(a_1c_1a_2z_2b_1z_1a_1\) and path \(a_4c_2a_3z_3b_2z_4\) attain it,
+with complementary maximum degree two. Here \(d=1,m=3\) and there is
+no \(B,C\) edge. To verify secondary minimality, take all three crossing
+edges and two internal edges at each \(b_i,c_i\). Any prescribed
+\(a_i\) can have factor degree one: use one internal edge at each \(A\)
+vertex if \(i=4\); otherwise use zero there, two at \(a_4\) and one
+at each remaining vertex. Two edges can be assigned to each column.
+Independently do the same on \(Z\). The cut saturation identity forces
+every \(a_i,z_i\) onto the indicated sides in every minimum cut.
+Keeping \(I,c_1,b_1\) gives two stars until \(M\) is restored; any two
+restored edges create a six-cycle.
+
+The bound on the complement also matters. Take two disjoint squares and
+add two \(Y\)-vertices each adjacent to all four square \(X\)-vertices.
+The two squares attain \(\nu=8\). Keeping all \(Y\) and a representative
+from each square always creates a square through the added vertices.
+
+\section{Equality and the strengthened degree-four theorem}\label{sec:strong}
+Continue to assume \(G\) connected, bipartite, \(\Delta(G)\le4\).
+All upper bounds on \(p\) below come from actual covers.
+
+\begin{lem}\label{th:partition}
+A connected loopless multigraph of maximum degree \(2k\), \(k\ge3\),
+can be partitioned into \(k\) induced forests, except possibly \(K_{2k+1}\)
+and the graph obtained by doubling each edge of \(K_{k+1}\).
+If \(G\) has no spanning 2-factor, the cut of Lemma~\ref{th:cut} satisfies
+\begin{equation}\label{eq:six}
+ 6(2f-n-q)\ge n-q+2m .
+\end{equation}
+\end{lem}
+\begin{proof}
+Apply Schweser--Stiebitz \cite[Theorem 2]{ss} with all \(k\) coordinates
+equal to two; strict 2-degeneracy in a multigraph is exactly acyclicity,
+with parallel edges forming a digon. In their hard-pair classification
+a non-cut vertex of an end block has all local coordinates two. This
+excludes type M (one nonzero coordinate) and type C (two). In type K
+the entire block is a uniformly multiplied clique, and its internal
+degree is \(2k\) at every vertex. The cut vertex cannot have an outside
+edge, so there is just one block. The multiplicity divides two, giving
+the stated exceptions. Isolated vertices cause no difficulty.
+
+On \(K\) put one edge for each two-step path through \(I\) in \(G-M\)
+and two parallel edges for each original direct edge in \(K\).
+The degree at a vertex with \(j\) direct neighbours is at most
+\(3(4-j)+2j=12-j\). A component attaining an exceptional form is
+12-regular, so \(j=0\) throughout, all four neighbours of each of its
+vertices lie in \(I\), and each of these neighbours sees four vertices
+of the component. Connectedness then forces the original graph to be
+4-regular, which has a 2-factor by bipartite edge-colouring.
+Thus we may use six forest colours. A colour class together with \(I\)
+is a forest in \(G-M\): the doubled direct edges forbid retaining both
+endpoints, and an alternating cycle would project to a multigraph
+cycle. Choose a common colour uniformly across all components. Each
+\(K\)-vertex is kept with probability \(1/6\), and each cut edge needs
+attention with probability at most \(3/6\). The expected loss is at most
+\(m/4\) by the marked-forest argument. Substitute \eqref{eq:cut}.
+\end{proof}
+
+\paragraph{Matching deficiency and slack.}
+Write \(x_J=r-2\,\mathrm{match}(J)\) for the number of vertices left by
+a maximum matching. Always \(x_J\le s\). Tutte--Berge \cite{berge} gives
+\[
+ x_J=\max_{U\subseteq V(J)} \bigl(\ord(J-U)-|U|\bigr).
+\]
+If \(x_J=s\), then \(J\) is the disjoint union of \(s\) odd cliques:
+one can take an independent vertex from each odd component, so a
+maximizer \(U\) is empty, no even component is possible and every
+component has independence number one. Any specified vertex can then
+be left uncovered. In particular a connected \(J\) with \(s\ge2\)
+has \(s-x_J\ge1\).
+
+In the two equality calculations with \(m=0\) put
+\(v_K=|K|,\ z=f-|I|,\ E_P=u-q\). Then \(\nu=2v_K\); equality in
+\eqref{eq:main} for a bipartite graph means \(w=2z-1\).
+Write the five nonnegative integer slacks as
+\[
+ i=z-s,\quad e_J=s-x_J,\quad j_P=(r+x_J)/2-w,\quad
+ l_P=t_6+s-w,\quad g_L=(n-u-4r-2t_6)/2.
+\]
+Their nonnegativity follows from \eqref{eq:represent}, maximum matching
+splicing, directed square splicing and even cycle lengths. Substitution
+in \(2v_K=E_P+4r+2t_6+2g_L\) gives the identity
+\begin{equation}\label{eq:slack}
+ 2v_K=E_P+14z-10+6i+4e_J+8j_P+2l_P+2g_L .
+\end{equation}
+
+\begin{lem}\label{th:obstacle}
+Suppose \(m=0\), equality holds in \eqref{eq:main}, and every
+2-matching with no square component has fewer than \(\nu=2v_K\) edges.
+The pairs \((z,v_K)\) with \(z=2,\ 9\le v_K\le12\), or \(z=3,\ v_K=18\),
+are impossible.
+\end{lem}
+\begin{proof}
+Kir\'aly's formula \cite[Corollaries 3--5]{kiraly} states that the
+maximum square-free 2-matching size \(\nu_0\) equals
+\[
+ \min_{U\subseteq V(G)}\bigl(2|U|+e(G-U)-c_4(G-U)\bigr),
+\]
+where \(c_4\) counts components that \emph{are} squares. Set
+\(\delta_4=\nu-\nu_0\ge1\). Among minimizers maximize \(|U|\). A vertex of
+degree at least two in a nonsquare component could be moved to \(U\)
+without increasing the objective, a contradiction. Thus \(G-U\) consists
+of \(a_0\) isolates, \(b_0\) single edges and \(c\) squares. Here \(U\)
+is nonempty by connectedness and the assumed sizes. The formula gives
+\(\nu_0=2|U|+b_0+3c\); also \(\nu\le2|U|+b_0+4c\), so \(c\ge\delta_4\).
+
+Delete one \(Y\)-vertex of each square and keep the other vertices outside
+\(U\). Each surviving \(X\)-vertex has at most one surviving neighbour
+there. On \(X\) form the multigraph of common \(Y\)-neighbours, with
+multiplicities. It is connected and has maximum degree twelve.
+The restriction to \(U\cap X\) is proper because there is a square outside.
+Each of its components with vertices has a vertex with an outside
+neighbour. Order a spanning tree from leaves towards that vertex;
+each vertex has at most eleven incident edges to earlier vertices.
+Six-colour greedily, allowing at most one earlier edge of its colour.
+Each class induces a forest. A largest class of \(U\cap X\) can thus be
+added to the retained \(Y\)-vertices. The old \(X\)-vertices are leaves
+or isolates. Choose the better of this construction and its colour reverse.
+Writing \(L=\delta_4+b_0+c\), the identities
+\(a_0+b_0+c-|U|=q+\delta_4\), \(n=2v_K+q\) give
+\begin{equation}\label{eq:barrier}
+ 2z\ge L+2\ceil{|U|/12},\qquad 2|U|=2v_K-L-2c.
+\end{equation}
+For \(z=2\), \(L\le2\). For \(z=3,v_K=18\), first \(L\le4,c\le3\),
+then \(|U|\ge13\) and \(L\le2\). Hence \(c=\delta_4=1,b_0=0\). Outside
+\(U\) are one square \(Q\) and an independent set \(I_0\) of order
+\(|U|+q\). We have \(|U|=v_K-2\). Equality in the ordinary 2-matching
+upper bound forces all four edges of \(Q\), no internal edge of \(U\),
+and two edges from each \(U\)-vertex to \(I_0\).
+
+For \(v\in U\) write \(k_v=e(v,Q)\), \(j_v=e(v,U)\), with \(e(v,S)\)
+denoting the number of neighbours of \(v\) in \(S\). Form \(T_U\) by
+counting common \(I_0\)-neighbours with multiplicity and doubling
+direct edges in \(U\). Then
+\[
+ d_{T_U}(v)\le12-j_v-3k_v,\qquad k_v\le2,\qquad \sum_{v\in U} k_v\le8 .
+\]
+A forest on \(z\) chosen vertices of \(T_U\) with total \(k_v\le2\)
+contradicts equality: take those vertices, all of \(I_0\), and three
+vertices of \(Q\), deleting a square vertex incident to at least one
+attachment if necessary. At most one attaching edge remains. This
+exceeds the allowed forest size \(|U|+q+2+z\) by one.
+
+For \(z=2\), \(7\le |U|\le10\). Call \(k_v=0\) a zero. If there are
+no zeros, at least six vertices have \(k_v=1\). Without a usable pair
+their mutual edge multiplicities are at least two, giving degree at
+least ten, against the upper bound nine. With zeros, each zero must be
+doubly adjacent to every other vertex unless a usable pair exists. This
+forces \(|U|=7\), degree twelve and \(j_v=0\) at a zero. Vertices of the
+opposite colour could only be adjacent to it by a direct edge, so \(U\)
+is monochromatic. The two possible vertices of \(Q\) then receive at
+most four attachments in total. A vertex with \(k_v=2\) sees at least
+four zeros with double edges, exceeding its degree bound six. Otherwise
+all pairs satisfy the attachment requirement; all degrees must be at
+least twelve, impossible at a vertex attached to \(Q\), which exists
+by connectedness.
+
+For \(z=3\), \(|U|=16\) and the zero set \(U_0\) has at least eight
+vertices. If two zeros are nonadjacent, at most twelve other vertices
+are doubly adjacent to either, so some third vertex completes a forest.
+Assume \(U_0\) induces a clique in the underlying simple graph. Each
+vertex has at most two direct \(U\)-neighbours, and direct edges are
+the only adjacencies of opposite colours. A mixed clique of zeros would
+therefore have order at most four. Say \(U_0\subseteq X\). A \(Y\)-vertex
+of \(U\) has \(k_v\ge1\); after its two \(I_0\)-edges it sees at most
+one zero. Among the at least seven nonadjacent-to-\(v\) zeros, some
+pair has multiplicity one: otherwise seven consume degree twelve at
+each of those vertices before their edge to an eighth zero is counted.
+Take this pair and \(v\). Finally, if \(U\subseteq X\), the total
+attachment is at most four and \(|U_0|\ge12\). Choose an attached vertex
+\(v\) and a nonadjacent zero \(w\) (its degree bound is nine).
+Each zero already has at least eleven edges in the clique. Thus at
+most one clique neighbour of \(w\) has multiplicity two, and no edge
+from \(v\) to a zero has multiplicity two. Take a zero \(w'\) joined
+simply to \(w\); the triple \(w,w',v\) is a forest of the required kind.
+\end{proof}
+
+\begin{thm}\label{th:factor}
+If \(G\) has a spanning 2-factor and \(p\ge2\), then \(2f\ge n+p+2\).
+\end{thm}
+\begin{proof}
+Use a spanning 2-factor as \(F\): now \(q=m=u=0,\ v_K=n/2\).
+Assuming equality in the ordinary bound, \(p=2z-1\ge3\).
+The cycle graph \(J\) is connected. Its maximum matching leaves
+\(x_J\le z-1\): if \(s\ge2\) use Tutte--Berge, and otherwise
+\(x_J\le1\le z-1\). Thus \(r\ge3z-1\). The random bound and the
+fourteen-vertex equality lemma give \(n\le14z-2\). If \(c\) cycles
+are squares, \(n\ge6r-2c\), so \(c\ge2z-2=p-1\) for \emph{every}
+2-factor. In particular \(\nu_0<n\).
+
+The one-part common-neighbour multigraph has maximum degree twelve.
+Lemma~\ref{th:partition} gives \(v_K\le6z\) unless it is \(K_{13}\) or
+a doubled \(K_7\). In the first case no square exists. In the second
+the graph is 4-regular of order fourteen and the Hamilton argument of
+Lemma~\ref{th:fourteen} applies. In the remaining case \eqref{eq:slack}
+gives \(2z+6i+4e_J+8j_P+2l_P+2g_L\le10\).
+If \(s\le1\), \(i\ge z-1\), so \(z=2\). Otherwise \(e_J\ge1\)
+implies \(z\le3\). If \(z=3\), equality forces \(v_K=18\).
+If \(z=2\), \(r\ge5\) gives \(n\ge20\); at \(n=20\) there are five
+squares and \(p\le s\le2\), impossible. Thus \(v_K=11\) or 12.
+Lemma~\ref{th:obstacle} excludes all remaining cases.
+\end{proof}
+
+\paragraph{Positive cut size.}
+Suppose \(G\) has no 2-factor and ordinary equality holds. From
+\eqref{eq:represent} and \eqref{eq:paths},
+\(2s\le w+1-\epsilon\) and \(n-u\ge7w-3+3\epsilon\).
+Using \eqref{eq:six} yields
+\begin{equation}\label{eq:51}
+ w+(u-q)+2m+3\epsilon\le9,\qquad
+ \ell=n-q-w\le5w+6-2m\le51 .
+\end{equation}
+Equation~\eqref{eq:random} also gives \((u-q)+3m\le10-3\epsilon\),
+ruling out \(m\ge3\). In fact \(m>0\) is impossible except for \(K_2\).
+For \(m>0\) put \(z=f-|I|\); then \(w=m+2z-1\).
+If \(K=\varnothing\), connectedness gives \(K_2\); otherwise \(z\ge1\):
+one \(K\)-vertex attaches to at most one end of each edge of \(G[I]\).
+Also \(d>0\) by our cut convention and \(q\ge1\).
+
+For \(m=1\) there is no cost to restoring a single edge between the
+two forest shores. The six-colour argument gives
+\(6(w+1)\ge\nu+5\), whereas \(2s\le w\) and \(\nu\ge n-u\ge7w\).
+Thus \(w\le1\), contradicting \(w=2z\).
+For \(m=2\), \eqref{eq:51} leaves \(w=3\) or 5.
+At \(w=3\), \(z=1,s\le2,r\ge4,t_6\ge1\); consequently
+\(\nu\ge18, |K|\ge8\). We can add two \(K\)-vertices to \(I\).
+If \(B\) or \(C\) is empty, choose a pair on the other side sharing at
+most one \(I\)-neighbour (there are at most twelve two-step walks per
+vertex). The opposite shore is isolated before restoring \(M\).
+If both are nonempty, call a vertex double-attached when it sees both
+cut endpoints on its shore. At most three per shore are double-attached.
+A \(B,C\) pair without a direct edge works unless both are double-attached:
+a cycle would have to join the two cut ends within each of the two stars.
+If no pair works, each vertex sees at most two direct neighbours and
+all other opposite vertices must be double-attached. Each shore therefore
+has at most five vertices, and hence at least three. Each vertex then has
+an opposite nonneighbour and is double-attached, giving at most six
+vertices in total, a contradiction.
+At \(w=5\), \eqref{eq:51} gives \(u=q\), so all paths are isolates.
+Here \(s\le3,r\ge7,t_6\ge2\) and \(32\le4r+2t_6\le\nu\le32\).
+Hence \(r=7,s=3\), and \(5\le(r+x_J)/2\) gives \(x_J=s\).
+There is an edge from an isolate to a cycle. Leave that cycle unmatched
+in its odd clique and join it to the isolate, saving one path beyond
+the matching cover; this contradicts \(w=5\).
+
+\begin{thm}\label{th:strong}
+For \(p\ge2\) every connected bipartite graph of maximum degree at most
+four satisfies \(2f\ge n+p+2\), whether or not it has a spanning 2-factor.
+\end{thm}
+\begin{proof}
+Theorem~\ref{th:factor} handles 2-factors. Otherwise \(q\ge1\), and
+under ordinary equality we may now assume \(m=0\).
+Then \(I\) is independent, \(v_K=\nu/2\), \(|I|=v_K+q\),
+\(z=f-|I|\ge1\) and \(w=2z-1\). In every maximum 2-matching the
+\(K\)-vertices have degree two and no \(K,K\) edge is used.
+All paths alternate, with endpoints in \(I\), hence \(E_P\) is even.
+Six forest colours give \(v_K\le6z\).
+
+If \(z=1\) and \(d>0\), \(A,Z\) are nonempty and, since \(m=0\),
+connectedness forces \(B,C\) nonempty as well. One vertex from each of
+\(B,C\) adds two stars, possibly joined at their centres, a contradiction.
+If \(z=1,d=0\), \(K=X\), \(v_K=a\le6\), \(h>a\), \(f=h+1\).
+Any pair of rows has at least two common columns, or the two rows could
+be kept with all columns. For any \(S\) of at least three rows let
+\(\Lambda(S)\) be the columns meeting at least two of them. Keeping
+\(S\), all other columns and one column of \(\Lambda(S)\) gives a
+forest; thus \(|\Lambda(S)|\ge|S|\). The incidence subgraph on
+\(S,\Lambda(S)\) is 2-connected: after deleting a column every row pair
+is still linked; after deleting a row, all surviving columns attach to
+the connected remaining rows. Kostochka--Lavrov--Luo--Zirlin
+\cite[Theorem 1.6]{kllz} give a cycle through all \(a\) rows for
+\(3\le a\le6\) under these conditions on every \(S\). For \(a=2\)
+use two common columns. Extend an opened cycle to an outside column;
+the other columns are singletons and \(p\le h-a=q\). For \(a=1\)
+the graph is a star and \(p=q\) (here \(\nu=2,\ q\ge1\)).
+This contradicts \(w=1\).
+
+For \(z\ge2\), \eqref{eq:slack} gives
+\[
+ 2z+E_P+6i+4e_J+8j_P+2l_P+2g_L\le10,\qquad
+ 7z-5\le v_K\le6z .
+\]
+For \(z\ge3\), \(i=j_P=0\). If \(e_J=0\) the cycle graph consists
+of \(z\) odd cliques. No path endpoint can touch a cycle: prescribe
+it as unmatched and splice, contradicting \(j_P=0\).
+Since \(E_P\le4\), at most one path \(I\)-vertex is internal. Let \(H\)
+be induced by all cycle vertices. Its \(z\) components have 2-factors
+and \(p(H)\ge w=2z-1>z\), so one component has cover number at least
+two. Apply Theorem~\ref{th:factor} there and Theorem~\ref{th:quartic}
+on the others to get \(2f(H)-|H|-p(H)\ge z+1\).
+A maximum forest of \(H\) can gain all \(q+E_P/2\) path \(I\)-vertices
+except possibly the internal one. Since \(n=|H|+q+E_P,\ p\le p(H)+q\),
+we get \(2f-n-p\ge z+1-2\ge2\). If \(z\ge3,e_J>0\), the displayed
+bound forces \(z=3,v_K=18\) and \(E_P=i=j_P=l_P=g_L=0,e_J=1\).
+The only other possibility is \(z=2,\ 9\le v_K\le12\).
+
+It remains to justify use of Lemma~\ref{th:obstacle}. If \(\nu_0=\nu\)
+take a maximum square-free \(F_0\); its complement need not have degree
+at most two. It saturates \(K\) and has \(q\) paths, \(r_0\) cycles, with
+\(2z-1\le r_0\le\floor{\nu/6}\le2z\).
+At \(r_0=2z-1\), simply opening all cycles is optimal. No two cycles
+are adjacent and no path endpoint sees a cycle. The only outside
+\(I\)-neighbours of cycle candidates on the \(K\)-side are internal
+path vertices already using two edges. Thus the degree-two candidate
+multigraph and Hall selection of Lemma~\ref{th:twoforests} apply, with
+at least three candidates on each cycle. They give \(r_0>z\)
+representatives. At \(r_0=2z\), all cycles are hexagons and all paths
+are isolates. Contract them to vertices. Two independent component
+edges allow two splices, impossible; a connected simple graph on at
+least five vertices with matching number one is a star. With a central
+cycle, all leaf cycles avoid isolates and each outside \(I\)-neighbour
+of their candidates lies on the central cycle; Hall gives \(r_0-1\)
+representatives. With a central isolate, one arbitrary representative
+per leaf cycle gives stars meeting only at the centre. Both bounds
+exceed \(z\). Therefore \(\nu_0<\nu\) and Lemma~\ref{th:obstacle}
+finishes the proof.
+\end{proof}
+
+\begin{cor}\label{th:lift}
+In the degree-four bipartite class without a spanning 2-factor,
+\(\rho\ge2\) also for \(p=1\), apart from \(K_2\). In particular the
+thresholds \(\ell\ge52\) and \(m\ge3\) suffice. A connected nonbipartite
+graph satisfies \eqref{eq:main} if some maximum induced bipartite
+subgraph \(H\) has maximum degree at most four and its complement in
+the vertex set admits a spanning path. This includes deletion of one
+vertex, even when the resulting bipartite graph is disconnected.
+\end{cor}
+\begin{proof}
+First consider connected bipartite \(H\) with \(2f(H)=|H|+2\).
+Keeping the larger part and one opposite vertex shows its two parts
+have equal size \(a\), with \(f=a+1\). Lemma~\ref{th:fourteen}
+gives \(a\le7\). At \(a=7\) its equality case gives a Hamilton cycle;
+at \(a=2\) all four edges are needed or the entire graph is a forest.
+For \(3\le a\le6\) the pair and super-neighbourhood argument in
+Theorem~\ref{th:strong} gives a cycle through every row, hence a
+Hamilton cycle. At \(a=1\) the graph is \(K_2\). This proves the first
+assertion by Theorem~\ref{th:strong} and also shows that every vertex of a
+connected tight traceable \(H\) can be a minimum-cover endpoint.
+
+Now \(b(G)=|H|\) and each vertex outside \(H\) sees \(H\) by maximality.
+At least one component of \(H\) has an edge. If \(\rho(H)\ge2\), use
+\(p(G)\le p(H)+1,\ f(G)\ge f(H)\). Otherwise exactly one component
+is nontrivial, with \(\rho=1\), and Theorem~\ref{th:strong} gives \(p=1\)
+there. Its order and forest number satisfy the equality just analysed.
+Every vertex of \(H\), including an isolate, can therefore be an endpoint
+in a minimum cover. Attach the outside path at one of its ends, giving
+\(p(G)\le p(H)\). Deleting a vertex to make a nonbipartite graph bipartite
+always gives a maximum induced bipartite subgraph.
+\end{proof}
+
+\section{Bipartite graphs beyond the degree-four bound}\label{sec:beyond}
+\begin{thm}\label{th:long}
+Fix an integer \(\Delta\ge3\) bounding the maximum degree. If some
+maximum 2-matching has every cycle component of length at least
+\(b_* = 1+\Delta(\Delta-1)/2\), the bipartite graph satisfies
+\eqref{eq:main}.
+\end{thm}
+\begin{proof}
+Use the minimum cut for this matching as in Lemma~\ref{th:cut}, without
+a complementary degree restriction, and the random-order rule in
+Lemma~\ref{th:twoforests}. Write \(L_* = b_*-1\).
+Then \(2T-P_v\le(\Delta-j)(\Delta-1)+2j\le2L_*,\ T\le2L_*\).
+If \(T\le L_*\), being earliest has probability at least \(1/b_*\).
+Otherwise the earlier lower bound is at least
+\((3T-2L_*)/[T(T+1)]\ge1/b_*\), since
+\((T-L_*)(T-2L_*-2)\le0\). Thin to this marginal. Each marked edge
+needs attention with probability at most \((\Delta-1)/b_*\). The
+marked-forest lemma and \eqref{eq:cut} now give
+\[
+ b_*(2f-n-q)\ge \nu+(b_*-\Delta)m.
+\]
+As \(p\le q+r\), the strict inequality \(b_*r<\nu+(b_*-\Delta)m\)
+suffices. Here \(b_*r\le n-u\le\nu\). Equality through \(\nu\) forces
+each path to be a singleton. If there are two or more components,
+connectedness supplies a splice since any specified vertex on an isolate
+or a cycle is available as an endpoint. Thus \(p\le q+r-1\). With one
+component the graph is traceable. For \(\Delta=5\), parity makes the
+cycle length condition at least twelve.
+\end{proof}
+
+\begin{thm}\label{th:girth}
+Every connected bipartite graph of maximum degree at most five and
+girth at least eight satisfies \eqref{eq:main}. More generally one may
+assume the graph is square-free and some maximum 2-matching with
+complementary maximum degree at most three has all its cycles of length
+at least eight. Forests have infinite girth.
+\end{thm}
+\begin{proof}
+In the girth-eight case obtain a compatible maximum 2-matching by two
+colours of a five-edge-colouring followed by augmentation. Keep the
+same minimum cut. At a \(K\)-vertex \(v\), the groups of two-step peers
+through different \(I\)-neighbours are disjoint (no square) and avoid
+the \(j\) direct neighbours. Since two edges at \(v\) go to \(I\) in
+\(F\), \(j\le3\). Pad to \(5-j\) groups of four by distinct dummy points.
+The random-order rule accepts \(v\) if all earlier peers occur in just
+one permitted group and no direct neighbour is earlier. Allowing
+one specified group gives probability \(1/[1+j+4(4-j)]\) after
+padding; intersections of two such events require \(v\) earliest.
+Thus its probability is at least
+\[
+ Q_j=\frac{5-j}{1+j+4(4-j)}-\frac{4-j}{1+j+4(5-j)}.
+\]
+For \(j=0,1,2,3\) the values are \(37/357,5/42,23/165,1/6\), all
+greater than \(1/10\). If \(m=0\), \(K\ne\varnothing\) and the unthinned
+expectation gives \(10(2f-n-q)>\nu\).
+For \(m>0\) thin to \(1/10\); at most four neighbours at each \(A\)-end
+put its cut edge at risk, for an expected deletion cost of at most \(m/5\).
+Hence \(10(2f-n-q)\ge\nu+5m\).
+
+Take a maximum independent family of cycles in \(J\) and discard the
+crossing ones, leaving \(s_0\ge s-m/2\). Every remaining cycle has
+at least four \(K\)-candidates. Choose one uniformly on each and order
+the cycles uniformly and independently of these choices. Discard the
+representative \(v\) if two distinct outside \(I\)-neighbours of \(v\)
+already see earlier candidates. There are at most three outside
+neighbours. At such a neighbour at most two other candidates are
+incident, by complementary degree three. The same candidate cannot
+witness two neighbours since \(G\) has no square. There are at most
+\(\binom32\,2^2=12\) witness pairs. Distinct candidates on the same
+cycle cannot both be chosen. On two different cycles their selection
+and precedence have probability at most \(1/(4^2\cdot3)\).
+The expected number retained is at least \(3s_0/4\). They give two
+forests with \(I\), as in Lemma~\ref{th:twoforests}. Restoring \(M\)
+costs at most \(\floor{m/2}\), so \(2f-n-q\ge3s_0/2\).
+
+At a counterexample \(w\ge2f-n-q\); matching splicing gives
+\(s\ge2w-r\), and \(8r\le\nu\le10w-5m\), strictly on the right
+if \(m=0\). Thus \(s_0\ge3w/4+m/8\), giving
+\(w\ge9w/8+3m/16\), impossible for \(m>0\). For \(m=0\) the inequality
+is strict and also impossible. Here \(w\ge0\) because a linear forest
+is a 2-matching.
+\end{proof}
+
+\begin{thm}\label{th:oneside}
+If one part of a connected bipartite graph has maximum degree at most
+three, then \(\ell\ge2\tau+1\), independently of the degrees in the
+other part.
+\end{thm}
+\begin{proof}
+Let \(Y\) be the bounded part. Choose an inclusion-minimal feedback set
+\(S\subseteq X\); put \(t_S=|S|, X_0=X-S,\ U=N(X_0), W=Y-U\).
+A tree is immediate. Each \(s'\in S\) has two distinct neighbours in
+\(U\) on a cycle restored by adding \(s'\) to \(G-S\). Select two edges
+from each \(s'\) into \(U\), minimizing the number of cycles. The resulting
+graph \(D_S\) is a union of paths, cycles and isolates, since each
+\(U\)-vertex sees at most two vertices of \(S\). A selected cycle
+vertex \(s'\in S\) has exactly its two cycle neighbours in \(U\).
+Otherwise an unselected edge to a third \(U\)-vertex of selected degree
+at most one replaces a cycle edge and reduces the cycle count.
+
+Match selected cycles to distinct adjacent vertices of \(X_0\cup W\)
+as far as possible. Let \(\delta_M\) be the number unmatched.
+A matched cycle can be opened at the attachment and extended to its
+assigned vertex, preserving its edge count; open each unmatched cycle.
+Thus \(\ell\ge2t_S-\delta_M\). If \(\delta_M>0\), the deficiency
+form of Hall's theorem gives a subfamily \(\mathcal Q\) with
+\(|\mathcal Q|-|N(\mathcal Q)|=\delta_M\). Return to \(G-S\) all
+\(S\)-vertices of these cycles, delete \(N(\mathcal Q)\), and delete
+one \(S\)-vertex on each such cycle. The cycles then have no exits:
+their \(S\)-vertices have only their two cycle neighbours in \(U\),
+their \(W\)-neighbours were deleted, and their \(U\)-vertices have
+used both \(S\)-slots and lost all \(X_0\)-neighbours. Each restored
+cycle has been broken. At least \(2|\mathcal Q|\) vertices were
+returned, giving \(\tau\le t_S-\delta_M\). Moreover the newly opened
+\(U\)-end of an unmatched cycle can attach to an \(X_0\)-neighbour
+which is an isolate or an endpoint of another path. Thus
+\(\ell\ge2t_S-\delta_M+1\ge2\tau+2\).
+
+If all cycles are matched and \(\tau<t_S\), the previous \(2t_S\)
+edges suffice. Assume \(\tau=t_S\). If any \(u'\in U\) originally
+has selected degree at most one, its path is unmodified and one may
+attach it to an \(X_0\)-neighbour on a different component. Otherwise
+all \(U\)-degrees are two, \(|U|=t_S\), and all of \(S\cup U\) is
+covered by cycles. If \(W=\varnothing\), deletion of all but one
+\(Y\)-vertex gives \(\tau\le t_S-1\). Otherwise choose an edge
+from \(W\) to a cycle and use a matching saturating the cycles in
+which some cycle attaches to \(W\) (replace its assignment if needed).
+At its attaching \(S\)-vertex remove an edge to \(u'\in U\); after
+attaching to \(W\), the free end \(u'\) can attach to an \(X_0\)-neighbour
+on a different component. This gives \(2t_S+1\) edges.
+\end{proof}
+
+\paragraph{Degree at most two on one side.}
+If \(p\ge2\) and \(\Delta(Y)\le2\), then \(\ell\ge2\tau+2\).
+A minimum feedback set may be taken in \(X\): replace a chosen
+\(Y\)-vertex by any neighbour, which hits every cycle through it.
+The chosen pairs at \(s'\in S\) above are disjoint 2-edge stars since
+each chosen \(U\)-vertex already sees \(X_0\). If \(|X_0|\ge2\),
+extend at two distinct \(X_0\)-vertices by one edge each. If these
+two edges meet at the same \(Y\)-vertex its degree is exhausted and
+it was unused. Otherwise the new distinct \(X_0\)-vertices are leaves,
+so no cycle forms. For \(|X_0|=1,\ \tau=a-1\). Every row pair must
+have at least two common columns or all columns and that pair give
+a larger forest. For \(a\ge3\) cyclically order rows and use one
+common column per consecutive pair: different pairs use different
+columns by the degree bound. There is a spare column; open the cycle
+at a neighbour to obtain \(2a\) edges. For \(a=2\) use a square and
+a spare column, since the square alone has \(p=1\).
+For \(a=1\) a star with \(p\ge2\) has a two-edge path.
+
+\section{Small feedback sets and small linear forests}\label{sec:small}
+\begin{lem}\label{th:order}
+In a vertex-minimal general counterexample (also with a fixed hereditary
+upper bound on \(\tau\) or on \(\ell\)),
+\[
+ n\le(3\ell-o)/2\le3\tau-2o .
+\]
+In a vertex-minimal bipartite counterexample, \(n\le\floor{(3\ell-4)/2}\).
+Within the bipartite class with a fixed upper bound on \(\ell\), maximize
+the number of edges after minimizing the order. Then every vertex has
+a nonneighbour across the bipartition and every such nonedge \(xy\)
+satisfies \(d(x)+d(y)\le\floor{(\ell+2)/2}\).
+\end{lem}
+\begin{proof}
+Use Lemma~\ref{th:min}. Among minimum covers minimize singletons. All
+neighbours of a singleton must be middle vertices of three-vertex paths:
+an endpoint joins immediately, and on a longer path cut the edge towards
+its longer side and attach the singleton, decreasing the singleton count.
+Exchange the singleton with either endpoint of a three-vertex path
+through its middle. Starting at all original singletons, record each
+reachable middle in \(W_0\) and both original endpoints in \(A_0\),
+which includes the original singletons. Each such endpoint is realizable
+as a singleton by following its first-discovery chain of exchanges.
+Previously visited triples keep their centres, and unvisited triples
+remain unchanged. Thus all neighbours of \(A_0\) belong to \(W_0\).
+Writing \(R=G-(A_0\cup W_0)\), the original cover gives
+\(\ell=2|W_0|+\ell(R)\), since its restriction to \(R\) is optimal.
+If there was a singleton, \(W_0\ne\varnothing\). Deleting a vertex
+of \(W_0\) then loses at least two linear-forest edges, contradicting
+\(p(G-v)\le p(G)\). We may use a minimum cover without singletons.
+
+Its \(2p\) endpoints induce only a matching and isolates. Thus
+\(f\ge2p\); combine \(2f\le n-o+p\) with \(\ell+o\le2\tau\) to
+obtain the general order bound. In a bipartite graph one internal
+vertex may be added to all ends since it sees at most one end of
+any matching edge. Some internal vertex exists by connectedness and
+\(p\ge2\). Hence \(n\ge3p+2\), and some cover path has order at least
+four. We claim \(f\ge2p+2\). If such a path has nonadjacent ends, add
+two consecutive internal vertices to the endpoints. A cycle would have
+to use an endpoint-matching edge from another path, with its two ends
+adjacent to the two added vertices. Splice that entire path in place
+of their edge, contradicting minimality. If a path closes to a cycle
+of length at least six, take three of one colour and one of the other
+on it. Every vertex on this path can be made an endpoint and so sees
+no endpoints of other paths. Otherwise the long paths close to squares.
+With two squares take three vertices on each and the ends elsewhere.
+With just one, another path has an interior vertex \(v\), or all components
+could be opened at any vertex and joined. Add \(v\) to the other endpoints
+and choose three square vertices adjacent to \(v\) at most once (it sees
+at most one colour of the square). These give the claim and then the
+bipartite order bound.
+
+If \(x\in X\) is adjacent to all \(Y\), a minimum cover of \(G-x\)
+uses \(p-1\) or \(p\) paths. In the former case there can be no endpoint
+in \(Y\), giving \(a-1-h=p-1\). In the latter at most one path has a
+\(Y\)-endpoint, since \(x\) could join two such paths. Thus
+\(a-1-h\ge p-2\). In either case \(a-h\ge p-1\), and \(f\ge a+1\)
+proves the conjecture, a contradiction. Reverse colours if needed.
+
+Adding a cross nonedge must reduce \(p\) by exactly one. If it did
+not, \(\ell\) would stay in the same class, \(b=n\) and \(f\) could
+only decrease, contradicting edge maximality. Cut this new edge in
+the improved cover: \(x,y\) are ends of distinct paths of an optimal
+old cover. In a third path of \(k\) vertices their neighbours are
+internal, disjoint and never consecutive: consecutive neighbours of
+different ends allow splitting this path and joining to the two ends,
+saving one path. Thus the contribution is at most \(\floor{(k-1)/2}\).
+On the path starting at \(x=v_1\), every pair \(v_{2i-1},v_{2i}\)
+contributes at most one (rotate the prefix via \(xv_{2i}\) and join
+\(v_{2i-1}\) to \(y\)). An unpaired last vertex cannot join \(y\).
+So the contribution is at most \(\floor{k/2}\); the \(y\)-path has
+the same bound. Summing these bounds yields the claimed degree sum.
+This last argument only requires that adding each nonedge improves \(p\).
+\end{proof}
+
+\begin{thm}\label{th:tau8}
+All connected bipartite graphs with \(\ell\le17\), and all such graphs
+with \(\tau\le8\), satisfy \eqref{eq:main}.
+\end{thm}
+\begin{proof}
+Assume a counterexample and minimize order, then maximize edges, under
+the hereditary bound \(\ell\le17\); its actual \(\ell\) is used below.
+Set \(C_*=\floor{(\ell+2)/2}\), \(D_*=C_*-2\). The preceding lemma,
+minimum degree two, and existence of opposite nonneighbours give maximum
+degree at most \(D_*\). Thus \(\ell\le11\) is handled by
+Theorem~\ref{th:quartic}. We have \(\tau\ge\ceil{\ell/2}\),
+\(a\ge\tau+1\) (keep all of \(Y\) and one row). If \(f=h+1\),
+every pair of rows shares two or more columns. At a row of minimum
+degree \(j\), count its two-step walks; each column has a nonneighbour
+of degree at least \(j\). Consequently
+\begin{equation}\label{eq:twostep}
+ 2(a-1)\le j(C_*-j-1)\le\floor{(C_*-1)^2/4}.
+\end{equation}
+This excludes \(a=\ceil{\ell/2}+1\) for \(\ell=12,13,14,15,17\):
+the left bounds are respectively \(12,14,14,16,18\), and the right
+bounds \(9,9,12,12,16\). For \(\ell=16,\ a=9\) equality forces
+\(j=4\); every neighbour of a degree-four row has degree five, and
+it shares exactly two columns with each other row. Any row of degree
+at least five must meet all four of those columns by the nonedge bound,
+a contradiction. All rows then have degree four and every column
+degree five, impossible since \(5\nmid36\).
+
+Combining \(a\le h,\ a+h\le\floor{(3\ell-4)/2}\) with these exclusions
+gives the following complete list. Except at the final \(11+11\) case
+for \(\ell=16\), all have \(f\le h+2\).
+\[
+\begin{array}{c|l}
+ \ell &(a,h)\\ \hline
+ 12&(8,8)\\
+ 13&\text{none}\\
+ 14&(9,9),(9,10)\\
+ 15&(10,10)\\
+ 16&(10,10),(10,11),(10,12),(11,11)\\
+ 17&(11,11),(11,12).
+\end{array}
+\]
+
+\emph{Saturating the smaller part.} For \(f\le h+2\) seek a 2-matching
+of degree two on all of \(X\). The integral flow criterion is
+\(2|S|\le\sum_{y\in Y}\min(2,|N(y)\cap S|)\) for every \(S\subseteq X\):
+fix \(S\) on the source side and optimize the side of each column.
+A violating \(S\) is nonempty and proper by \(\delta\ge2,\ h\ge a\).
+Let \(s'=|S|\), let \(\lambda\) count columns seeing at least two rows
+of \(S\) and let \(b_1\) count columns seeing exactly one. If
+\(\lambda=0\), the right side is the degree sum of \(S\). Otherwise
+keep \(S\), all columns except those \(\lambda\), and one of the
+\(\lambda\). This forest forces \(\lambda\ge s'-1\). Violation implies
+\(\lambda=s'-1,\ b_1\le1\). If \(|N(S)|<s'\), the independent set
+\(S\cup(Y-N(S))\) has at least \(h+1\) vertices and can gain one vertex
+of \(X-S\) and one of \(N(S)\) (two stars possibly joined at their
+centres), impossible. Thus \(b_1=1\), \(|N(S)|=s'\). Let \(y_*\) be
+the unique singly adjacent column and \(x_*\) its row in \(S\).
+The same independent set, now of order \(h\), cannot gain \(y_*\),
+an arbitrary second column of \(N(S)\), and any \(x'\in X-S\).
+The only possible cycle on adding these three vertices is the square
+through \(x_*,y_*,x'\) and the second column. Hence \(x_*\) sees all
+of \(N(S)\) and \(X-S\) is complete to \(N(S)\).
+The remaining \(s'-1\) rows send at least \(2(s'-1)\) edges to
+\(s'-1\) columns which each already see \(a-s'+1\) rows. Count also
+the edges from \(Y-N(S)\) into \(X-S\). This gives
+\[
+ a+3-D_*\le s'\le D_*,\qquad
+ 2(h-s')\le(a-s')(D_*-s').
+\]
+At \((a,D_*)=(8,5),(10,6)\) the interval is empty. At \((9,6)\)
+or \((11,7)\) it forces \(s'=D_*\), impossible on the right.
+At \((10,7)\) only 6 and 7 are possible, with right side at most
+four or zero, respectively. The saturating 2-matching exists.
+
+It has \(q=h-a\) paths, whose ends are in \(Y\), and only even cycles.
+At balanced orders \(16,18,20\) with \(\ell=12,14,15\) respectively,
+there are at most \(\floor{n/4}\) cycles. Join a pair when there are
+two or more; the resulting \(p\) is smaller than \(n-\ell\).
+At \(9+10,\ell=14\) and \(11+12,\ell=17\), the cycle maxima are four
+and five respectively, beside one path. Fewer cycles suffice immediately.
+At the maximum the path has at most three vertices. If no splice is
+possible, there are no cycle-to-cycle edges or edges from its ends to
+cycles. The path is an isolated vertex disconnected from the cycles,
+or its middle is a cut vertex, contrary to Lemma~\ref{th:min}.
+At \(11+11,\ell=17\), at most five cycles can be joined down to at
+most four paths (one cycle is traceable).
+
+For \(a=10,\ell=16,\ q=0,1,2\), the target is \(p\le q+3\).
+Three cycles suffice directly. With four cycles a failure to splice
+leaves no intercycle edge or cycle-to-path-end edge. The paths use at
+most two \(X\)-vertices and therefore at most one internal \(Y\)-vertex:
+a nontrivial \(Y,Y\)-path has one fewer internal \(Y\) than \(X\).
+One \(X\)-representative from each cycle with all \(Y\) is a forest
+(the four stars can share only that outside vertex), exceeding \(h+2\).
+With five cycles they are squares and all paths are isolates. Two
+independent edges between components suffice; otherwise the connected
+component graph is a star as in Theorem~\ref{th:strong}. The centre cannot
+be an isolate since \(G\) is 2-connected. Each of the four leaf squares
+sees at least two distinct vertices of the central square. If different
+leaves can attach to consecutive central vertices, open along that edge
+and join three squares into one path. Otherwise all four attachment sets
+are the same opposite pair: fixing any attachment forbids its two
+neighbours for every other leaf, and each set has size at least two.
+For a pair in \(X\) take one \(X\) from each leaf with all \(Y\), a
+forest of size \(h+4\). For a pair in \(Y\) take four \(Y\)'s with
+all \(X\), and if \(q>0\) add one isolated-path column. The latter sees
+only central \(X\)'s disjoint from all selected leaf-column neighbours.
+Either size exceeds \(h+2\).
+
+\emph{The remaining \(11+11,\ell=16\) case.} Here \(f\le14,\ p=6\).
+Use the minimum cut of Lemma~\ref{th:cut} (the cut identity is degree
+independent). If \(d=22-\nu\ge3\), then \(k=|A|-|C|\ge2\).
+Both \(B,C\) are nonempty by minimum degree two and the cut matching.
+The \(11+k\) vertices of \(I=A\cup Z\) can gain any \(B\)-vertex,
+so \(k=2,\ m\le1\). If \(m=0\) another \(C\)-vertex can be added.
+If \(m=1\) let \(a_*z_*\) denote its edge. Adding any \(b'\in B,c'\in C\)
+to \(I\) must create the square \(b'z_*a_*c'b'\). Thus \(B\)
+is complete to \(C\), \(z_*\) to \(B\), and \(a_*\) to \(C\).
+Put \(\beta=|B|,\gamma=|C|\), so \(\beta+\gamma=9\).
+The \(\gamma+1\) other \(A\)-vertices send at least \(2(\gamma+1)\)
+edges to columns of total free capacity \(\gamma(6-\beta)\);
+hence \(\beta<4\). Reversing colours gives \(\gamma<4\), impossible.
+
+Thus \(d\le2\). A maximum 2-matching has \(d\) paths and \(r\le5\)
+cycles. We need at most five paths. At \(d=1,r=5\), there are five
+squares and a single edge; any two adjacent components can be joined.
+At \(d=2,r=4\), if no splice is possible, the two paths together have
+at most six vertices and at most three internal vertices, so some colour
+has at most one internal vertex. Keep that whole colour and choose four
+opposite representatives, one per cycle: again a forest of size fifteen.
+At \(d=2,r=5\) there are five squares and two isolates. The preceding
+star argument either saves two paths or gives four representatives
+with one entire part, again fifteen vertices. This exhausts the table.
+Finally a counterexample with \(\tau\le8\) would have \(\ell\le16\).
+\end{proof}
+
+\begin{prop}\label{th:tau5}
+Assuming the order-\(\le11\) verification of Ozols \cite{ozols},
+every connected graph with \(\tau\le5\) satisfies \eqref{eq:main}.
+\end{prop}
+\begin{proof}
+Minimize order under this vertex-hereditary bound. By Theorem~\ref{th:tau8}
+a counterexample has \(o\ge1\). The census gives \(n\ge12\); the order
+bound forces \(\tau=5,o=1,n=12\) or 13. Delete a vertex \(v\) leaving
+a bipartite \(H\). Lemma~\ref{th:min} gives \(H\) connected,
+\(f(H)=n-5,\ b(H)=n-1,\ \rho(H)=1,\ p(H)=n-10\).
+Then \(\tau(H)=4\) and \(a\ge5\). The possibilities for
+\((a,h;f(H),p(H))\) are \((5,6;7,2),(5,7;8,3),(6,6;8,3)\).
+In the first two \(f(H)=h+1\); the super-neighbourhood argument of
+Theorem~\ref{th:strong} yields a cycle through all five rows. Extend
+to an outside column and use singletons elsewhere, giving \(p(H)\le h-5\).
+
+For \(6+6\), keep \(p\ge3\) and add cross edges maximally. Now \(f\le8\),
+\(p=3,\ell=9\); the critical-edge argument gives nonedge degree sum
+at most five. If a column is universal (swap parts if needed), add
+a second universal column. For any \(S\) of at least three rows, the
+old double-neighbour columns form a nonempty set \(\Lambda(S)\);
+the usual forest gives \(|\Lambda(S)|\ge |S|-1\). The augmented set has
+at least \(|S|\) columns and its incidence subgraph is 2-connected,
+because of the two universal columns and the two neighbours of each
+other column. The small-part theorem gives a cycle through all six rows.
+Delete the extra column if used, leaving a path on eleven original
+vertices. In either case \(p\le2\).
+
+Otherwise neither part has a universal vertex. Two leaves on one side,
+plus a third vertex of that side and all opposite vertices, would give
+a nine-vertex forest. Degree five is impossible by the nonedge bound,
+and degree four would require two opposite leaves. Now \(\Delta\le3\);
+deleting one endpoint per non-tree edge gives \(4\le\tau\le e(H)-11\),
+so \(e(H)\ge15\). Each part contains at least three degree-three
+vertices, and these sets are complete to one another by the nonedge
+bound. They form an isolated \(K_{3,3}\), contrary to connectedness.
+\end{proof}
+
+\section{Regular bipartite graphs and the remaining orders}\label{sec:regular}
+Every cubic bipartite component is bridgeless: its edges decompose into
+three perfect matchings by Hall's theorem \cite{hall}, and the union of
+any two is a 2-factor. A cut vertex in a bridgeless cubic graph would
+need at least two edges to each of two components, which is impossible.
+For a 2-connected cubic graph of order \(N\ge10\) we use
+\[
+ p\le N/10 \qquad\text{\cite[Theorem 1.1, p.~2]{yu}.}
+\]
+The real-valued bound as stated in the author's public manuscript is
+important for the order and equality arguments.
+
+\begin{prop}\label{th:regular4}
+Every 4-regular bipartite graph has \(p\le2n/15\). For any bipartite
+graph of maximum degree four, \(p\le2n/15+\eta/2\), where
+\(\eta=\sum_v(4-\deg v)\).
+\end{prop}
+\begin{proof}
+Remove one perfect matching \(M_0\). Let \(L_c\) be the total order of
+the cubic components with at least ten vertices. The others are
+\(K_{3,3}\) or the cube \(K_{4,4}\) minus a perfect matching; write
+\(c_6,c_8\) for their numbers. Both small graphs have Hamilton cycles.
+Among the small components adjacent via \(M_0\), take a maximal matching
+of size \(k_c\). Splicing each pair saves one path, so
+\(p\le L_c/10+c_6+c_8-k_c\).
+Each unmatched \(K_{3,3}\) sends its six matching edges to distinct
+vertices in large or matched components, at most \(L_c+16k_c\) targets
+in all. Thus \(c_6\le2k_c+(L_c+16k_c)/6\). With
+\(n=L_c+6c_6+8c_8\), substitution gives
+\[
+ 7p-n\le -7k_c/3-c_8-2L_c/15,\qquad n\le 2L_c+28k_c+8c_8 .
+\]
+The sum of the three terms subtracted on the right is at least \(n/15\).
+For the completion bound take four copies of the graph and four
+colour-reversed copies, indexing each group modulo four. For each
+vertex \(v\) of deficit \(d_v=4-\deg v\) join its copy \(i\) in the
+first group to the copies \(i,\ldots,i+d_v-1\) in the second. This gives
+a simple 4-regular bipartite graph of order \(8n\), using \(4\eta\)
+new edges. Removing these edges from a minimum path cover gives
+\(8p\le16n/15+4\eta\).
+\end{proof}
+When the minimum degree is at least two, combine
+\(\eta=n_3+2n_2\) with Lemma~\ref{th:fourteen} to get
+\(2f-n-p\ge(4n-186n_3-375n_2)/420\).
+
+\begin{lem}\label{th:cubicfactor}
+Every \(k\)-regular bipartite graph with \(k\ge5\) has a spanning cubic
+factor all of whose components have order at least ten. In particular
+\(p\le\floor{n/10}\).
+\end{lem}
+\begin{proof}
+Takazawa \cite[Theorem 18, p.~87:12]{takazawa} with size parameter
+eight gives a single 2-factor \(F\) with
+\(|E(F[U])|\le |U|-1\) for each balanced set \(U\) of at most eight
+vertices for which \(G[U]\) has a spanning path between any prescribed
+opposite-colour endpoints. Complete \(F\) by a perfect matching in the
+\((k-2)\)-regular complement. A cubic component of order below ten
+would be \(K_{3,3}\) or the cube. The first plainly has the prescribed
+paths. In the cube symmetry reduces the endpoints to \(000,001\) or
+\(000,111\); the paths in binary labels are
+\[
+\begin{array}{llllllll}
+000&010&011&111&110&100&101&001\\
+000&001&011&010&110&100&101&111 .
+\end{array}
+\]
+All these paths persist in \(G[U]\), while \(F\) has \(|U|\) edges there,
+a contradiction. Apply Yu to each component and sum.
+\end{proof}
+
+\paragraph{Counting squares at a vertex.}
+Assume \(\Delta\le5\) and a spanning cubic factor has all component
+orders at least ten. Both parts have order \(a=n/2\). Keep an entire
+part \(Y\), ordering \(X\) as in Lemma~\ref{th:twoforests}. For fixed
+\(x\in X\), let \(H_x\) count its distinct two-step neighbours. Those
+sharing exactly one neighbour are split into groups according to that
+neighbour, of sizes \(P_1,\ldots,P_5\), padded with zeros; put
+\(P_x=\sum_i P_i\). The earlier vertices must all belong to one such
+group. Any intersection of at least two of the five events requires
+that \(x\) come first, so its retention probability is exactly
+\[
+ \pi_x=\sum_{i=1}^5\frac{1}{H_x+1-P_i}-\frac4{H_x+1}.
+\]
+Thus \(\sum_{x\in X}\pi_x>a/10\) suffices, since \(2f-n>n/10\ge p\).
+In particular suppose each vertex on one side is in at most eight
+distinct 4-cycles. Write \(H=H_x,P=P_x\) temporarily. Then
+\(H\le20,\ P\ge2H-20,\ H-P\le8\).
+For \(H\le8\) its chance to come first is at least \(1/9\).
+For \(9\le H\le11\) the lower bound
+\(1/(H+1)+P/[H(H+1)]\), using \(P\ge H-8\), exceeds \(1/10\).
+For \(12\le H\le20\), convexity gives
+\(25/(25+3H)-4/(H+1)>1/10\): the numerator after clearing positive
+denominators has sign \(-3H^2+102H-775\), positive at both endpoints.
+If \(G\) is square-free and merely has a spanning cubic factor, the
+order requirement already follows: three neighbours of a vertex lead
+to six distinct vertices of its own colour in each cubic component.
+
+\begin{thm}\label{th:regular5}
+A connected 5-regular bipartite graph satisfies \eqref{eq:main}
+if \(20\nmid n\), if \(n=20\), or if some colour class has each
+vertex on at most eight distinct squares. A counterexample must have
+\[
+  n=20t,\qquad p=2t,\qquad f=11t,\qquad t\ge2.
+\]
+Each colour class then has a vertex on at least nine distinct squares.
+In every spanning cubic factor with component orders at least ten,
+each component has order divisible by ten and attains Yu's bound.
+\end{thm}
+\begin{proof}
+The square condition follows from Lemma~\ref{th:cubicfactor} and the
+preceding count. Form a loopless multigraph on \(X\), each column
+contributing one edge for each pair among its five neighbours. It is
+connected and 20-regular. A forest colour class \(S\) lifts to the
+induced forest \(G[S\cup Y]\), since a cycle would project to a
+multigraph cycle with distinctly labelled edges. Apply
+Lemma~\ref{th:partition} with \(k=10\). In the partitionable case
+\[
+ 2f-n\ge2\ceil{a/10},\qquad p\le\floor{a/5}.
+\]
+For \(10\nmid a\) the first right side is strictly larger. Otherwise
+failure forces both bounds to be attained, giving the displayed
+parameters. At \(n=20\), all opposite nonadjacent pairs have degree
+sum ten in a connected \(10+10\) graph. The Moon--Moser traceability
+criterion \cite{moon,kano} yields \(p=1\).
+
+For the exception \(K_{21}\), two rows share just one column; the
+original graph is square-free. In the doubled \(K_{11}\) exception
+each pair of rows belongs to two of the eleven five-element columns.
+The symmetric \(2\)-\((11,5,2)\) design is unique and has the cyclic
+model of \cite[pp.~65--66]{biplane}. Its columns are the translates
+\(j+\{1,3,4,5,9\}\) modulo eleven. Select the two edges from column \(j\)
+to points \(j+1,j+3\); the two-step displacement is two, giving a
+Hamilton cycle.
+
+Finally let \(N_i\) be the component orders of any eligible cubic
+factor with components \(H_i\). In the residual case,
+\[
+ 2t=p(G)\le\sum_i p(H_i)\le\sum_i\floor{N_i/10}
+       \le \sum_i N_i/10=2t .
+\]
+Each term must attain its individual bound and every \(N_i/10\) is an
+integer. This restriction permits a single component of order \(20t\).
+When several components occur, unused edges between them give a saving
+if their ends can simultaneously be endpoints in the respective
+minimum covers. The factor theorem supplies the edges and component
+orders but gives no such endpoint condition in general. Two order-ten
+components cannot be adjacent: each is a \(5+5\) cubic bipartite graph
+with cross-nonedge degree sum \(6>5\), hence has a Hamilton cycle by
+the closure argument of Lemma~\ref{th:fourteen} with five indices.
+A cross edge splices the two opened cycles, contradicting equality.
+As \(t\ge2\) and \(G\) is connected, at least one component of every
+eligible factor has order at least twenty.
+\end{proof}
+
+The doubled \(K_{11}\) exception has \(f=12\). Keeping a part and one
+opposite vertex gives twelve. In a proposed thirteen-vertex forest
+take \(s\) rows on its smaller side (\(2\le s\le6\)); either side has
+the same pair property. For \(s=2\) the two common columns give a
+square. For \(s=3\) a single column is deleted: unless it covers all
+three rows a square remains, and otherwise their three other common
+columns are distinct and make a 6-cycle. For \(s=4,5,6\), the \(s-2\)
+deleted columns must remove at least \(5s-12\) incidences. At \(s=4\)
+both columns need all four rows; at \(s=5\) two need at least four
+rows each; at \(s=6\) two need five rows each. Each conclusion would
+make two columns share at least three rows. Hence the target forest
+surplus \(2f-n\ge n/10\) fails here although the conjecture holds.
+
+
+\section{Additional consequences, checks and open cases}\label{sec:limits}
+\paragraph{Two odd-cycle transversal vertices.}
+Suppose \(\Delta(G)\le4,\ o=2\) and \(G\) fails \eqref{eq:main}. For every
+minimum transversal \(\{x,y\}\), the vertices are nonadjacent by
+Corollary~\ref{th:lift}. Put \(H=G-\{x,y\}\). We claim that \(H\) is
+connected, \(\rho(H)=2,\ p(G)=p(H)+2,\ f(G)=f(H)\). Each of \(x,y\)
+then sees both colours, and none of its neighbours is an endpoint
+in any minimum cover of \(H\). Indeed \(\rho(H)\ge3\) would suffice
+by adding the two vertices as singleton paths. At \(\rho(H)=2\)
+either a forest gain or a path saving suffices. An isolate sees \(x\)
+or \(y\); with two nontrivial components each is tight and has an
+endpoint available at every vertex by Corollary~\ref{th:lift}.
+Thus only connected \(H\) remains in this case.
+
+At \(\rho(H)=1\) the only nontrivial component \(C\) is \(K_2\) or a
+tight Hamiltonian bipartite graph with parts of size \(a\) and \(f(C)=a+1\).
+Each outside vertex must meet both colours of \(C\); isolates cannot
+create odd cycles. With an isolate, attach one outside vertex to it
+and the other to \(C\), saving two paths. Now assume \(H=C\); attaching
+one vertex to \(C\) gives \(p(G)\le2\). If \(x,y\) have at most one
+common neighbour on a side, that side plus \(x,y\) is an \((a+2)\)-forest.
+Otherwise their common neighbours use their entire degree, two on each
+side. For \(a\ge3\) omit one common vertex on the first side and add
+\(x,y\) and a noncommon vertex of the other side. The two outside
+vertices are leaves with the same neighbour, so there is again a forest
+of order \(a+2\). At \(a=2\) the graph is \(K_{2,2,2}\), which is
+traceable. This proves the claim.
+
+\paragraph{Two matchings; a star of cycles.}
+In a connected bipartite graph take a maximum matching of size \(k_1\)
+and a maximum matching of size \(k_2\) in its edge complement. Their
+union has \(n-k_1-k_2\) paths and \(r_c\) cycles. If disjoint pairs
+of adjacent cycles can be chosen in number \(j_c\), splicing gives
+\(p\le n-k_1-k_2+r_c-j_c\). By bipartite matching duality cover the
+complement edges with \(k_2\) vertices. The other vertices induce a
+matching and isolates; adding any one cover vertex keeps a forest.
+When \(k_2=0\) the graph is \(K_2\). Thus \(r_c-j_c\le k_1-k_2+1\)
+suffices. Where the first matching has no alternating cycle, this gives
+\(\rho\ge2\) except at \(K_2\).
+
+Suppose the adjacency graph of the cycles of a spanning 2-factor is a
+star with centre of order \(2h_c\) and \(t_c\ge1\) leaves. Splice one
+leaf to the centre, so \(p\le t_c\). Keep all \(X\)-vertices of the leaves,
+one \(Y\)-vertex per leaf and one central \(X\)-vertex. Removing the central
+vertex leaves separate stars and isolates, and in each leaf the central
+vertex meets at most the selected \(Y\)-vertex. Thus \(2f-n\ge2t_c+2-2h_c\),
+sufficient for \(t_c\ge2h_c-1\). For a 2-connected graph with a central
+square this suffices for \(t_c\ge3\); at \(t_c=1\) a splice spans.
+At \(t_c=2\) each leaf touches two distinct central vertices. If two
+leaves can attach to consecutive central vertices, open that edge and
+join both leaves. Otherwise the two attachment sets are the same
+opposite pair. Take a vertex of their colour in each leaf together
+with the entire other part. Neither chosen vertex has outside neighbours,
+so \(2f-n\ge4\) and \(p\le2\).
+
+\paragraph{Regular graphs of larger girth.}
+In a \(d\)-regular bipartite graph of girth \(g\ge6\), the \(d\) groups
+of \(d-1\) two-step neighbours are disjoint. The random-order rule gives
+\[
+ Q(d)=\frac{d}{1+(d-1)^2}-\frac{d-1}{1+d(d-1)},\qquad
+ 2f-n\ge nQ(d).
+\]
+A union of two perfect matchings has at most \(n/g\) cycles. Splice two
+when there are at least two; otherwise the graph is traceable. Hence
+\(gQ(d)\ge1\) suffices, and \(Q(5)=37/357\).
+
+\paragraph{Additional reductions.}
+A cut set \(T\) realizing \(p=c(G-T)-|T|\ge2\), with \(c\) the
+component count, cannot occur in a vertex-minimal counterexample:
+deleting any \(v\in T\) changes that lower bound for \(G-v\) to \(p+1\).
+This uses the fact that deleting \(k\) vertices of one path leaves
+at most \(k+1\) segments. The same obstruction applies if the independent
+set bound \(p=2\alpha-n\ge2\) is attained: delete a vertex outside a
+maximum independent set. Along \(a-u-v-b\) with internal vertices of
+degree two, \(a\ne b\) and \(ab\) absent, suppress \(u,v\) and add
+\(ab\). The feedback number and odd-cycle transversal number are
+preserved: cycles through the segment shorten by two and a deleted
+internal vertex may be replaced by \(a\). A maximum linear forest in
+the shortened graph lifts with two extra edges if it used \(ab\);
+otherwise add \(uv\). The original surplus is therefore at least one
+larger than in the shortened graph.
+
+\paragraph{Executable checks.}
+The accompanying Node.js scripts check specified examples and several
+small incidence-matrix families. In the co-Heawood graph, the
+nonincidence graph of the Fano plane \cite{coheawood}, the fourteen
+vertices split into two copies of \(\mathbb Z/7\); row \(x\) meets
+columns of offsets \(2,4,5,6\). Of the \(2^{14}\) subsets, 266
+induce forests of order eight, and none do so at order nine or above.
+A homogeneous degree bound between \(2\tau\) and \(\ell-1\) would thus
+require its degree-four coefficient to be at least \(6/7\); \(K_{4,4}\)
+requires it to be at most \(3/4\). Both graphs have \(p=1\).
+On igraph's 34-vertex Thomassen graph \cite{igraph} the values are
+\(f=25,\ b=26,\ p=2,\ \mu=21\); insertion of each of the 509
+nonedges gives a spanning path. The program checks the path witnesses
+and searches feedback and odd-cycle transversals by branching on a
+cycle. For Jooken's bipartite hypotraceable family \cite[Theorem 6]{jooken},
+keep an entire colour class and one opposite nonterminal from each
+of the ten disjoint gadgets. Their neighbourhoods lie in their own
+gadgets, so \(f\ge n/2+10,\ p=2,\ \mu\ge17\).
+Commands and the finite test domains are in the repository README.
+
+\paragraph{Open boundary.}
+A bipartite counterexample has \(\Delta\ge5,\ \tau\ge9,\ \ell\ge18\)
+and a vertex of degree at least four on both sides. At maximum degree
+five it must contain a square or a 6-cycle. If square-free it has no
+spanning cubic factor, and each maximum 2-matching with complement
+of maximum degree three must contain a 6-cycle component. In the
+5-regular case the residual parameters are those of
+Theorem~\ref{th:regular5}. The unused 2-factor and the necessary
+divisibility of each cubic component do not presently close that case.
+The general bipartite and nonbipartite conjectures remain open.
+
+There is room in the general 2-matching relaxation. At minimum degree
+at least two take \(a\le h\) and the cut of Lemma~\ref{th:cut}.
+If \(\nu=2a\), then \(\tau\le a-1\) gives \(\nu\ge2\tau+2\).
+Otherwise \(B,C\ne\varnothing\) (a missing part forces a vertex of
+degree at most one or contradicts \(h\ge a\)). One can add a \(B\)-vertex
+to \(I\), and at \(m=0\) also a \(C\)-vertex. Since
+\(\nu-2\tau=2(f-h-k)+m\), the surplus is at least \(2+m\) at
+\(m>0\) and at least four at \(m=0\). Edges used by cycles still need
+to be converted into linear-forest edges. Likewise, in
+Theorem~\ref{th:oneside} a vertex of degree four can meet one retained
+row and three feedback rows, allowing both available degrees at a
+candidate to have been used before the proposed exchange.
+
+\paragraph{Contributions.}
+Mio and Yu Zhang formulated the research direction, coordinated the
+proof development, and oversaw verification and release preparation.
+GPT-6.2Astra (AI) developed the principal mathematical proofs, carried
+out the residual degree-four and five-regular analyses, and drafted the
+manuscripts. Gemini Neon (AI) performed independent line-by-line proof
+audits, source-literature verification, counterexample checks, and
+strategic refinement.
+
+
+\begin{thebibliography}{99}\small
+\bibitem{wow} E. DeLaVi\~na. \emph{Written on the Wall II: Conjectures of
+Graffiti.pc}, Conjecture 40 (5 March 2004), p.~23 of the November 2026
+catalogue. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf\#page=23}{University of Houston--Downtown catalogue}.
+\bibitem{ozols} C. Ozols. \emph{The Graffiti.pc conjecture
+\(f(G)\ge\lceil(p(G)+b(G)+1)/2\rceil\): an equivalent deficiency form,
+a reduction of the bipartite case to two finite lemmas, and exhaustive
+verification to \(n=11\)}. Zenodo, 2026. \doi{10.5281/zenodo.21778700}.
+\href{https://github.com/cozuya/wowii-conjecture-40}{Manuscript, ledgers and verification programs}.
+\bibitem{huiyi} HuiyiCharlotte. \emph{Written on the Wall II, Conjecture
+40: Dual FVS Star-Condition Framework and Lean 4 Formalization}. Public
+repository and version 1.0.0, 2026. \doi{10.5281/zenodo.24750204}.
+\href{https://github.com/huiyicharlotte/wowii-conjecture40-lean4/tree/v1.0.0}{Versioned Lean sources and stated scope}.
+\bibitem{amt} N. Alon, D. Mubayi and R. Thomas. Large induced forests in
+sparse graphs. \emph{J. Graph Theory} 38 (2001), 113--123.
+\doi{10.1002/jgt.1028}. \href{https://web.math.princeton.edu/~nalon/PDFS/amt4.pdf\#page=3}{Author manuscript, Theorem 1.5, p.~3}.
+\bibitem{edmonds} J. Edmonds. Maximum matching and a polyhedron with
+0,1-vertices. \emph{J. Res. Nat. Bur. Standards, Sect. B} 69B (1965),
+125--130, Theorem P, p.~125. \doi{10.6028/jres.069B.013}.
+\bibitem{gm} T. Gallai and A. N. Milgram. Verallgemeinerung eines
+graphentheoretischen Satzes von R\'edei. \emph{Acta Sci. Math. (Szeged)}
+21 (1960), 181--186.
+\href{https://acta.bibl.u-szeged.hu/29471/}{University of Szeged archive}.
+\bibitem{hall} P. Hall. On representatives of subsets.
+\emph{J. London Math. Soc.} s1-10 (1935), 26--30.
+\doi{10.1112/jlms/s1-10.37.26}.
+\bibitem{flow} L. R. Ford, Jr., and D. R. Fulkerson. Maximal flow through
+a network. \emph{Canad. J. Math.} 8 (1956), 399--404.
+\doi{10.4153/CJM-1956-045-5}.
+\bibitem{berge} C. Berge. Sur le couplage maximum d'un graphe.
+\emph{C. R. Acad. Sci. Paris} 247 (1958), 258--259. See also the
+\href{https://dwest.web.illinois.edu/pubs/btutgen.pdf\#page=2}{Tutte--Berge formula, Theorem 1.2, p.~2, in Qu and West}.
+\bibitem{ss} T. Schweser and M. Stiebitz. Partitions of hypergraphs
+under variable degeneracy constraints. \emph{J. Graph Theory} 96
+(2021), 7--33. \doi{10.1002/jgt.22575}.
+\href{https://arxiv.org/pdf/1804.04894\#page=8}{Author manuscript, Theorem 2 and hard pairs, p.~8}.
+\bibitem{kiraly} Z. Kir\'aly. \emph{Restricted \(t\)-matchings in
+bipartite graphs}. EGRES Quick-Proof 2009-04, 1--7.
+\href{https://egres.elte.hu/qp/egresqp-09-04.pdf}{Corollaries 3--5, pp.~4--5}.
+\bibitem{kllz} A. Kostochka, M. Lavrov, R. Luo and D. Zirlin.
+Conditions for a bigraph to be super-cyclic. \emph{Electron. J. Combin.}
+28(1) (2021), P1.2. \doi{10.37236/9683}.
+\href{https://arxiv.org/pdf/2006.15730\#page=3}{Author manuscript, Theorem 1.6, p.~3}.
+\bibitem{yu} G. Yu. Covering 2-connected 3-regular graphs with disjoint
+paths. \emph{J. Graph Theory} 88 (2018), 385--401.
+\doi{10.1002/jgt.22219}. The exact \(N/10\) estimate used here is
+\href{https://arxiv.org/pdf/1806.07014\#page=2}{arXiv:1806.07014, Theorem 1.1, p.~2}; see also the conclusion on p.~16.
+\bibitem{takazawa} K. Takazawa. Finding a maximum 2-matching excluding
+prescribed cycles in bipartite graphs. In \emph{MFCS 2016}, LIPIcs 58,
+87:1--87:14, Theorem 18 on p.~87:12. \doi{10.4230/LIPIcs.MFCS.2016.87}.
+\bibitem{moon} J. W. Moon and L. Moser. On Hamiltonian bipartite graphs.
+\emph{Israel J. Math.} 1 (1963), 163--165. \doi{10.1007/BF02759704}.
+\bibitem{kano} M. Kano, K. Ozeki, K. Suzuki, M. Tsugaki and T. Yamashita.
+Spanning \(k\)-trees of bipartite graphs. \emph{Electron. J. Combin.}
+22(1) (2015), P1.13, Theorem 3, p.~2. \doi{10.37236/3628}.
+\bibitem{biplane} A. Blokhuis and A. E. Brouwer. Spectral characterization
+of a graph on the flags of the eleven point biplane.
+\emph{Des. Codes Cryptogr.} 65 (2012), 65--69. \doi{10.1007/s10623-011-9570-5}.
+\bibitem{coheawood} A. E. Brouwer, D. G. Fon-der-Flaass and S. V.
+Shpectorov. Locally co-Heawood graphs. In \emph{Finite Geometries and
+Combinatorics}, Cambridge University Press, 1993, 59--68.
+\doi{10.1017/CBO9780511526336.008}.
+\bibitem{jooken} J. Jooken. An infinite family of bipartite hypotraceable
+graphs. \emph{arXiv:2611.23018v1} (2026), 1--12, Theorem 6, p.~7.
+\doi{10.48550/arXiv.2611.23018}.
+\bibitem{igraph} The igraph developers. \emph{Famous graphs},
+Thomassen adjacency data in the C library.
+\href{https://github.com/igraph/igraph/blob/main/src/constructors/famous.c}{Source edge list}.
+\end{thebibliography}
+\end{document}

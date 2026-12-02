@@ -1,0 +1,45 @@
+cff-version: "1.2.0"
+message: "If you reference this work, please cite it using the metadata below."
+title: "Induced forests and path covers in bounded-degree graphs"
+type: software
+version: "1.0.0"
+authors:
+  - family-names: "Mio"
+  - given-names: "Yu"
+    family-names: "Zhang"
+  - name: "GPT-6.2Astra (AI)"
+  - name: "Gemini Neon (AI)"
+repository-code: "https://github.com/Aozaki-AoKo1/wowii-conjecture-40"
+# Add the version DOI after Zenodo registration.
+preferred-citation:
+  type: report
+  title: "Induced forests and path covers in bounded-degree graphs"
+  authors:
+    - family-names: "Mio"
+    - given-names: "Yu"
+      family-names: "Zhang"
+    - name: "GPT-6.2Astra (AI)"
+    - name: "Gemini Neon (AI)"
+  url: "https://github.com/Aozaki-AoKo1/wowii-conjecture-40"
+  year: 2026
+  version: "1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - graph theory
+  - induced forests
+  - path covers
+  - bipartite graphs
+  - feedback vertex sets
+  - written on the wall ii
+  - graffiti.pc conjecture 40
+abstract: >-
+  Combinatorial proofs for bounded-degree and small-feedback-set classes of
+  Written on the Wall II (Graffiti.pc) Conjecture 40, including all subcubic
+  connected graphs, all connected bipartite graphs of maximum degree at most
+  four (together with the full-order strengthened bound 2f >= n + p + 2 for
+  p >= 2 and nonbipartite lifts), girth-eight bipartite graphs of maximum
+  degree five, 5-regular bipartite graphs for 20 not dividing n, and a
+  general two-edge-cut reduction. English and Chinese manuscripts and
+  reproducibility scripts accompany the release.

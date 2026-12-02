@@ -1,0 +1,370 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>有界度图的诱导森林与路径覆盖 · WOWII 第 40 号 · v1.0.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:white;color:#19242a;font:17px/1.85 "Noto Serif SC","Songti SC",SimSun,serif}main{max-width:55rem;margin:auto;padding:3rem 2rem 6rem}h1,h2,h3,h4,nav,.meta{font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;line-height:1.48}h1{font-size:2.1em;margin:.4em 0}h2{margin-top:2.5rem;border-top:1px solid #ced7d9;padding-top:1.1rem;font-size:1.45em}h3{font-size:1.15em;margin:1.6rem 0 .45rem}h4{font-size:1em;margin-bottom:.3em}p{margin:.65em 0}a{color:#135b67;text-underline-offset:.17em;overflow-wrap:anywhere}.meta,nav{font-size:.9em;color:#425358}nav{line-height:1.9}nav a{margin-right:1em}.eq,math[display=block]{display:block;background:#f2f6f6;padding:.55em .85em;border-left:3px solid #658b90;overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.93em}th,td{border-bottom:1px solid #ced7d9;padding:.5em;text-align:left;vertical-align:top}math{font-size:1.05em}sup,sub{line-height:0}@media(max-width:600px){main{padding:1.5rem 1rem 4rem}body{font-size:16px}h1{font-size:1.6em}}@media print{nav{display:none}main{max-width:none;padding:0}h2,h3,h4{break-after:avoid}}
+</style></head><body><main><header><p class="meta">Written on the Wall II · Graffiti.pc 第 40 号 · v1.0.0 · 2026 年 12 月 2 日</p>
+<h1>有界度图的诱导森林与路径覆盖</h1>
+<p class="meta">Mio　·　张宇　·　GPT-6.2Astra（AI）　·　Gemini Neon（AI）</p>
+<p class="meta">项目主页：<a href="https://github.com/Aozaki-AoKo1/wowii-conjecture-40">https://github.com/Aozaki-AoKo1/wowii-conjecture-40</a></p>
+<p>猜想要求每个至少有两个顶点的有限简单连通图满足 2f ≥ b + p + 1。本文给出若干图类上的证明。一般二分图和一般图的完整猜想仍开放。</p></header>
+<nav aria-label="目录"><a href="#intro">记号与依赖</a><a href="#reductions">一般图与次三次图</a><a href="#cuts">度四主定理</a><a href="#strong">等号与加强式</a><a href="#beyond">长圈、围长与单侧度数</a><a href="#small">小反馈点集</a><a href="#reg">正则图</a><a href="#gap">其他推论与边界</a></nav>
+<h2 id="intro">1　记号、结论与依赖</h2>
+<p>记 n 为顶点数，f 为最大诱导森林的顶点数，b 为最大诱导二分子图的顶点数，p 为覆盖全部顶点的最少条顶点不交路径，允许单点路径。记 τ=n−f，ℓ=n−p。τ 是击中所有圈的最小顶点集大小；ℓ 是生成线性森林的最大边数，线性森林的每个分支都是路径。第 40 号要求 2f≥b+p+1，在二分图上等价于 ℓ≥2τ+1。下文称 μ=2f−b−p−1 为余量。<a href="https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html">官方目录</a> · <a href="https://github.com/cozuya/wowii-conjecture-40">已有预印本与计算记录</a></p>
+<p>另记 o=n−b 为最小奇圈顶点横截集大小，ρ=2f−b−p，因此 μ=ρ−1。原式等价于 ℓ+o≥2τ+1。二分图上 b=n，原式为 ρ≥1，加强式为 ρ≥2。2-匹配指每点度数至多二的简单边集，最大指边数最大；生成二因子要求每个顶点度数恰为二。</p>
+<p>第 3、4 节使用 ν=|E(F)|、q=n−ν（路径分支数）、u（路径分支顶点总数）、Eₚ=u−q、m=e(A,Z)（割上匹配数）、w=p−q。r、s、t₆ 依次为圈数、圈邻接图的独立数、长度至少六的圈数；vₖ=|K|。图的边数写作 e(G)，匹配未覆盖顶点数写作 xⱼ。定理与英文稿共用编号。</p>
+<table><thead><tr><th>证明输入</th><th>结果</th></tr></thead><tbody>
+<tr><td>手证；独立于 Yu 和枚举</td><td>2.2 一般次三次图；2.3 非平凡两边割及遗传拼合；3.4 全部 Δ≤4 连通二分图；4.3 有生成二因子、4.4 包括无生成二因子的全阶数加强式（p≥2）；4.5 无二因子时单边图以外也涵盖 p=1，包括 ℓ≥52 或 m≥3，并给出向非二分图的删一点与路径提升。</td></tr>
+<tr><td>手证；独立于 Yu 和枚举</td><td>5.1 任意度数上界的最大 2-匹配长圈判据；5.2 Δ≤5、围长至少八的二分图；5.3 一侧度数至多三的二分图；6.2 全部 τ≤8 或 ℓ≤17 的连通二分图。</td></tr>
+<tr><td>上述手证所用文献</td><td>Alon–Mubayi–Thomas 定理 1.5、Edmonds 完美匹配多面体、Hall 匹配、整数流、Gallai–Milgram 路径分拆。等号部分还用 Tutte–Berge 公式、Schweser–Stiebitz 分拆、Király 无四圈 2-匹配及 Kostochka 等的小部超圈定理。</td></tr>
+<tr><td>Yu 的路径界</td><td>7.1 四正则二分图 p≤2n/15；7.2、7.3 五正则二分图在 20∤n 或 n=20 时的原式。五正则另用 Takazawa 定理 18、Schweser–Stiebitz 定理 2、Moon–Moser 和十一点设计的分类。</td></tr>
+<tr><td>公开计算输入</td><td>6.3 一般图 τ≤5 使用 Ozols 已发布的 n≤11 全库验证。随附脚本复算指定实例与有限矩阵。</td></tr></tbody></table>
+<p>Ozols 的公开工作给出亏缺形式、二分归约及小阶全库核验；HuiyiCharlotte 的 Lean 4 项目报告若干反馈点数、围长受限的二分图定理。完整书目与页码见英文稿。 <a href="https://doi.org/10.5281/zenodo.21778700">Ozols</a> · <a href="https://github.com/huiyicharlotte/wowii-conjecture40-lean4">Lean 项目</a> · <a href="../paper/main.pdf">英文论文</a></p>
+<h2 id="reductions">2　一般图的归约与最大度至多三的定理</h2>
+<p>若 p=1，取一个具有 b 个顶点的最大诱导二分子图。两部可以都取非空，因为独立集再加任意一个外点仍是二分图，而全图连通且有边。保留较大一部，再加另一部的一点，新增的边都经过这个点，故诱导森林至少有 b/2+1 个顶点，原式成立。</p>
+<h3 id="biconnected">引理 2.1　最小反例二连通及删点稳定性</h3>
+<p>假设存在反例，选顶点数最少的一个 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math>。图 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>K</mi><mn>2</mn></msub></mrow></math> 满足 原式。若 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math> 是叶子，把 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math> 加回任意诱导森林或诱导二分子图都保持相应性质。因此</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo>&#x02212;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002C;</mo><mspace width="2em" /><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo>&#x02212;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002E;</mo></mrow></math>
+
+<p>又有 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo>&#x02212;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>1</mn></mrow></math>。把较小连通图 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi><mo>&#x02212;</mo><mi>x</mi></mrow></math> 的不等式代入就得到 原式，矛盾。故 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math> 没有叶子。</p>
+<p>假设 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math> 是割点，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi><mo>&#x02212;</mo><mi>v</mi></mrow></math> 的连通分支为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>C</mi><mi>r</mi></msub></mrow></math>，其中 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x02265;</mo><mn>2</mn></mrow></math>。每个分支至少有两个顶点，否则唯一的顶点就是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math> 的叶子。令</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>F</mi><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><mi>f</mi><mo stretchy="false">&#x00028;</mo><msub><mi>C</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mi>B</mi><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><mi>b</mi><mo stretchy="false">&#x00028;</mo><msub><mi>C</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mi>P</mi><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><mi>p</mi><mo stretchy="false">&#x00028;</mo><msub><mi>C</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math>
+
+<p>由最小性，对各分支求和得到 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>F</mi><mo>&#x02265;</mo><mi>B</mi><mo>&#x0002B;</mo><mi>P</mi><mo>&#x0002B;</mo><mi>r</mi></mrow></math>。各分支的诱导森林可以直接合并，删去 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math> 最多损失一个二分子图顶点，而 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math> 可以单独作一条路径。故</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mi>F</mi><mo>&#x0002C;</mo><mspace width="2em" /><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mi>B</mi><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002C;</mo><mspace width="2em" /><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mi>P</mi><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002E;</mo></mrow></math>
+
+<p>由于 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math> 违反 原式，整数性给出</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>B</mi><mo>&#x0002B;</mo><mi>P</mi><mo>&#x0002B;</mo><mi>r</mi><mo>&#x02264;</mo><mn>2</mn><mi>F</mi><mo>&#x02264;</mo><mn>2</mn><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mi>B</mi><mo>&#x0002B;</mo><mi>P</mi><mo>&#x0002B;</mo><mn>2</mn><mo>&#x0002E;</mo></mrow></math>
+
+<p>所以 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003D;</mo><mn>2</mn></mrow></math>，而且上式处处取等号。特别地，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>F</mi></mrow></math>，两个分支各自也在 原式 中取等号。</p>
+<p>令 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>G</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>G</mi><mo stretchy="false">[</mo><mi>V</mi><mo stretchy="false">&#x00028;</mo><msub><mi>C</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0222A;</mo><mo stretchy="false">&#x0007B;</mo><mi>v</mi><mo stretchy="false">&#x0007D;</mo><mo stretchy="false">]</mo></mrow></math>。由 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>B</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math> 的一个最大诱导二分子图必须含 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math>，并在两个分支中都取到最大值。因此 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo stretchy="false">&#x00028;</mo><msub><mi>G</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>b</mi><mo stretchy="false">&#x00028;</mo><msub><mi>C</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>1</mn></mrow></math>。同样，</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><msub><mi>G</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><msub><mi>C</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002E;</mo></mrow></math>
+
+<p>否则，把 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>G</mi><mi>i</mi></msub></mrow></math> 的路径覆盖与另一个分支的最小路径覆盖合并，就会得到 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mi>P</mi></mrow></math>，与 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math> 矛盾。</p>
+<p>现在对较小连通图 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>G</mi><mi>i</mi></msub></mrow></math> 用 原式，得到</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>2</mn><mi>f</mi><mo stretchy="false">&#x00028;</mo><msub><mi>G</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mi>b</mi><mo stretchy="false">&#x00028;</mo><msub><mi>C</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><msub><mi>C</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>3</mn><mo>&#x0003D;</mo><mn>2</mn><mi>f</mi><mo stretchy="false">&#x00028;</mo><msub><mi>C</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>2</mn><mo>&#x0002E;</mo></mrow></math>
+
+<p>所以可以在两边各取一个含 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math>、大小为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><msub><mi>C</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>1</mn></mrow></math> 的诱导森林。这两个森林只在 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math> 处相交，两边之间没有其他边，故它们的并仍是诱导森林。其顶点数为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math>，与 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>F</mi></mrow></math> 矛盾。于是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math> 没有割点。证毕。</p>
+<p>这个论证只用到了 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math> 的较小连通诱导子图，因此也适用于“最大度数不超过 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn></mrow></math>”这个图类中的最小反例。</p>
+<p>对每个 v，G−v 连通，且 p(G−v)≥p(G)−1，b(G−v)≥b(G)−1。若 f(G−v)=f(G)−1，代入 G−v 的原式即推出 G 的原式，矛盾。故 f(G−v)=f(G)。又 2f(G)≤b(G)+p(G)，与 G−v 的原式比较知 p(G−v)≤p(G)。这段推理也适用于一般最小反例，且当 b(G−v)=b(G) 时必有 p(G−v)=p(G)−1，并有 2f(G−v)=b(G−v)+p(G−v)+1。</p>
+<h3 id="subcubic">定理 2.2　最大度不超过三的连通一般图</h3>
+<p><strong>定理。</strong> 对任意至少有两个顶点的有限简单连通图 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math>，若最大度数 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mn>3</mn></mrow></math>，则 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>1</mn></mrow></math>。</p>
+<p><strong>证明。</strong> 由引理 2.1，只需处理二连通图。设 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x0007C;</mo><mi>V</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x0007C;</mo><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></math>，并记</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C4;</mi><mo>&#x0003D;</mo><mi>n</mi><mo>&#x02212;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mi>o</mi><mo>&#x0003D;</mo><mi>n</mi><mo>&#x02212;</mo><mi>b</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mi>&#x02113;</mi><mo>&#x0003D;</mo><mi>n</mi><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math>
+
+<p>其中 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi></mrow></math> 是破坏所有圈最少要删的顶点数，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>o</mi></mrow></math> 是破坏所有奇圈最少要删的顶点数。把每一条路径的边数按“顶点数减一”求和，可知 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x02113;</mi></mrow></math> 是覆盖全部顶点的路径集合最多能保留的边数。目标 原式 等价于</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x02113;</mi><mo>&#x0002B;</mo><mi>o</mi><mo>&#x02265;</mo><mn>2</mn><mi>&#x003C4;</mi><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002E;</mo></mrow></math>
+
+<p><strong>第一步，给 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi></mrow></math> 一个上界。</strong> Alon、Mubayi 和 Thomas (2001) 的定理 1.5（<a href="https://web.math.princeton.edu/~nalon/PDFS/amt4.pdf">Alon–Mubayi–Thomas, Theorem 1.5</a>）蕴含，对连通的最大度数为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn></mrow></math> 的图，除 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>K</mi><mn>4</mn></msub></mrow></math> 外有 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mi>&#x003C4;</mi><mo>&#x02264;</mo><mi>e</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math>；若图是二分图，则有更强的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mi>&#x003C4;</mi><mo>&#x02264;</mo><mi>e</mi></mrow></math>。非二分图满足 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>o</mi><mo>&#x02265;</mo><mn>1</mn></mrow></math>，故两种情形统一给出</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>4</mn><mi>&#x003C4;</mi><mo>&#x02264;</mo><mi>e</mi><mo>&#x0002B;</mo><mi>o</mi><mo>&#x0002E;</mo></mrow></math>
+
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>K</mi><mn>4</mn></msub></mrow></math> 有哈密顿路径，前面已经处理。最大度数不超过 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn></mrow></math> 的二连通图是圈，也已处理。</p>
+<p><strong>第二步，直接构造路径覆盖。</strong> 以下可设 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mn>2</mn></mrow></math>。设 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math> 是二度顶点数。因为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math> 二连通，每个顶点的度数都是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn></mrow></math> 或 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn></mrow></math>，从而</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>2</mn><mi>e</mi><mo>&#x0003D;</mo><mn>3</mn><mi>n</mi><mo>&#x02212;</mo><mi>s</mi><mo>&#x0002E;</mo></mrow></math>
+
+<p>把每条内部全是二度顶点、两端为三度顶点的极大路径压缩成一条边，得到三正则多重图 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math>。二连通性保证 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math> 没有桥和自环，允许出现平行边。给 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math> 的每条边赋权，权重等于它所代表的路径的内部顶点数，总权重就是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math>。</p>
+<p>存在一个完美匹配 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math>，其权重 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x02264;</mo><mi>s</mi><mo>&#x0002F;</mo><mn>3</mn></mrow></math>。理由是：在 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math> 的每条边上赋值 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>3</mn></mrow></math>，每个顶点关联的值之和便为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn></mrow></math>；每个奇数顶点集的边割都有奇数条边，而 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math> 无桥，所以这样的边割至少有三条边，其赋值之和至少为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn></mrow></math>。由 Edmonds 的完美匹配多面体定理（<a href="https://doi.org/10.6028/jres.069B.013">Edmonds 原论文，定理 P</a>），这个赋值是若干完美匹配指示向量的凸组合。它们的加权平均权重是 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0002F;</mo><mn>3</mn></mrow></math>，其中至少一个的权重不超过平均值。</p>
+<p>删去 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math> 后，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math> 的每个顶点度数恰为 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn></mrow></math>。把剩余边还原到 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math>，得到 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math> 个顶点不交的圈，共覆盖 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02212;</mo><mi>u</mi></mrow></math> 个顶点。在这些圈中，每个偶圈至少有 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn></mrow></math> 个顶点，每个奇圈至少有 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn></mrow></math> 个顶点。奇圈至多有 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>o</mi></mrow></math> 个，因为任何使图变为二分图的删点集都必须击中每个奇圈。因此</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>4</mn><mi>r</mi><mo>&#x02264;</mo><mi>n</mi><mo>&#x02212;</mo><mi>u</mi><mo>&#x0002B;</mo><mi>o</mi><mo>&#x0002E;</mo></mrow></math>
+
+<p>现在把每个圈断开成一条路径，把剩下的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math> 个顶点暂时各作一条路径，得到 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0002B;</mo><mi>u</mi></mrow></math> 条。这个数至少还能减少一条：</p>
+<ul>
+<li>若 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x02265;</mo><mn>2</mn></mrow></math>，由 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math> 连通，有一条匹配边连接两个不同的圈。把这两个圈分别在连接点处断开，再沿该匹配边所代表的整条路径连接起来，就把两个圈合为一条路径。</li>
+<li>若 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math>，则必有 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math>，否则这个圈已经覆盖全图，与 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mn>2</mn></mrow></math> 矛盾。取一条有内部顶点的匹配边所代表的路径，在它与圈相接的一端断开该圈，便能把至少一个尚未覆盖的顶点接到路径末端。</li>
+</ul>
+<p>所以 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>1</mn><mo>&#x02264;</mo><mi>r</mi><mo>&#x0002B;</mo><mi>u</mi></mrow></math>。结合 圈数界 和 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x02264;</mo><mi>s</mi><mo>&#x0002F;</mo><mn>3</mn></mrow></math>，得到</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>4</mn><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo><mo>&#x02264;</mo><mn>4</mn><mi>r</mi><mo>&#x0002B;</mo><mn>4</mn><mi>u</mi><mo>&#x02264;</mo><mi>n</mi><mo>&#x0002B;</mo><mn>3</mn><mi>u</mi><mo>&#x0002B;</mo><mi>o</mi><mo>&#x02264;</mo><mi>n</mi><mo>&#x0002B;</mo><mi>s</mi><mo>&#x0002B;</mo><mi>o</mi><mo>&#x0002E;</mo></mrow></math>
+
+<p>由 度数恒等式 整理即得</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x02113;</mi><mo>&#x0003D;</mo><mi>n</mi><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>G</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mfrac><mrow><mi>e</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002B;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mi>o</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mo>&#x0002E;</mo></mrow></math>
+
+<p><strong>第三步，合并两个界。</strong> 由 反馈点上界 和 线性森林下界，</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x02113;</mi><mo>&#x0002B;</mo><mi>o</mi><mo>&#x02265;</mo><mfrac><mrow><mi>e</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>3</mn><mi>o</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mo>&#x02265;</mo><mfrac><mrow><mi>e</mi><mo>&#x0002B;</mo><mi>o</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002B;</mo><mn>1</mn><mo>&#x02265;</mo><mn>2</mn><mi>&#x003C4;</mi><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002E;</mo></mrow></math>
+
+<p>这正是 目标不等式。因此，第 40 号猜想对所有最大度数不超过 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn></mrow></math> 的连通图成立。证毕。</p>
+<h3 id="edge-cut">定理 2.3　无非平凡两边割与遗传拼合</h3>
+<p><strong>定理。</strong>顶点数最少的第 40 号反例不存在一个两边割，使两岸均连通且各至少含一条边。这里允许割边共端点，也允许原图有奇圈。该结论同样适用于在二分图中按顶点数取最小反例。</p>
+<p>设 ρ(H)=2f(H)−b(H)−p(H)。三项参数都对不交并可加；一个孤点的 ρ 为零。称 v 是必选点，若每个最大诱导森林都含 v。先设 H 连通、有边、ρ(H)=1，且 H−v 的有边分支都满足原式。若 v 是必选点且 H−v 仍有边，则 f(H−v)=f(H)−1、ρ(H−v)≥1、b(H−v)≥b(H)−1。因此</p>
+<p class="eq">b(H)+p(H)−1=2f(H−v)≥b(H−v)+p(H−v)+1≥b(H)+p(H−v).</p>
+<p>又把 v 单独补成路径给出 p(H−v)≥p(H)−1，故两边相等，H 有把 v 单独成路的最小路径覆盖。若 H−v 无边，H 是以 v 为中心的星；至少有两片叶子时 ρ=2，与假设矛盾。余下的单边图可把 v 用作最小覆盖的端点。综上，必选点总可用作某个最小覆盖的端点。</p>
+<p>现在设两岸为 H₁、H₂。写 F₀=f(H₁)+f(H₂)、B₀=b(H₁)+b(H₂)、P₀=p(H₁)+p(H₂)。有 b(G)≤B₀、p(G)≤P₀。两岸的最大森林合并后至多产生一个圈，因为新圈必须同时使用两条割边，两棵树内的连接路各自唯一。因此 f(G)≥F₀−1。若某岸 ρ≥2，或某对最大森林合并后无圈，则 2f(G)≥b(G)+p(G)+1。余下两岸均有 ρ=1，且任取一对最大森林合并都会成圈。每条割边的每个端点遂在本岸必选，否则可避开该边。任选一条割边，在两岸独立选取以其端点为路径端点的最小覆盖，沿此边合并得 p(G)≤P₀−1。代入 f(G)≥F₀−1 再得原式。最小性保证了各岸以及删点后各有边分支的归纳假设。</p>
+<p>归约也可正向使用。若两张图各自的所有有边连通诱导子图均满足猜想，则用至多两条端点彼此不同的边连接这两张图后，仍有这一性质。对任一有边连通诱导子图，若它在两岸皆连通且用到两条跨边，两岸均有边，直接用上证。其余跨越两岸的情形，把各岸的分支缩成点后得到一棵树。跨边于是全是桥，两岸各分支的最大森林可以无损合并；只要有一个分支含边，其 ρ≥1 已足够。若所有分支都是孤点，原诱导子图是一棵有边的树，自身满足原式。这给出由任意多个已证的遗传图类通过上述操作拼成的图，例如可混用完全图与最大度至多 4 的二分图。</p>
+<h2 id="cuts">3　最大度至多四的二分图</h2>
+<h3 id="flow-cut">引理 3.1　同一个最大 2-匹配与最小割</h3>
+<p>令 X、Y 为二分部，a=|X|≤h=|Y|，D=h−a。取最大度至多 2 的生成子图 F，使其边数 ν 最大且余图的最大度也至多 2。这两项可以同时做到。先用二分图的四边着色取两色作为初始 F。再在容量网络中逐路增广：源到每个 X 点、每个 Y 点到汇的容量为 2，原图边从 X 指向 Y、容量为 1。每次交替翻转一条简单增广路，两个端点的 F 度数各增一，内部点的度数不变，故余图的度数不会增大。整数最大流与增广路定理给出所求 F。令 d=2a−ν，q=n−ν=D+d。F 是圈与路径之并，恰有 q 个路径分支（含孤点）。</p>
+<p>最小割在源侧取原顶点集 A∪C，其中 A⊆X、C⊆Y。令 B=X∖A、Z=Y∖C，I=A∪Z、K=B∪C。选最小割时再使 |A|+|Z| 最小。写 k=|A|−|C|、m=e(A,Z)，由割容量得 ν=2|B|+m+2|C|，即 d=2k−m。A、Z 间的边组成匹配 M：若某点有至少两条这种边，从 A 或 Z 中去掉它，2k−m 不降，却使所取最小割的次级目标严格下降。特别地，|I|=h+k=(n+q+m)/2，|K|=(n−q−m)/2。</p>
+<p>互补松弛可以直接核对。以 e<sub>F</sub> 计 F 中的边，下面四项非负，其和恰为割容量减去 ν，即为零：</p>
+<p class="eq">∑<sub>x∈B</sub>(2−d<sub>F</sub>(x)) + ∑<sub>y∈C</sub>(2−d<sub>F</sub>(y)) + m−e<sub>F</sub>(A,Z) + e<sub>F</sub>(B,C) = 0.</p>
+<p>故 K 中每点的 F 度数为 2，M 的所有边均入 F，B、C 之间没有 F 边。路径的全部端点和孤点均属于 I。在两个块 A∪C、B∪Z 之间，F 只能经过 M；每个穿割圈至少用两条这样的边，所以至多有 ⌊m/2⌋ 个穿割圈。若 d=0，可直接使用平凡最小割 A=C=∅，此时 I=Y、K=X、m=0；其割边也满足上述性质。下文 d=0 固定用这个割。</p>
+<h3 id="forests">引理 3.2　恢复匹配边、选择圈代表与随机森林</h3>
+<p><strong>删点引理。</strong>一片森林中标有 L 个不同顶点，可以删至多 ⌊L/2⌋ 个顶点，使每个剩余分支至多含一个标记。把每棵树定根。若某树含至少两个标记，选子树内至少有两个标记的最深顶点，删去该点。它的每个子树至多含一个标记，已成为合格分支；从根部待处理的部分一次移走了至少两个标记。反复操作即证，也允许被删点本身带标记。</p>
+<p>特别地，两片森林之间有 L 条顶点不交的边需要恢复时，在第一片森林标记这 L 个端点，按引理删点后，各剩余分支至多以一条边接到第二片森林，恢复的边无法成圈。若某条匹配边的第一端在第一片森林本来就是孤点，可以先搁置此边，最后作为叶边恢复。下文两次使用这个结论。</p>
+<h4>第一个森林界：每个独立圈都有代表</h4>
+<p>以 F 的圈作为顶点，若两圈间有原图边就连边，得简单图 J。记 r 为圈数，s 为 J 的独立数，t₆ 为长度至少 6 的圈数；无圈时都取零。在 J 中选 s 个互不邻接的圈。先在 G−M 中保留全部 I，再从每个入选圈取一个 K 点。任一 F 圈至少有两个 K 点作候选：G[I] 只有匹配边，若一个圈至多有一个 K 点，则其余顶点只能构成至多一条匹配边，无法形成简单二分圈。因此这一步也适用于穿割圈。</p>
+<p>每个候选有两条本圈 F 边，到入选圈以外的 I 邻点至多两个；每个这样的 I 点也至多接收两条候选边，因为这些边全在余图。把候选编码为一条边，两端是它的这些外部 I 邻点，不足两端用专属于该候选的不同虚点补足。所得允许平行边而没有自环的多重图最大度至多 2，分支为路或圈，两条平行边算二圈。给 e 条边的路容量 e，给 e 条边的圈容量 e−1，都至少是 e/2。任意 j 个入选圈有至少 2j 条不同候选边，故容纳它们的分支总容量至少 j。由 Hall 定理按容量给各入选圈分配一个分支，再各取该分支内属于本圈的一条候选边，不会选满任何多重图圈。</p>
+<p>把选边细分还原为代表与外部 I 点的关联，删去虚点，仍是森林。入选圈内的 I 点至多邻接本圈的一个代表，添回也保持为森林。不同代表互不邻接。故在 G−M 中，所得诱导图分成位于 A∪C 和 B∪Z 的两片森林。用删点引理恢复全部 m 条匹配边，得到</p>
+<p class="eq">f≥|I|+s−⌊m/2⌋，　2f−n≥q+2s+(m mod 2).　(I)</p>
+<h4>第二个森林界：随机选点后只处理可能成圈的割边</h4>
+<p>仍从 G−M 和整个 I 开始。给 K 一个均匀随机顺序。保留 v∈K 的条件是：没有 K 中比它更早的直接邻点，而且 v 在 I 中的邻点里，至多一个也邻接比 v 更早的 K 点。所保留的点两两不相邻。依序添入时，除至多一个 I 邻点外，其余邻点都是当时的孤点，故得到诱导森林，按两块分为两片。</p>
+<p>固定 v。令 j 为它在 K 中的直接邻点数，H 为通过 I 中间点两步可达的其他 K 顶点数，P 为这 H 点中只与 v 共享一个 I 邻点的个数。直接邻点与两步邻点颜色不同，两组不交。令 T=H+j，则 2H−P≤3(4−j)，因为 v 至多有 4−j 个 I 邻点，每个至多给三条两步路。所以 T≤12，2T−P≤12−j。若 v 早于这 T 点，或仅一个只共享一个邻点的顶点早于 v，就满足保留条件。T=0 时必保留，否则其保留概率 πᵥ 满足</p>
+<p class="eq">πᵥ ≥ 1/(T+1)+P/[T(T+1)] ≥ 1/7.</p>
+<p>最后一项在 T≤6 时由第一项得到；7≤T≤12 时下界至少为 (3T−12)/[T(T+1)]，严格大于 1/7，因为 (T−6)(T−14)&lt;0。若 j&gt;0，则在 T=6 时还有 P≥j，在 T&lt;6 时首项已严格，故所有 j&gt;0 的点都有 πᵥ&gt;1/7。</p>
+<p>若 m&gt;0，在以上已保留的点中，对 v 以概率 1/(7πᵥ) 再保留一次，使其最终入选概率恰为 1/7。删点保持森林。称匹配边 az（a∈A、z∈Z）需要检查，当且仅当 a 有入选的 C 邻点。每个 a 至多有三个 C 邻点，故由并集界，此边需要检查的概率至多 3/7；各点入选事件之间无需独立。记 L 为需要检查的边数，故 E[L]≤3m/7。其他匹配边在 A 端只有孤点可接，最后恢复时都是叶边。对 L 条边使用删点引理，平均至多损失 3m/14 个点。于是</p>
+<p class="eq">f≥|I|+|K|/7−3m/14，　7(2f−n−q)≥n−q+3m.　(II)</p>
+<p>若 m=0、d&gt;0，k&gt;0，A 非空且 |Z|=|B|+D+k&gt;0。两块之间没有 A 到 Z 的边，连通性迫使至少有一条 B 到 C 的边。它的端点满足 j&gt;0。直接使用首次随机选择，即得 f&gt;|I|+|K|/7，亦即 7(2f−n−q)&gt;n−q。所以对一切 d&gt;0，这个严格不等式总成立。</p>
+<h4>两条独立的路径上界与矛盾</h4>
+<p>保留原有 q 条路径。在 J 中取极大匹配，未匹配的圈彼此不邻接，故至少能配对 (r−s)/2 对圈。每对沿一条跨圈边打开并拼接，给出 p−q≤(r+s)/2。另取全部四圈，按原边从 X 到 Y 的方向在四圈间画弧。若一对四圈之间有反向的两条弧，可任选保留其一，底图独立数不变。由 Gallai–Milgram 定理，这些四圈可由至多 s 条顶点不交的有向路覆盖。中间四圈从一个 Y 点进入、从一个 X 点离开，这两个点总可作四圈生成路的两端；首尾四圈只需指定一个端点。还原有向路后，剩余的 t₆ 个长圈各自打开，得 p−q≤s+t₆。两个构造分别提供一个上界，都完整保留 q 条原有路径。<a href="https://acta.bibl.u-szeged.hu/29471/">Gallai–Milgram 原论文</a></p>
+<h3 id="forest-equality">引理 3.3　加权森林界与十四点等号</h3>
+<p>固定二分部 X、Y，|X|=a、|Y|=h。对 X 取均匀随机的顶点顺序。保留整个 Y。对每个 x，若它的邻点中至多一个同时邻接排在 x 前面的某个 X 顶点，则保留 x。依序加入保留的 x 时，它至多接触一个曾经与先前保留顶点相连的 Y 顶点，其他邻点都是孤点；故始终为森林。</p>
+<p>设 x 有 M 个不同的两步可达的其他 X 顶点，其中 P 个与 x 恰有一个共同邻点。至多有 4·3=12 条两步路，所以 2M−P≤12。若 x 早于全部 M 点，或恰有一个这样的点早于 x 且该点属于上述 P 个点，则 x 一定被保留。这两个事件不交。M&gt;0 时概率下界是</p>
+<p class="eq">Pr(x 被保留) ≥ 1/(M+1) + P/[M(M+1)].</p>
+<p>M≤6 时，第一项已至少是 1/7（M=0 时必保留）。7≤M≤12 时，概率至少为 (3M−12)/[M(M+1)]≥1/7，末个不等式等价于 (M−6)(M−14)≤0。期望的线性性给出 f≥h+a/7，故 τ≤6a/7。两侧可交换，所以所有最大度至多 4 的二分图均有 τ≤3n/7。下文的 14 点七点双平面图取等号。</p>
+<p>同一计数也给出按度数的版本。若 x 的度为 j，则 2M−P≤3j 且 M≤3j。对 j=3，M≤4 时第一项至少为 1/5；对 5≤M≤9，(3M−9)/[M(M+1)]≥1/5，因为 (M−5)(M−9)≤0。对 j=2，M≤3 时第一项至少为 1/4；对 4≤M≤6，(3M−6)/[M(M+1)]≥2/7&gt;1/4。度数为 0 或 1 的顶点必被保留。分别以两个色类作为随机排序的一侧，所得两个下界相加。因此若 nⱼ 为 j 度顶点数，则</p>
+<p class="eq">2f−n ≥ W = n₀+n₁+n₂/4+n₃/5+n₄/7.</p>
+<p>若 2f−n=n/7，加权界迫使 G 四正则。两个部各有 n/2 点。在两侧分别排序，任何顶点的保留概率若大于 1/7，就会得到严格的森林界。因此每点都必须有 M=6、P=0：当 M&lt;6 或 7≤M≤12 时上面的下界严格大于 1/7。这六个两步邻点各贡献至少两条两步路，总数恰为 12，故任意相距二的顶点恰有两个共同邻点。</p>
+<p>从一个顶点出发按距离分层。第 i 层的每个点至少有 i 个前一层邻点。对 i=1 显然。对 i≥2，取它的一个前驱 u，再取 u 的至少 i−1 个前驱 w。两步路 w−u−v 各有另一共同邻点 u′，该点必在第 i−1 层。不同的 w 给出不同的 u′，否则 u、u′ 会有 v 和两个 w 共三个共同邻点。归纳得证。图至多有四个非零距离层；数相邻两层间的边，第 i 层大小至多为第 i−1 层大小的 (5−i)/i 倍。由此总阶至多 1+4+6+4+1=16。因 n 是 7 的倍数且为偶数，故 n=14。</p>
+<p>这样的图有哈密顿圈。两部各有七点，每个跨部非边 xy 的度数和至少 8。加上 xy 若产生一个使用这条边的哈密顿圈，去掉 xy 得生成路 x=x₁,y₁,…,x₇,y₇=y。在七个下标中，满足 xyᵢ 为边的集合与满足 xᵢy 为边的集合大小之和至少 8，故有公共下标 i。沿路由 x 至 xᵢ，跳到 y，反向走到 yᵢ，再回 x，即得不使用 xy 的哈密顿圈。从完全二分图倒序撤去补加的非边，便得到原图的哈密顿圈。这一等号论证只用随机序和分层计数。</p>
+<h3 id="degree-four">定理 3.4　全部最大度至多四的连通二分图</h3>
+<p><strong>定理。</strong>设 G 为至少有两个顶点的有限简单连通二分图，最大度 Δ≤4。则 2f(G)≥n+p(G)+1，等价地 ℓ(G)≥2τ(G)+1。全证允许割点、叶子及单点路径。</p>
+<p>设原式失效，则 p≥2f−n，记 w=p−q。由 (I) 有 2s≤w。由两个路径上界分别有 r≥2w−s 和 t₆≥w−s。令 u 为 F 中全部路径的顶点总数，显然 u≥q。数圈顶点得</p>
+<p class="eq">n−u≥4r+2t₆≥10w−6s≥7w.</p>
+<p>若 d&gt;0，第二个森林界却给出 7w≥7(2f−n−q)&gt;n−q≥n−u，矛盾。特别地，试金石 d=1 有 m=2k−1≥1，(II) 已给出至少 3m 的严格差，路径总边数的大小完全不影响证明。</p>
+<p>若 d=0，用上述平凡割，有 q=D、I=Y、K=X。对非四正则连通图，存在 x∈X 度数小于 4 或有度数小于 4 的邻点，因此从 x 通过 Y 出发的两步路至多 11 条。随机估计中该点的 2T−P≤11，故在 T=6 时也有 P≥1，其余 T 已有严格界。又得 7(2f−n−q)&gt;n−q。最后，若 G 四正则，则 D=d=q=u=0，两边估计强迫 p=2f−n=n/7。<a href="#forest-equality">等号引理</a>用两步邻点计数证明此时 n=14 且有哈密顿圈，从而 p=1，与 p=14/7 矛盾。至此主定理在全部情形得证。</p>
+<h3 id="cut-audit">边界例　最小割和最大 2-匹配的选择</h3>
+<p>即使图二连通，m&gt;0 时连通性也不能保证 B、C 之间有边。取 A={a₁,…,a₄}、C={c₁,c₂}、B={b₁,b₂}、Z={z₁,…,z₄}，块内分别取完全二分图 K₄,₂ 与 K₂,₄，块间只加 aᵢzᵢ（i=1,2,3）。删去任一点，两块仍连通且仍有跨边。该割给出 ν≤11；六圈 a₁c₁a₂z₂b₁z₁a₁ 与路径 a₄c₂a₃z₃b₂z₄ 恰用十一条边，余图最大度为 2。于是 d=1、m=3，确有穿割圈，而 B、C 之间没有边。</p>
+<p>这个割也满足所用的次级最小性。三个跨边全取，块内分别给 c₁、c₂ 及 b₁、b₂ 各取两条边。可指定任一 aᵢ 作为唯一 F 度数为 1 的 X 点：指定 a₄ 时四个 A 点各取一条块内边；指定有跨边的 aᵢ 时，该点不取块内边，另两个有跨边的点各取一条，a₄ 取两条。两列各分到两条总能实现。Z 侧独立地同理。因此在任何最小割里，互补松弛都迫使上述四个 A 点全在源侧、四个 Z 点全在汇侧，|A|+|Z| 至少为 8。恢复匹配边的风险也可在本图直接见到：取整个 A∪Z 加 c₁、b₁，去掉匹配是两棵星，恢复任意两条匹配边即出现六圈。</p>
+<p>余图的度数约束在选代表的步骤中有实际作用。取两个不相连的四圈，另加两个 Y 顶点，各邻接这两个圈中的全部四个 X 点。只选四圈的边已经达到 ν=8，因为 X 侧度数之和至多为 8。但若保留全部 Y 并从每圈各选一 X 点，两个代表会与两个新增 Y 点构成四圈。这个例子说明，对任取的最大 2-匹配，独立圈代表引理可能失效。上述增广选法补足了这一假设。</p>
+<h2 id="strong">4　等号条件与度四加强式</h2>
+<h3 id="partition">引理 4.1　多重图森林分拆与六色森林界</h3>
+<p>设 k≥3，连通无自环多重图最大度至多 2k。它能分成 k 个诱导森林，唯一可能的例外为 K₂ₖ₊₁ 和每条边重二的 Kₖ₊₁。平行的两条边算作圈。将 Schweser–Stiebitz 定理 2 的每个坐标取作 2，则严格 2-退化恰为森林。在不可分情形，端块的一个非割点的局部坐标仍全为 2，排除了仅有一、两个非零坐标的 M 型与 C 型。K 型是等重完全图，在该非割点的块内度数已达 2k，块内每个顶点度数相等，割点也无法连到块外。故只有一个块，边重整除 2，得所列两个例外。<a href="https://arxiv.org/pdf/1804.04894#page=8">Schweser–Stiebitz，定理 2</a></p>
+<p><strong>没有生成二因子时的加强式判据。</strong>仍设 G 连通、二分且 Δ≤4。若 2f=n+p+1 且 G 没有生成二因子，则对上述相容最大 2-匹配必有</p>
+<p class="eq">(p−q)+(u−q)+2m+3(m mod 2) ≤ 9，　ℓ=n−p≤51。</p>
+<p>证明时在 K 上构造辅助多重图。任意两点经 G−M 中的一个 I 点有两步路，就为该路加一条边；K 内每条直接原边再加两条平行边。辅助图中对应 v 的度数至多 3(4−j)+2j≤12，j 是其直接 K 邻点数。由<a href="#partition">多重图分拆</a>，每个分支可分成六个诱导森林，唯一可能的例外是等重的 K₁₃ 或 K₇。在这样的分支内，所有 K 点必须使上面的度数估计取等号，即 j=0，每点有四个 I 邻点，每个这样的 I 点又有四个 K 邻点。这些邻点和分支不再接触外部，故由连通性，原图四正则。四正则二分图有生成二因子，与假设矛盾。</p>
+<p>各分支使用相同的六个颜色，均匀选择一种，连同整个 I 保留。K 内有直接边的两点不能同色，经过 I 的圈会投影成辅助图的圈，故在 G−M 中所得仍为分处两块的森林。每个 K 点保留概率是 1/6；每条 M 边在 A 端至多有三个 C 邻点，故不作为叶边直接恢复的概率至多 1/2。用前文的标记删点引理，平均至多损失 m/4 点。因此 6(2f−n−q)≥n−q+2m。记 w=p−q、ε=m mod 2，原式取等号时由 (I) 得 2s≤w+1−ε，而两种拼圈界给出 n−u≥10w−6s≥7w−3+3ε。与 6w+6≥n−q+2m 合并得第一式，再由 ℓ=(n−q)−w≤5w+6−2m≤51 得第二式。</p>
+<p>综上，任意 Δ≤4 的连通二分图只要含有至少 52 条边的生成线性森林，就满足加强式。存在生成二因子时，p≥2 由下文定理 4.3 覆盖；p=1 时 n=ℓ+1≥53，而原随机森林界 2f−n≥n/7 已大于 p+1。</p>
+<h3 id="match-slack">匹配亏缺　Tutte–Berge 恒等式与四圈数</h3>
+<p><strong>加强式。</strong>设 Δ≤4，G 连通且含生成二因子。如果能选一个二因子，其中四圈数至多 p−2，那么在 p≥2 时有 2f≥n+p+2。特别地，只要该二因子至多含一个四圈，对所有阶数都得到加强式。G 的其余边可以产生任意多个四圈。</p>
+<p>先证一个匹配事实。若简单连通图 J 的独立数 s≥2，则其最大匹配留下的未匹配顶点数 xⱼ 至多 s−1。由 Tutte–Berge 公式可选 U 使 xⱼ=odd(J−U)−|U|，其中 odd 表示奇阶分支数。从每个奇分支选一点即是独立集。若 U 非空便有 xⱼ≤s−1；若 U 为空，J 连通给出 xⱼ≤1≤s−1。<a href="https://dwest.web.illinois.edu/pubs/btutgen.pdf#page=2">Tutte–Berge 公式，定理 1.2</a></p>
+<p>设加强式失效。由原式已有 2f−n=p+1。写 z=f−n/2，则 p=2z−1≥3、z≥2。对所取二因子，记 r 为圈数、c 为四圈数、J 为圈的邻接图。J 连通，引理 3.2 给出 s=α(J)≤z。若 s≥2，上一段得 xⱼ≤s−1≤z−1；若 s=1，则 xⱼ≤1≤z−1，因为未匹配点独立。于是 p≤(r+xⱼ)/2≤(r+z−1)/2，故 r≥3z−1。计顶点得 n≥6r−2c≥18z−6−2c。另一方面 n≤14z。若 n=14z，森林界取等号引理给出 n=14、z=1，矛盾，故由偶性 n≤14z−2。合并即得 c≥2z−2=p−1。由于所取二因子任意，等号图的每一个生成二因子都至少含 p−1 个四圈。定理得证。</p>
+<p>还可辨认等号所需的圈邻接结构。设 xⱼ=r−2ν(J)，eⱼ=s−xⱼ、i=z−s、jₚ=(r+xⱼ)/2−p、lₚ=t₆+s−p、gₗ=(n−4r−2t₆)/2，t₆ 为长至少六的圈数。五个数均为非负整数。代入 p=2z−1 得到恒等式 n=14z−10+6i+4eⱼ+8jₚ+2lₚ+2gₗ。因此等号时 6i+4eⱼ+8jₚ+2lₚ+2gₗ≤8。特别地 eⱼ≤2。Tutte–Berge 公式中的 U 满足 |U|≤eⱼ，因为 α(J) 至少是 odd(J−U)。若 s≥2，则 eⱼ≥1，从而 i=jₚ=0。此时代表引理恰取到 f=n/2+s，并且最大匹配拼圈恰好达到 p。只要还有一次可行的合并就排除了等号。</p>
+<p>当 p≥7 时，这个等号结构必有一个大小为一或二的顶点割。事实上 z≥4，i≤1 给出 s≥3，故 i=0、s=z≥4。Tutte–Berge 集合 U 不可能为空，否则 xⱼ≤1 会使 eⱼ=s−xⱼ≥3。又 odd(J−U)=s−eⱼ+|U|≥s−2+|U|，所以 J−U 不连通。记它的各分支独立数为 αᵢ，各分支的最大独立集可合并，故</p>
+<p class="eq">∑<sub>奇阶分支</sub>(αᵢ−1)+∑<sub>偶阶分支</sub>αᵢ ≤ eⱼ−|U| ≤ 1.</p>
+<p>若 |U|=2，剩余分支全是奇阶完全图；若 |U|=1，除至多一个分支外也全是奇阶完全图。这里的奇偶和完全性均指圈邻接图。特别地，只要有一个生成二因子的圈邻接图是三连通的，p≥7 时便有加强式，无须限制原图的顶点数。</p>
+<h3 id="obstacle">引理 4.2　无四圈极小极大公式与唯一的四圈障碍</h3>
+<p>设 m=0，原式取等号，vₖ=|K|=ν/2，z=f−|I|。若禁止四圈分支后 2-匹配的最多边数 ν₀ 严格小于 ν，则 (z,vₖ) 不可能是 z=2 且 9≤vₖ≤12，也不可能是 (3,18)。此引理同时处理有、无生成二因子的情况。</p>
+<p>记 δ₄=ν−ν₀≥1。Király 的公式给出 ν₀=min<sub>U</sub>{2|U|+e(G−U)−c₄(G−U)}，其中 c₄ 只数本身就是四圈的分支。取使 |U| 最大的极小解。若非四圈分支有度数至少二的点，将它移入 U 不增目标，矛盾。因此 G−U 只有 a₀ 个孤点、b₀ 个单边及 c 个四圈。由连通性及给定阶数 U 非空。于是 ν₀=2|U|+b₀+3c，而 ν≤2|U|+b₀+4c，故 c≥δ₄。<a href="https://egres.elte.hu/qp/egresqp-09-04.pdf#page=4">Király，推论 3–5</a></p>
+<p>每个四圈删去一个 Y 点，保留 U 外的其余点。保留的 X 点至多接触一个保留的 Y 点。X 上以共同 Y 邻点数为边重的连通多重图最大度至多十二。它在 U∩X 上的限制是真诱导子图，因为 U 外有四圈。每个非空分支选一个有外邻点的根，按生成树从叶到根排列。每个点至多有十一条边到已着色顶点，因此六种颜色之一与此前同色点之间至多有一条边。各色类诱导森林；最大色类可与保留的 Y 点合并，U 外的 X 点作为叶或孤点添回。交换两色，取较优者。写 L=δ₄+b₀+c，由 a₀+b₀+c−|U|=q+δ₄ 与 n=2vₖ+q 得</p>
+<p class="eq">2z ≥ L+2⌈|U|/12⌉，　2|U|=2vₖ−L−2c。</p>
+<p>z=2 时 L≤2；z=3、vₖ=18 时先有 L≤4、c≤3，故 |U|≥13，又有 L≤2。因此 δ₄=c=1、b₀=0。G−U 是唯一的四圈 Q 与孤点集 I₀。令 u₀=|U|=vₖ−2，则 |I₀|=u₀+q。普通 2-匹配的上界 ν=2u₀+4 取等号，故 Q 的四条边全保留、U 全饱和、U 内部无匹配边，每个 U 点都有两条匹配边到 I₀。</p>
+<p><strong>选回两个或三个点。</strong>在 U 上建无自环多重图 T：每个 I₀ 点给每对 U 邻点贡献一条边，原图在 U 内的每条边再贡献两条平行边。对 v∈U，记 jᵥ 为它在 U 内的原邻点数，kᵥ 为它通向 Q 的边数，则 kᵥ≤2，并且</p>
+<p class="eq">d<sub>T</sub>(v)≤3(4−jᵥ−kᵥ)+2jᵥ≤12，　∑kᵥ≤8。</p>
+<p>若 T[S] 是森林，则 G[I₀∪S] 是森林：内部原边的端点不会同被选入，一个经 I₀ 的圈也会投影成 T[S] 中的圈。如果 ∑<sub>v∈S</sub>kᵥ≤2，可从 Q 删一点，使至多一条通向 S 的边留下。将 Q 剩余的三点路径与森林合并，仍为诱导森林。记 U₀={v∈U:kᵥ=0}。</p>
+<p>等号要求 f=u₀+q+2+z。若选回的 z 个点在多重图 T 中成林，且总共至多两条边到 Q，保留 I₀、所选点和适当的三个 Q 点便多出一点。z=2 时有 7≤u₀≤10。</p>
+<p>称 kᵥ=0 的点为零点。若无零点，则 u₀ 至少七且端口总数至多八，至少六点满足 kᵥ=1。若这些点中找不到可选的一对，每对必须在 T 中以重数至少二相邻，每点度数至少十，却又至多九。若有零点且无法选一对，则每个零点与所有其他点均至少有两条 T 边。因 d<sub>T</sub>≤12，这强迫 u₀=7，每个零点度数恰为十二，jᵥ=0。异色 U 点只能通过直接原边在 T 中相邻，所以 U 全为同色。通向 Q 的边至多四条，因为它们都接向 Q 的同一色类。若有 kᵥ=2 的点，至少四点为零点，它与这些点的重边迫使度数至少八，实际至多六。否则每点 kᵥ≤1，每一对都满足端口限制，找不到可选对就迫使所有点度数至少十二。连通性保证有一点邻接 Q，该点度数至多九，仍矛盾。这排除了 z=2 的候选。</p>
+<p>z=3 时 u₀=16。</p>
+<p>当 u₀=16 时，|U₀|≥8。只须在 T 中选出成林的三点，其中至少两点属于 U₀。若 U₀ 中有不相邻的 v,w，它们合计至多有十二个以重数至少二相邻的点。从其余十四点选一个不在其中的点，即得所需三点。以下假设 U₀ 在 T 的底图中为团。</p>
+<p>异色的 U 点只可能通过原图内部边在 T 中相邻。每个 U 点已有两条边到 I₀，故至多两个异色的 U 邻点。若团 U₀ 有两种颜色，每种至多两点，与 |U₀|≥8 矛盾。设 U₀ 全为 X 色。若有 v∈U 为 Y 色，则 kᵥ≥1，v 至多与 U₀ 中一点相邻。其余至少七个 U₀ 点中必有一对在 T 中恰以一条边相连：否则取其中七点，每点在七点内的度数已为 12，却还接触 U₀ 的第八点。将这对点与 v 合取即可。</p>
+<p>最后若 U 全为 X 色，则它们只能接触 Q 的两个 Y 点，故 ∑kᵥ≤4、|U₀|≥12。连通性保证存在 kᵥ≥1 的 v。此 v 在 T 中度数至多 9，可选与它不相邻的 w∈U₀。每个 U₀ 点在团内已有至少十一条关联边，故至多一个团内邻点与 w 有至少两条边，而且 v 与任一团点之间的边重至多为一。于是有 w′∈U₀ 与 w 恰以一条边相连；v,w,w′ 在 T 中成林。三种情形均可取三个点，得到 u₀+q+3+3=22+q 点的森林，多于等号允许的 21+q 点。引理得证。</p>
+<h3 id="factor-obstructions">定理 4.3　含生成二因子的全阶数加强式</h3>
+<p><strong>定理。</strong>设 G 连通、二分、Δ≤4 且有生成二因子。若 p≥2，则 2f≥n+p+2。</p>
+<p>写 a=n/2。应用<a href="#partition">引理 4.1</a>，令同部两点间的边重为共同邻点数。所得连通多重图 W 的最大度至多 12。分拆定理取六个坐标全为 2，除 K₁₃ 和每边重二的 K₇，均能分成六个诱导森林。端块论证相同：不可分块内非割点的六个坐标均为 2，故端块只能是等重完全图且块内度数已达 12。于是 f≥a+⌈a/6⌉。W=K₁₃ 时原图没有四圈，适用本节的<a href="#match-slack">四圈数判据</a>。W 为每边重二的 K₇ 时原图有十四点且四正则，由<a href="#forest-equality">十四点情形的哈密顿圈证明</a>得 p=1。这两个处理均不需要 Yu 定理。</p>
+<p>假设原式取等号，沿用<a href="#match-slack">匹配亏缺段</a>的 z、s、i、eⱼ、jₚ、lₚ、gₗ，故 p=2z−1≥3。新森林界给出 n≤12z。由恒等式 n=14z−10+6i+4eⱼ+8jₚ+2lₚ+2gₗ，若 s≤1，则 i≥z−1，故 z≤2。若 s≥2，则 eⱼ≥1，故 12z≥14z−6，即 z≤3。z=2 给出 p=3、n≤24。z=3 只可有 n=36、i=jₚ=lₚ=gₗ=0、eⱼ=1，因此 p=5、s=3、xⱼ=2、r=8、t₆=2。每个生成二因子恰由六个四圈与两个六圈组成。在圈邻接图中，Tutte–Berge 集合 U 满足 |U|≤eⱼ=1，且非空（连通图在 U 为空时亏缺至多一）。故删去一个圈顶点后得到恰好三个奇阶完全分支，其阶数只能是 5,1,1 或 3,3,1。</p>
+<p>Király 的无四圈二因子刻画给出独立的结构限制。一个二分图有无四圈的生成二因子，当且仅当对每个 U，G−U 中孤点、单边分支及四圈分支的数量之和至多为 |U|。这里“四圈分支”要求该分支本身就是一个四圈。因此 1-坚韧图满足此条件：非空 U 使余图仍连通时至多计一个分支；U 为空时唯一可能被计入的原图是孤点、单边或四圈，前两者没有二因子，四圈则 p=1。所得无四圈二因子满足前节的短圈判据。故任何剩余等号图还必须有非空 U，使上述三类小分支的总数严格超过 |U|。<a href="https://egres.elte.hu/qp/egresqp-09-04.pdf#page=5">Király，推论 5</a></p>
+<p><strong>把障碍化为一个四圈。</strong>沿用 z=f−n/2。p=3 时每个二因子的圈数 r≥3z−1=5，故 n≥20。n=20 时只能是五个四圈，定向拼圈给出 p≤s≤2。因此只需处理 (p,n)=(3,22),(3,24),(5,36)。以下计数同时处理三种参数。</p>
+<p>余下三组分别给出 (z,vₖ)=(2,11)、(2,12)、(3,18)。没有无四圈的生成二因子便有 ν₀&lt;ν=n。引理 4.2 逐项排除，定理得证。</p>
+<h3 id="positive-cut">等号约束　正的割上匹配与线性森林阈值</h3>
+<p>在同样的 Δ≤4 条件下，若 d&gt;0 且所取最小割有 m≥3，则 2f≥n+p+2。事实上，主定理的等号要求 2f−n=p+1。记 ε 为 m 的奇偶余数，由 (I) 有 2s≤w+1−ε，故 n−u≥10w−6s≥7w−3(1−ε)。由 (II) 又有 7w+7≥n−q+3m。两式合并给出 (u−q)+3m≤10−3ε。对奇数 m≥3 或偶数 m≥4 都不可能。在 d=1 时，原式取等号甚至要求 m=1 且全部路径合计至多四条边。</p>
+<p><strong>定理。</strong>沿用主定理的最小割。若 m≥1，则除单边图外，2f≥n+p+2。特别地，若 d 为奇数，则除单边图外总有这个加强式，因为 m≡d (mod 2)。</p>
+<p>m≥3 已证。余下假设原式取等号。令 z=f−|I|、w=p−q、Eₚ=u−q。由 2|I|=n+q+m 得 w=m+2z−1。若 K 为空，原图是连通匹配，只能是单边。否则取一个 K 点加入 I 就成林：它的 I 邻点同色，分别处于 G[I] 的不同匹配分支。因此 z≥1。正 m 使用非平凡割，d&gt;0，故 q≥1。</p>
+<p>m=1 时，六森林分拆产生两片森林后，唯一的匹配边直接恢复，毫无损失。于是 f≥|I|+|K|/6，即 6(w+1)≥ν+5。由 (I) 有 2s≤w，拼圈计数给出 ν≥n−u≥10w−6s≥7w。两式推出 w≤1，而 w=2z≥2，矛盾。</p>
+<p>m=2 时，上文的 w+Eₚ+2m+3(m mod 2)≤9 给出 w+Eₚ≤5。所以 w=2z+1 只能为 3 或 5。若 w=3，则 z=1、s≤2，故 r≥2w−s≥4、t₆≥w−s≥1。因此 ν≥4r+2t₆≥18，|K|=(ν−2)/2≥8。要排除等号，只须从 K=B∪C 选两点与 I 一道成林。</p>
+<p>若 B、C 有一侧为空，则另外一侧至少八点；每点经 I 至多有十二条两步路，故同侧至多六点与之有两个或更多共同 I 邻点。可选共享至多一个邻点的一对，所得在该块成林，另一块只有孤点，匹配恢复后仍为森林。若 B、C 都非空，分别把邻接所在块两个匹配端点的 K 点称为双邻点。每侧至多有三个双邻点，因为任一匹配端点在本块的度数至多三。不同侧的两个 K 点若无直接边，且并非两者都是双邻点，则它们连同 I 成林：没有直接边时，两块各只有一颗星及孤点，产生圈必须在每一块中都把两条匹配边的端点连通。</p>
+<p>若找不到这样的异侧点对，固定一侧任意点，对侧除其至多两个直接邻点外均须是双邻点，该点本身也须是双邻点，只要对侧超过两点。每个 K 点已有两条 F 边到 I，所以直接邻点确实至多两个。于是两侧分别至多五点；由于总数至少八，各侧至少三点。两侧的每点进而都是双邻点，两侧总共至多六点，矛盾。</p>
+<p>最后设 w=5。此时 Eₚ=0，所有路径都是孤点，且 s≤3、r≥7、t₆≥2、32≤4r+2t₆≤ν≤6(w+1)−4=32。故 r=7、s=3。设圈邻接图 J 的最大匹配留下 xⱼ 个顶点，则 5=w≤(r+xⱼ)/2，且 xⱼ≤s，故 xⱼ=s=3。一般地，若最大匹配留下的顶点数等于独立数 s，Tutte–Berge 公式给出 J 为 s 个奇阶完全图的不交并：在达到公式的集合 U 上，s≥odd(J−U)=xⱼ+|U|，故 U 为空；每个奇分支独立数只能为一，也不可能有偶分支。因此可指定任一圈作未匹配点，并在其余点中保持原匹配数。由于 q≥1 且 G 连通，至少有一条边从孤点通向圈；否则圈和孤点两组之间无边。指定此圈不匹配，把它打开接上该孤点，同时保留所有配对拼圈，得 p≤q+(r+xⱼ)/2−1=q+4，矛盾。这次合并只用了匹配给出的那一个路径覆盖。</p>
+<h3 id="all-four-strong">定理 4.4　全部最大度至多四、p≥2 的连通二分图</h3>
+<p><strong>定理。</strong>每个至少两点的连通简单二分图 G，若 Δ≤4 且 p≥2，则 2f≥n+p+2，即 ℓ≥2τ+2。</p>
+<p>生成二因子的情形已证。现在设没有生成二因子，故 q≥1。反设加强式失效。由主定理和整数性，必有 2f=n+p+1；由正匹配割一节，只须处理 m=0。此时 I 为独立集，每个最大 2-匹配都用满 K 的度数且无 K 内部边。令 vₖ=|K|，则 ν=2vₖ、|I|=vₖ+q。令 z=f−|I|≥1，w=p−q=2z−1。先用主定理选出的余边最大度至多二的最大 2-匹配 F，仍以 Eₚ=u−q 表示路径分支总边数。各非平凡路径在 I、K 之间交替，两个端点都在 I，故 Eₚ 为偶数。六森林分拆给出 vₖ≤6z。</p>
+<p>若 z=1 且 d&gt;0，则 m=0、k&gt;0，两块的 A、Z 都非空；连通性以及它们在各自块内才有邻点，迫使 C、B 也非空。从 B、C 各取一点加入 I，所得是两颗星与孤点并可有一条连接星心的边，故成林，矛盾。若 z=1 且 d=0，取平凡割 K=X、I=Y，有 |X|=vₖ≤6、|Y|=vₖ+q&gt;vₖ、f=|Y|+1。每对行必须有两个共同列；否则这两行可同时加入 Y 成林。对任意至少三行的 S，让 Λ 为至少接触两行的列。保留 S、Λ 外的各列及 Λ 中任一点得到森林，故 |Λ|≥|S|。删一列后二行仍相通，删一行后每个 Λ 列仍接触彼此相通的剩余行，因此 G[S∪Λ] 二连通。由小部超圈定理，当 3≤vₖ≤6 时有一个圈经过所有行；vₖ=2 时由两个共同列直接得到这样的圈。用圈外一列从相邻行打开并延长该圈，其他剩余列各自成路，给出 p≤q，与 w=1 矛盾。vₖ=1 时图是星，由 ν=2 直接得 p=q。<a href="https://arxiv.org/pdf/2006.15730#page=3">Kostochka、Lavrov、Luo、Zirlin，定理 1.6</a></p>
+<h4>把普通最大 2-匹配的等号限制到两组参数</h4>
+<p>设 z≥2。在 F 的圈邻接图 J 中，写 r、s、xⱼ 分别为顶点数、独立数、最大匹配留下的顶点数，t₆ 为 F 的长至少六的圈数。令 i=z−s、eⱼ=s−xⱼ、jₚ=(r+xⱼ)/2−w、lₚ=t₆+s−w、gₗ=(n−u−4r−2t₆)/2。这些量都是非负整数：s≤z 由相容 F 的圈代表引理，两个含 w 的差来自两种独立的拼圈构造。由 n−u=4r+2t₆+2gₗ 和 w=2z−1，代入得</p>
+<p class="eq">2vₖ=Eₚ+14z−10+6i+4eⱼ+8jₚ+2lₚ+2gₗ，　2z+Eₚ+6i+4eⱼ+8jₚ+2lₚ+2gₗ≤10。</p>
+<p>因此 7z−5≤vₖ≤6z，且 z≤5。先考察 z≥3 的情形，此时 i=jₚ=0。若此时 eⱼ=0，则 J 是 z 个奇阶完全图的不交并，且匹配拼圈恰好给出 w 条额外路径。若某一原路径端点邻接某圈，可以在该奇团内指定此圈不匹配，沿这条边再省一路，与 jₚ=0 矛盾。因此所有原路径端点都没有圈邻点。又 Eₚ≤4，所以所有路径的 I 点中至多一个不是端点或孤点（一条四边路有一个内部 I 点，两条二边路则没有）。</p>
+<p>令 H 为全部圈顶点在 G 中的诱导子图。H 有 z 个连通分支，各有生成二因子。保留 F 的 q 条路径说明 p(H)≥w=2z−1&gt;z，所以 H 至少一个分支的路径数≥2。对该分支使用已证的二因子加强式，对其余分支用原式，相加得 2f(H)−|H|−p(H)≥z+1。H 的最大森林可再加入所有路径上的 I 点，至多略去上述一个内部点；这些点彼此独立且其余均不邻接 H。路径上的 I 点有 q+Eₚ/2 个，且 n=|H|+q+Eₚ、p≤p(H)+q，故 2f−n−p≥z+1−2≥2，矛盾。仍设 z≥3，若 eⱼ≥1，则计数式强迫 z=3、eⱼ=1、Eₚ=i=jₚ=lₚ=gₗ=0、vₖ=18。至此等号只余 z=2、9≤vₖ≤12，或 z=3、vₖ=18。</p>
+<h4>无四圈最大 2-匹配的边数必须减少</h4>
+<p>令 ν₀ 为禁止四圈分支的 2-匹配的最大边数。先设 ν₀=ν，取这样的最优 F₀。它仍用满 K，圈与路径交替经过 I、K，但不假设其余图最大度至多二。设其圈数 r₀，每圈至少有六点。q 条路径各至少一点，所以 2z−1=w≤r₀≤⌊ν/6⌋≤2z。</p>
+<p>若 r₀=2z−1，则仅把圈逐个打开已经是最小路径覆盖，故不同圈间无边，任何圈也不邻接路径端点或孤点，否则可以少一路。从每圈选一个 K 代表。此时所有圈外、与候选相邻的 I 点必为路径内部点，已用两条 F₀ 边，故至多两条边能接触圈上候选；候选本身也已用两条圈边。因而主定理的容量 Hall 选择完全适用：每圈至少三个候选，每个候选至多两个圈外 I 邻点，辅助多重图最大度至多二。于是 |I|+r₀ 点成林，而 r₀=2z−1&gt;z，矛盾。</p>
+<p>若 r₀=2z，则 vₖ=6z，所有圈都是六圈，所有路径都是孤点。把各圈和孤点缩成点，以原图的跨分支边相连。这个连通简单图中不可能有两条不相交的边，因为每个圈可在指定点打开，两次合并会使 p≤q+r₀−2。它有至少五个顶点，故是星：相交的两条边给出一个共同端点，若另一边避开它，只能封成三角形，三角形再也接不进第四点而保持匹配数一。若中心是圈，从每个叶圈选一个 K 代表；叶圈不接孤点且互不相邻，圈外 I 邻点均在中心圈上，故与上段相同的 Hall 选择给出至少 r₀−1 个代表。若中心是孤点，每个叶圈任选一个 K 代表即可，各星至多在中心孤点汇合，仍成林。两种情况均有 f≥|I|+r₀−1&gt;|I|+z，矛盾。</p>
+<p>于是 ν₀&lt;ν，两组仅剩的参数均由引理 4.2 排除。该论证也处理 ℓ≤51，且对阶数没有限制。</p>
+<h3 id="delete-one">推论 4.5　无二因子的 p=1 边界及向非二分图提升</h3>
+<p>设 H 是连通二分图，Δ(H)≤4，并且 2f(H)=|H|+2。除单边图外，H 有哈密顿圈。事实上，若两部大小为 a≤h，则 f(H)≥h+1，等号假设强迫 a=h 且 f=a+1。由 2f−2a≥2a/7 得 a≤7。对 a=7，加权界取等号，由十四点等号引理直接得到哈密顿圈。a=2 时，若缺边，四点全图就是森林，与 f=3 矛盾。</p>
+<p>对 3≤a≤6，任意两行至少有两个共同邻点，否则这两行与全部列就给出 a+2 点森林。若 S 是 s≥3 行组成的集合，令 Λ 为至少有两个 S 邻点的列。保留 S、Λ 外的各列及 Λ 中任一列，得 a+s−|Λ|+1 点森林，故 |Λ|≥s。S∪Λ 诱导的图删一列后二行仍有共同邻点，删一行后每列仍有行邻点，余下的行相互连通，故该图二连通。小二分部的超圈定理给出经过全部行的圈，两部等大，所求即证。<a href="https://www.combinatorics.org/ojs/index.php/eljc/article/view/v28i1p2">Kostochka、Lavrov、Luo、Zirlin 的超圈定理</a></p>
+<p>无生成二因子且 p=1 时，若加强式失效，定理 3.4 给出 2f=n+2。刚证的等号分类迫使 G=K₂ 或有哈密顿圈，而哈密顿圈本身是生成二因子。因此无生成二因子的连通 Δ≤4 二分图中，只有单边图达不到加强式。特别包含 ℓ≥52 或 m≥3 的情形。</p>
+<p><strong>非二分推论。</strong>设连通非二分图 G 有一个最大诱导二分子图 H，Δ(H)≤4，且 S=V(G)∖V(H) 在 G 中可由一条以 S 为顶点集的路径覆盖。则 G 满足第 40 号猜想。特别地，只要删去一点就能得到最大度至多 4 的二分图即成立，所得图可不连通。若最小奇圈顶点横截集是一对相邻顶点且删去后最大度至多 4，也满足原式。</p>
+<p>由最大性有 b(G)=|H|，且每个 S 点都邻接 H，否则可将该点作为孤点加入 H。H 至少有一个含边分支，否则任意 S 点加入独立集 H 仍诱导二分图。设 ρ(H)=2f(H)−|H|−p(H)。对各分支用二分主定理，每个含边分支贡献至少一，孤点贡献零。若 ρ(H)≥2，用 f(G)≥f(H)、p(G)≤p(H)+1 即可。若 ρ(H)=1，恰有一个含边分支。它的路径数由完整加强式必为一，它又是上文所证的单边或有哈密顿圈的紧图。因此 H 的每个顶点均可成为某个最小路径覆盖的端点，孤点亦然。取 S 的生成路径的一个端点，沿一条边接入 H 的相应端点，得 p(G)≤p(H)，再代入即证。</p>
+<h2 id="beyond">5　长圈、较大围长与单侧度数条件</h2>
+<h3 id="long-components">定理 5.1　任意最大度数的长圈判据</h3>
+<p><strong>定理。</strong>设 G 为连通二分图，最大度不超过整数 Δ≥3，令 L=Δ(Δ−1)/2、b₀=L+1。若存在一个最大 2-匹配 F，其每个圈分支都至少有 b₀ 个顶点，则 2f≥n+p+1。原图中不属于 F 的边可以形成任意短圈，对余边最大度也无需另设条件。特别地，Δ=5 时只须 F 中的圈分支均至少十二点。</p>
+<p>仍用割的 I、K、m 以及随机顺序。以 j、T、P 表示直接邻点数、与直接邻点合计的冲突点数、只共享一个 I 邻点的两步点数，定义均同主定理。计数得 2T−P≤(Δ−j)(Δ−1)+2j≤2L，且 T≤2L。对 T≤L，最早被取到的概率已至少为 1/b₀。对 L&lt;T≤2L，可容许唯一较早点是上述 P 点之一；概率下界为 (3T−2L)/[T(T+1)]≥1/b₀，末步等价于 (T−L)(T−2L−2)≤0。这个计数允许多个两步路到达同一点。</p>
+<p>将保留概率稀释至 1/b₀。每条匹配边在 A 端的块内邻点至多 Δ−1 个，和主定理相同的森林删点引理给出</p>
+<p class="eq">b₀(2f−n−q) ≥ ν+(b₀−Δ)m，　ν=n−q.</p>
+<p>一般地，若 F 有 r 个圈，b₀r&lt;ν+(b₀−Δ)m 就已足够，因为 p≤q+r。若每圈至少 b₀ 点，则 b₀r≤n−u≤ν。只须处理等号 b₀r=ν，这要求 u=q，故所有路径分支都是孤点。若至少有两个分支，连通性给出跨分支的边：孤点和打开的圈都可把任一指定顶点作为端点，故一次合并给出 p≤q+r−1，取整即证。只有一个分支时必有哈密顿路，原式亦成立。</p>
+<h3 id="degree-five">定理 5.2　最大度至多五且围长至少八</h3>
+<p><strong>定理。</strong>若连通二分图 G 的最大度至多 5，且没有四圈和六圈，则 2f≥n+p+1。图可有叶子、割点及不相等的二分部。更一般地，原图没有四圈时，只须能选到一个余边最大度至多 3 的最大 2-匹配，使其圈分支均至少八点。另在第 7 节用 Yu 定理处理有生成三因子、允许六圈的无四圈图。</p>
+<h4>没有四圈时的随机森林</h4>
+<p>沿用主定理的割记号。取一个最大 2-匹配 F，使余边的最大度至多 3：先由二分图五边着色取两种颜色，再用相同的增广路过程。割容量等式、匹配 M 以及 I、K 的大小完全相同。d=0 时仍可取平凡割。在 G−M 中保留整个 I，按主定理的随机顺序规则从 K 取点，得到分处两个块的诱导森林。</p>
+<p>对 v∈K 令 j 为直接的 K 邻点数。经每个 I 邻点到达的其他 K 点构成一组，各组两两不交，否则会出现四圈。直接的 j 个 K 邻点与各组也不交，因为颜色不同。v 被保留恰当且仅当它早于全部 j 个直接邻点，且早于除至多一组之外的所有组员。至多有 5−j 组，每组至多四点。把缺少的组或组员用各自不同的虚点补齐，随机顺序在原顶点上的限制仍均匀，而保留条件只会变严。</p>
+<p>F 在 K 中每点用两条边到 I，故 j≤3。对补齐后的 5−j 个事件（只允许指定的一组在 v 前面），任意至少两个事件的交都是 v 早于全部相关点的事件。取并集，得到以下逐点概率下界：</p>
+<p class="eq">Qⱼ = (5−j)/(1+j+4(4−j)) − (4−j)/(1+j+4(5−j)).</p>
+<p>j=0,1,2,3 时分别为 37/357、5/42、23/165、1/6，均严格大于 1/10。若 m=0，直接求期望得 2f−n−q&gt;(n−q)/10；这里 K 非空，因为图至少有一条边、ν&gt;0 且 m=0。若 m&gt;0，将各顶点的入选概率统一稀释为 1/10。每个匹配端点 a∈A 至多有四个 C 邻点，故每条匹配边需要检查的概率至多 4/10。用主定理的删点引理，平均至多损失 m/5 个顶点。因此</p>
+<p class="eq">f≥|I|+|K|/10−m/5，　10(2f−n−q)≥n−q+5m.　(III)</p>
+<h4>允许舍去部分独立圈的代表</h4>
+<p>以下只需原图没有四圈、所取 F 的各圈均至少八点，以 J、r、s 分别记圈邻接图、F 的圈数及 J 的独立数。最大独立族中，穿越两个块的圈至多 ⌊m/2⌋ 个，因为每个穿割圈至少用两条 M 边。只保留其余的 s₀ 个圈，故 s₀≥s−m/2。每个这样的圈都位于一个块内，其顶点在 I、K 间交替，至少有四个 K 点可当代表。</p>
+<p>每圈独立均匀选一个候选，另取这些圈的均匀随机顺序。依次考察所选顶点 v，若 v 至少有两个不同的圈外 I 邻点已邻接较早选出的候选，就弃去 v。这里可以把较早已弃的候选也算入，条件更严。独立圈内的 I 点在最终图中至多邻接本圈的一个代表；其他 I 点在加入保留的代表时，至多一个已与早先的代表相邻。故保留的代表连同整个 I 在 G−M 中仍给出两片森林。</p>
+<p>条件于本圈已选 v。v 有至多三个圈外 I 邻点。任一这类 I 点至多还接触其他独立圈的两个候选，因为这类边全在最大度至多 3 的余图中。v 若被弃，必须有两个不同的圈外邻点分别由两个较早候选接触；同一个候选接触这两个点会与 v 构成四圈。上述见证至多有 3×2×2=12 种。同属另一圈的两个不同候选不能同时当选；来自两个不同圈时，两者都被选中且两圈均排在 v 的圈之前的概率至多 (1/4)²/3=1/48。并集界给出弃去 v 的概率至多 1/4，故保留代表数的期望至少 3s₀/4。恢复 M 时最多删 ⌊m/2⌋ 个点，从而</p>
+<p class="eq">2f−n−q≥ 3s₀/2.　(IV)</p>
+<p>若有反例，令 w=p−q≥2f−n−q。匹配拼圈给出 s≥2w−r；每圈至少八点，故 8r≤n−u≤n−q。由 (III) 得 n−q≤10w−5m，m=0 时为严格不等式。因此 s₀≥s−m/2≥3w/4+m/8。当 m&gt;0 时，(IV) 迫使 w≥9w/8+3m/16，与 w≥0 矛盾。当 m=0 时，s₀&gt;3w/4，同样矛盾。围长至少 8 的结论得证，整段证明只使用割、匹配和随机选择。</p>
+<h3 id="oneside">定理 5.3　一个二分部的最大度数至多三</h3>
+<p>设二分部为 X、Y，对每个 y∈Y 都有 d(y)≤3。则 ℓ≥2τ+1，X 中顶点的度数不限。</p>
+<h4>选择边</h4>
+<p>取按包含关系极小的 S⊆X，使 G−S 为森林。这样的集合存在，因为删除整个 X 即可。令 t=|S|、X₀=X∖S。在 Y 中，把有邻点位于 X₀ 的顶点组成的集合记作 U，其余记作 W。若 t=0，图是一棵至少有一条边的树，结论成立。以下设 t≥1。</p>
+<p>每个 s∈S 在 G−S+s 中都位于一个圈上，否则 S∖{s} 仍可行。圈上与 s 相邻的两个顶点都在 U，因为继续沿圈走一步会到达 X₀。从每个 s 向 U 选两条不同的边，所得子图记为 J。在所有选法中取圈数最少者。每个 u∈U 至少有一个邻点在 X₀，故在 S 中至多有两个邻点。所以 J 有 2t 条边，分支为路径、圈或孤立点。</p>
+<p><strong>圈的刚性。</strong>若 s 位于 J 的圈 C 上，它在 U 中恰有两个邻点，即圈上的两个邻点。否则存在未选边 su′。因为 u′ 在 S 中至多有两个邻点，未选 su′ 意味着 u′ 在 J 中度数至多 1，且 u′ 不在 C 上。删去 s 的一条圈边，改选 su′，就把打开的 C 接到另一个分支，没有产生新圈。矛盾。</p>
+<h4>同一匹配同时控制 ℓ 和 τ</h4>
+<p>构造辅助二分图。一侧是 J 的所有圈，另一侧是 X₀∪W。若后一侧的顶点 z 在原图 G 中与圈 C 的某个顶点相邻，就连 Cz。取最大匹配，记未匹配的圈数为 dₘ。</p>
+<p>对每个已匹配的 C，取原图中从 C 到其匹配点 z 的一条边，删去 C 上一条与该边在圈上的端点关联的圈边，再添入到 z 的边。这样 C 变为带 z 的一条路径，边数不变。所有 z 互异，且原先均在 J 中孤立。每个未匹配的圈删一条边。所得线性森林说明</p>
+<p class="eq">ℓ ≥ 2t−dₘ.　<span id="zh-eq-1">〔单侧路径界〕</span></p>
+<p>若 dₘ&gt;0，Hall 定理的亏缺形式给出一族圈 Q，满足 |Q|−|N(Q)|=dₘ。具体地，从未匹配圈沿交替路搜索，取可达的左侧顶点为 Q。其邻点都已匹配到 Q，每个已匹配的可达圈也由它的匹配点进入，故两侧数目之差正好为 dₘ。</p>
+<p>从反馈点集 S 中放回 Q 各圈的所有 S 顶点，再删除 N(Q)，并在 Q 的每个圈上各删一个 S 顶点。这仍是反馈点集。事实上，放回的 s 只有两个 U 邻点，均在本圈，其 W 邻点都在 N(Q) 中。本圈的 U 顶点已用满两个 S 邻点，它连向 X₀ 的邻点也都在 N(Q) 中。因此各圈与其余保留顶点隔开，而且每个圈均被打断。其余部分属于原森林 G−S。每个圈至少放回了两个 S 顶点，故</p>
+<p class="eq">τ ≤ t−2|Q|+|Q|+|N(Q)| = t−dₘ.　<span id="zh-eq-2">〔单侧反馈界〕</span></p>
+<p>当 dₘ&gt;0，还能多取一条边。任选一个未匹配的圈，在删去其一条边后，令 u 为该边位于 U 的端点。它有邻点 x∈X₀。这个 x 或是孤点，或是另一个已匹配圈打开后的路径端点，故可再加入 ux。结合 <a href="#zh-eq-1">〔单侧路径界〕</a>、<a href="#zh-eq-2">〔单侧反馈界〕</a> 得 ℓ≥2t−dₘ+1≥2τ+dₘ+1≥2τ+2。以下设 dₘ=0。若 τ&lt;t，<a href="#zh-eq-1">〔单侧路径界〕</a> 已给出 ℓ≥2τ+2。只余 τ=t。</p>
+<h4>完美覆盖所有圈后多出的一条边</h4>
+<p>若有 u∈U 在原 J 中度数至多 1，取其任一邻点 x∈X₀。匹配操作没有改变 u 所在分支。x 或者是孤立点，或者是一条由别的圈改成的路径的端点。加入 ux 即得 2t+1 条边的线性森林。</p>
+<p>余下情形中所有 U 顶点在 J 中的度数都是 2。于是 |U|=t，且 S∪U 全由这些圈覆盖。若 W 为空，则删除 Y 中除一个以外的顶点就能破坏所有圈，给出 τ≤|Y|−1=t−1，矛盾。因此 W 非空。每个 w∈W 在连通图中都有 S 邻点，故辅助图中有一条从 W 到某个圈的边。可取覆盖所有圈的匹配，使至少一个圈 C 匹配到 W 中的 w：若原匹配尚未使用 W，用 Cw 替换 C 的匹配边即可。</p>
+<p>设 sw 是这次连接所用的原图边。在 C 上删去一条 su，其中 u∈U，再加 sw。此时 u 是打开的路径的端点。任选与 u 相邻的 x∈X₀。因 C 匹配到 w，x 是孤立点或另一个圈改成的路径的端点。再加 ux，就得到 2t+1 条边。所有情形证毕。</p>
+<p><strong>一侧度数至多 2 时的加强式。</strong>若 p≥2 且 Y 中的顶点度数至多 2，则 ℓ≥2τ+2。可取一个大小为 τ 的反馈点集 S⊆X：把反馈集里的每个 Y 顶点换成它的任一邻点，每个经过该 Y 顶点的圈也经过所换入的邻点，换后仍击中所有圈，故基数保持最小。用定理 5.3的记号，从每个 s 选两个 U 邻点。这些邻点均不被别的 s 选中，得到互不相交的 τ 个二边星。若 |X₀|≥2，从两个不同的 X₀ 顶点各加一条关联边。若两边到达同一个 Y 顶点，该点的度数已被这两个 X₀ 邻点用满，原先没有被选中。故所得子图仍是线性森林，已有 2τ+2 条边。</p>
+<p>若 |X₀|=1，令 a=|X|，则 τ=a−1。对 a≥2，X 中每对顶点必须有至少两个共同的 Y 邻点，否则保留这两点和全部 Y 便得到更大的诱导森林。若 a≥3，循环排列所有 X 顶点，为每对相继的点选一个共同 Y 邻点，得到通过全部 X 的圈。由于度数上界 2，不同点对使用的 Y 顶点一定不同，且尚有未选的共同邻点。若 a=2，可直接从两个共同邻点得到四圈；若没有任何额外 Y 顶点，就有 p=1。故两种情况下都有剩余 Y 顶点邻接圈上的 X，在这个邻接点打开圈并接出一条边，即得 2a=2τ+2 条边的路径。若 a=1，图是一颗星，p≥2 时有二边路径，亦成立。</p>
+<h2 id="small">6　反馈点数与最大线性森林的边数</h2>
+<h3 id="order">引理 6.1　最小反例的阶数与跨部非边的度数和</h3>
+<p><strong>消除单点路径。</strong>设 G 连通且对每个 v 均有 p(G−v)≤p(G)。在所有最小路径覆盖中选单点路径最少的一个。若尚有一个单点 z，则 z 的每个邻点都位于一条三点路径的中间。邻点若是端点就可合并两路，若在至少四点的路径内部，就能切断它通向较长一侧的边，接入 z，所得两条路径都至少两点，减少单点数。若 w 为三点路径的中点，可用 z 替换 w 的任一端点，把该端点变成新的单点。</p>
+<p>从原覆盖的所有单点开始反复做可达性搜索。每遇到一个新的三点路径中点，就把它记入 W，并把原路径的两个端点记入 A。A 还包括原来的单点。每个这样到达的端点都可沿搜索树的前驱链实际变成单点：依次交换端点，每个中点只经过一次，尚未经过的三点路径保持原状。已改动的路径仍是三点路径且中点未变。因此 A 中每点的所有邻点都在 W。反之，原覆盖中每个 W 顶点恰用两条边，A∪W 内这些边以外的原图边也都接触 W。</p>
+<p>令 R=G−(A∪W)。原覆盖在 R 上必为最优，故 ℓ(G)=2|W|+ℓ(R)。W 非空，因为 G 连通且有边。对任一 w∈W，G−w 的线性森林在 R 以外至多保留 2(|W|−1) 条边。因此 ℓ(G−w)≤ℓ(G)−2，即 p(G−w)≥p(G)+1，矛盾。这证明某个最小路径覆盖没有单点。</p>
+<p>在这样的最小覆盖中，全部 2p 个端点诱导一个匹配和若干孤点：不同路径的端点不能相邻。因此 f≥2p。一般最小反例满足 2f≤b+p=n−o+p、ℓ+o≤2τ，合并给出 2p≤ℓ−o 以及</p>
+<p class="eq">n ≤ (3ℓ−o)/2 ≤ 3τ−2o，　o=n−b.</p>
+<p><strong>二分反例的加强。</strong>在二分图中，一个内部点加到上述全部端点后仍是森林，因为它在匹配的每条边上至多邻接一端。若没有内部点，连通性早已使两路可合并（p≥2）。故 f≥2p+1。反例应有 n≥3p+2，因而至少一条路径有四个或更多顶点。实际上 f≥2p+2：</p>
+<ol>
+<li>若有端点不相邻的长路径 P（至少四点），在其内部取两个相继的顶点 x、y，加到全部端点上。这里 x、y 颜色不同。所得图若有圈，必须有一条端点匹配边 uv，其中一端接 x、另一端接 y。因为 P 自己的端点不相邻，这条匹配边来自另一条路径 Q 的两个端点（包含 Q 恰是二点路径的情形）。沿 x、Q、y 代替 P 的边 xy，就把 P、Q 合并，违反最小性。</li>
+<li>若有可闭合路径至少六点，从其中取较大色类的三个点及另一侧一点即为四点森林。该路径的任一点都能成为端点，故它不邻接其他路径的端点。这四点连同其他路径的端点给出 2p+2 点。</li>
+<li>其余长路径都是可闭合四点路径。若至少有两条，各取三点，其余路径各取两端。若只有一条，则另有一条路径存在内部点 w，否则所有路径都能把任一顶点变为端点，连通性将允许合并。其余端点加 w 成林，再从该四圈选与 w 至多有一条边相连的三个点，即得所需大小。</li>
+</ol>
+<p>由 2f≤n+p，得到二分最小反例的界</p>
+<p class="eq">n ≥ 3p+4，　n ≤ ⌊(3ℓ−4)/2⌋.</p>
+<p>特别地，若某个 τ≤t 的二分图违反原式，则存在一个 ℓ≤2t、顶点数不超过 3t−2 的二分反例。选择最小反例时固定的是 ℓ 的上界，此后可按前文规则饱和。这个顶点数界只线性依赖 t。</p>
+<p>对固定的 ℓ 上界，先取阶数最小的二分反例，再取其中边数最多者。由于较小图的线性森林可以补孤点，ℓ 对取子图单调不增。引理 2.1 的删点稳定性适用。</p>
+<p>G 中没有一个与整个对侧相邻的点。否则设该点 x 属于 X，a=|X|，b′=|Y|。考察 G−x 的最小覆盖，大小 q 是 p−1 或 p。若 q=p−1，所有端点都在 X，否则把 x 接上仍只需 p−1 条路径。这时交替计数给出 a−1−b′=p−1。若 q=p，至多一条路径有 Y 端点，否则 x 可连接两条路径。故 a−1−b′≥(p−1)−1=p−2。两种情形均给出 a−b′≥p−1。由 f≥a+1 推出 2f≥n+p+1，矛盾。交换 X、Y 同理。</p>
+<p>对任何跨部非边 xy，加边使 p 恰减 1。若 p 不变，加边后的 ℓ 不变，b=n 不变，f 不会增大，所以得到边数更多的同类反例；而去掉新增边最多把一条路径分成两条。</p>
+<h4>端点给出的度数和界</h4>
+<p>把 G+xy 中的最小覆盖沿 xy 切开，得到 G 的最小覆盖，其中 x、y 是不同路径的端点。最小覆盖中，不同路径的端点间没有边。在第三条有 k 个顶点的路径上，x、y 的邻点只能位于内部，且不能连续。同一顶点的邻点因二分性不能连续；若两者的邻点连续，切去中间边并接向 x、y，就把三条路径变成两条。因此这条路径对 d(x)+d(y) 的贡献至多 ⌊(k−1)/2⌋。</p>
+<p>从 x 开始把其所在路径顺序记为 x=v₁,…,vₖ。每对 (v₂ᵢ₋₁,v₂ᵢ) 至多贡献 1。否则 y 邻接奇数位置，x 邻接偶数位置，通过边 xv₂ᵢ 翻转路径前段可使 v₂ᵢ₋₁ 成为端点，再接向 y 就减少了路径数。第一对同时贡献会要求 xy 已存在；若有剩余的奇数位置末端，也不能邻接 y。故贡献至多 ⌊k/2⌋。含 y 的路径同理。二分性保证两个邻集不交。按每条路径的 k−1 条边求和，得到</p>
+<p class="eq">d(x)+d(y) ≤ ⌊(ℓ+2)/2⌋.　<span id="zh-eq-3">〔非边度数和〕</span></p>
+<h3 id="eight">定理 6.2　二分图中 ℓ≤17 或 τ≤8</h3>
+<p>先处理 ℓ≤11。由非边度数和界、最小度至少二且每点有跨部非邻点，此时 Δ≤4，与定理 3.4 矛盾。以下分两步将 ℓ 上界提升至 17。</p>
+<p>我们证明 ℓ≤15 的二分图均满足猜想。若有反例，在此类中先令 n 最小，再令边数最多。前文所有最小性归约都适用，因为它们只需固定 ℓ 的上界。记二分部 X、Y 的大小为 a≤h，跨部非边的度数和上界为 c=⌊(ℓ+2)/2⌋，最大度数上界为 D=c−2。反例有 τ≥⌈ℓ/2⌉，a≥τ+1。</p>
+<p>若 a=⌈ℓ/2⌉+1，则 f=h+1。同侧任意两点至少有两个共同邻点，否则保留这两点和整个对侧即可得 h+2 点的森林。取 X 的最小度数 j。每个 Y 顶点都漏掉一个 X 顶点，故其度数至多 c−j。数从一个 j 度点出发且到达其他 X 顶点的两步路，得到 2(a−1)≤j(c−j−1)≤⌊(c−1)²/4⌋。当 ℓ 依次取 12、13、14、15 时，这四个必要条件分别为 12≤9、14≤9、14≤12、16≤12，均矛盾。</p>
+<p>再用 n≤⌊(3ℓ−4)/2⌋。ℓ=12 时只剩 (a,h)=(8,8)，ℓ=13 时无解，ℓ=14 时只剩 (9,9)、(9,10)，ℓ=15 时只剩 (10,10)。它们分别有 D=5、6、6、6，且都满足 f≤h+2。</p>
+<h4>从诱导森林得到一个流条件</h4>
+<p>希望选边使 X 中每点选两条，Y 中每点至多选两条。源到各 x 的容量为 2，每条 xy 的容量为 1，各 y 到汇的容量为 2。取整最大流和最小割定理说明，这种选法存在当且仅当对每个 S⊆X 有</p>
+<p class="eq">2|S| ≤ ∑<sub>y∈Y</sub> min(2, |N(y)∩S|).　<span id="zh-eq-4">〔行容量条件〕</span></p>
+<p>假设某个 S 违反 <a href="#zh-eq-4">〔行容量条件〕</a>。记 s=|S|，Λ 为在 S 中至少有两个邻点的 Y 顶点集，λ=|Λ|，b₁ 为在 S 中恰有一个邻点的 Y 顶点数。因为最小度至少 2 且 h≥a，S 非空且不同于 X；λ=0 时右侧就是 S 的度数和，故 λ≥1。保留 S、Y∖Λ 和 Λ 中任一点可得诱导森林。因此 f≥h+s−λ+1，在 f≤h+2 的条件下有 λ≥s−1。又 2λ+b₁&lt;2s，故 λ=s−1 且 b₁≤1。</p>
+<p>若 |N(S)|&lt;s，则独立集 I=S∪(Y∖N(S)) 至少有 h+1 点。加入 X∖S 中任一点及 N(S) 中任一点，所得图是至多用一条边连接两个星的森林，与 f≤h+2 矛盾。因此 b₁=1、|N(S)|=s。设 y 是在 S 中恰有一个邻点 z 的特殊顶点，任取 y′∈N(S)∖{y} 及 x′∈X∖S。此时 |I|=h，I 加入 y、y′、x′ 后必有圈。该圈只能是围绕 z、y、x′、y′ 的四圈，因为 S∖{z} 的顶点只可能邻接 y′，Y∖N(S) 的顶点只可能邻接 x′。</p>
+<p>所以 z 与每个 N(S) 顶点相连，X∖S 与 N(S) 之间也全连。于是 s≤D。S∖{z} 发出至少 2(s−1) 条边，全到 Λ。Λ 每点已经邻接 z 及 X∖S 的全部 a−s 点，故 2(s−1)≤(s−1)(D−1−a+s)，即 s≥a+3−D。Y∖N(S) 的每点至少有两条边去 X∖S，对端已各用 s 条边，从而</p>
+<p class="eq">a+3−D ≤ s ≤ D，　2(h−s) ≤ (a−s)(D−s).　<span id="zh-eq-5">〔容量缺额界〕</span></p>
+<p>对 (8,8,5) 和 (10,10,6)，下界已超过上界。对 (9,9,6)、(9,10,6)，只能 s=6 ，右端为零而左端为正。故四种情形均满足 <a href="#zh-eq-4">〔行容量条件〕</a>。</p>
+<h4>打开圈并合并路径</h4>
+<p>两部相等时所选子图为生成的圈并。有 r 个圈就有 r≤⌊n/4⌋。当 r≥2 时，原图连通，存在连接两圈的边。在两端分别打开一个圈并接上此边，就把两圈合成一路。其余圈各打开一次，得 p≤r−1。若 r=1 则 p=1。在 n=16、18、20 时，这与所需 p=n−ℓ 分别为 4、4、5 矛盾。</p>
+<p>(9,10) 的所选子图恰有一个两端在 Y 的路径分支（允许孤点），其余均是圈。理由是所有 X 度数都是 2，每个路径分支比 X 多一个 Y。若圈至多三个，已经得到四条以内的覆盖。若有四圈，剩余路径至多三点；若两圈之间有边，或路径的端点与圈有边，也可合并得四路以内。否则，孤点路径将与全图断开；三点路径的唯一中点将成为割点，均不可能。因此 p≤4，与 p=19−14=5 矛盾。至此证明 ℓ≤15；有 τ≤7 的反例就有 ℓ≤14，也被排除。</p>
+<p>现在在 ℓ≤17 的反例中取顶点最少、边数最多者。只剩 ℓ=16、17，均有 c=9、D=7。若 ℓ=17，较小部至少 10 点，恰 10 点时 f=h+1，而前述两步路不等式会要求 18≤16。故 a≥11。由 n≤23 只剩 (11,11)、(11,12)，且 f≤h+2。<a href="#zh-eq-5">〔容量缺额界〕</a> 会强迫 s=7 并有 2(h−7)≤0，故 <a href="#zh-eq-4">〔行容量条件〕</a> 成立。平衡情形至多五个圈，合并一次得 p≤4。非平衡情形有一条路径和至多五圈；若恰五圈，剩余路径至多三点。与 (9,10) 的证明相同，找到一次合并，得 p≤5。均与 p=n−17 矛盾。</p>
+<p>ℓ=16 时有 a≥9、n≤22。若 a=9，则 f=h+1，且 16≤j(8−j)≤16。故 X 的最小度为 4，任一四度点 x 的四个邻点均为五度，并且 x 与每个其他 X 顶点恰有两个共同邻点。若另有度数至少 5 的 X 顶点，则由跨部非边度数和至多 9，它必须邻接上述全部四个五度点，矛盾。故 X 全为四度，Y 全为五度。这要求边数 36 是 5 的倍数，矛盾。</p>
+<p>仅剩 (10,10)、(10,11)、(10,12)、(11,11)。前三种有 f≤h+2。由 <a href="#zh-eq-5">〔容量缺额界〕</a>，s=6 或 7；s=6 时 2(h−6)≥8&gt;4，s=7 时右端为零，故 <a href="#zh-eq-4">〔行容量条件〕</a> 成立。取所得生成子图，共有 q=h−10 个端点在 Y 的路径分支和 r≤5 个圈。要证 p≤n−17=q+3。</p>
+<ol>
+<li>若 r≤3，直接打开各圈即可。若 r=4，只需一次合并。若没有圈间边，也没有圈到路径端点的边，则从四个圈各取一个 X 点，连同整个 Y 得森林。理由是路径分支一共至多有两个 X 点，所以其所有路径合计至多有一个内部 Y 点：每条非单点的 Y 到 Y 路径的内部 Y 数比 X 数少一。所取四个点在不同圈的邻域仅可能共享这一个外部 Y，因而不能成圈。这给出 f≥h+4，矛盾。</li>
+<li>若 r=5，五个圈都是四圈，余下 q 个顶点均是孤点路径。把各圈和孤点缩成分支，以原图分支间边构成一个连通简单辅助图。若有两条顶点不交的辅助边，就能分别合并两对分支。否则辅助图必为星：连通、至少四点、任意两边相交的简单图只能是星。中心不能是孤点路径，否则它是割点。星中心是四圈，另有四个叶四圈。</li>
+<li>每个叶四圈都接触中心圈的至少两个不同顶点，否则原图有割点。若两个不同的叶圈分别接触中心圈两个相邻点，沿该中心边打开中心圈，再连接两个打开的叶圈，即可用一路取代三圈。否则各叶圈所接触的中心顶点必为同一对相对顶点：给定某叶的一个接触点，另一叶至少有两个接触点，均须避开其两邻点，故只能是它与其对点，再反向应用此论证。若这些顶点在 X，选各叶一 X 点加整个 Y 得 h+4 点森林。若在 Y，选四个叶圈各一 Y 点加整个 X 得 a+4 点森林；若 q≥1，还可加入一个孤点路径的 Y 点，它只连到中心圈的 X，而这些 X 均未接触已选四个叶 Y 点。对 q≤2，这些森林都超过 h+2。综上总可完成两次合并，或直接由 f 的上界得到矛盾。</li>
+</ol>
+<h4>两部各 11 点时的流缺额</h4>
+<p>在 (11,11) 情形，f≤14，想证 p≤5。令 ν 为度数不超过 2 的生成子图能达到的最大边数，d=22−ν。由 <a href="#zh-eq-4">〔行容量条件〕</a> 所用网络的最小割表达式，</p>
+<p class="eq">d = max {2(|A|−|C|)−e(A,Z) : A⊆X，C⊆Y，Z=Y∖C}.</p>
+<p>取达到最大值且 |A|+|Z| 最小的割。A 与 Z 之间的边组成匹配，因为若端点有两条或更多条这种边，把它从 A 或 Z 去掉会让目标值不降，并使两集合的总大小减一。记 k=|A|−|C|、m=e(A,Z)、B=X∖A。若 d≥3，则 k≥2。B、C 均非空，因为最小度至少 2，且 A、Z 之间只有匹配边，两部等大时 k&gt;0 也保证 A、Z 非空。</p>
+<p>A∪Z 有 11+k 点，诱导匹配加孤点。添加任一 B 点仍为森林，故 k≤2。于是 k=2、m≤1。若 m=0，再加一个 C 点也不会成圈，得到 15 点森林。若 m=1，设唯一匹配边为 zw（z∈A、w∈Z）。任意 b₀∈B 和 c₀∈C 加在 A∪Z 后都必须产生圈，只能是 b₀−w−z−c₀−b₀。这迫使 B 完全连接 C、w 完全连接 B、z 完全连接 C。</p>
+<p>令 u=|B|、v=|C|，则 u+v=9。A∖{z} 有 v+1 个点，至少向 C 发出 2(v+1) 条边。每个 C 点已邻接全部 u 个 B 点和 z，以最大度 7 计，总余量为 v(6−u)，故 u&lt;4。交换两侧得 v&lt;4，与 u+v=9 矛盾。因此 d≤2。</p>
+<p>取一个有 ν 条边的生成子图，它有 r 个圈、恰 d 条路径（含孤点），因为每个路径分支的顶点数比边数多一。r≤5。若 r+d≤5，已经完成。若 d=1、r=5，五个四圈之外只剩一条二点路径，所有分支的任一顶点都可作为打开后的端点，连通性允许一次合并。</p>
+<p>若 d=2、r=4，要作一次合并。若所有圈互不相邻且没有路径端点邻接圈，则两条路径共有至多六点，共至多三个内部点（两条非单点路径时至多两个；有一个孤点时至多三个）。故某色的路径内部点至多一个。保留该整个色类，另从四圈各取一个对侧顶点。各圈所选的点至多共享那个内部邻点，所得图为至少十五点的森林，矛盾。</p>
+<p>若 d=2、r=5，剩下的是不同色的两个孤点。仍使用五个四圈的星形论证。若没有两次合并，则四个叶圈与中心的接触点全在同一色类。在每个叶圈选这种颜色的一个点，加整个另一色类，共十五点且成林，矛盾。这排除了最后一类，证明所有 ℓ≤17 的二分图均满足原式。特别地，反馈点数 τ≤8 的二分图均满足原式，证明不依赖图的枚举。</p>
+<h3 id="general">命题 6.3　一般连通图中 τ≤5</h3>
+<p>这里用到 Ozols 已公开的 n≤11 穷举，本笔记没有重跑这一全库。取 τ≤5 且顶点数最少的反例。删点不会增大 τ，因此割点归约、删点稳定性与 n≤3τ−2o 均适用。二分反例已排除，故 o≥1。有 n≥12，只能 τ=5、o=1 且 n=12 或 13。取使 H=G−v 二分的点 v，则 H 连通、f(H)=n−5、b(H)=n−1，且 2f(H)=b(H)+p(H)+1，故 p(H)=n−10。</p>
+<p>H 的反馈点数为 4，较小一侧至少有五点。仅需排除 H 的三种参数：(5,6)、f=7、p=2；(5,7)、f=8、p=3；(6,6)、f=8、p=3。前两种有 f=h+1，前述诱导森林计数说明对每个 |S|≥2 的行集，λ≥s（若 λ=0，保留 S 和整个 Y 即可）。任意两行至少有两个共同邻点。对 |S|≥3，S∪Λ(S) 诱导二连通图，因为删一列后二行仍有共同邻点，删一行后每列仍能连到其余相互连通的行。由 Kostochka、Lavrov、Luo、Zirlin 的小部超圈定理，存在通过所有五行的圈。取圈外一列，沿它的一条边在圈上打开并延长路径，余列各自成路，可得 p≤h−5，矛盾。<a href="https://www.combinatorics.org/ojs/index.php/eljc/article/view/v28i1p2">期刊论文</a> · <a href="https://doi.org/10.5281/zenodo.21778700">Ozols 的验证记录</a></p>
+<p>最后用反证排除 (6,6)、f≤8、p≥3。保持 p≥3 尽量加入跨部边，f 只会减小。完全二分图有哈密顿路，故尚有非边，而加入任何非边后 p≤2。一次加边至多使 p 减一，故极大图的 p=3、ℓ=9，且每条非边都能用于前述端点换路论证 <a href="#zh-eq-3">〔非边度数和〕</a>，得到 d(x)+d(y)≤5。这个推导只用加边临界性。</p>
+<p>若有全邻点，不妨在 Y 中。再向 Y 加一个全邻点 y₀。对任一 S⊆X，s=|S|≥3，在原图中令 Λ 是有至少两个 S 邻点的列集。Λ 非空。保留 S、Y∖Λ 及 Λ 的任一点可得森林，故 6+s−|Λ|+1≤8，亦即 |Λ|≥s−1。加点后至少有 s 个双邻点。它们连同 S 诱导二连通图，因为有两个全邻列，其他列各至少接触两行。由上述小部定理，扩图有覆盖全部六行的圈。若圈使用 y₀，删去它得一条十一点路，余下一点单独覆盖；若未使用即有原图的哈密顿圈。两种情形均有 p≤2。</p>
+<p>因此两侧均没有全邻点。同一侧不能有两个一度点，否则取整个对侧、这两个叶子及同侧任意第三点就得九点森林。五度点的非邻点至少一度，与非边度数和界矛盾；四度点的两个非邻点都至多一度，也不可能。故最大度至多 3。以 m 为边数，对生成树外的每条边删去一个端点可得反馈点集，故 4≤τ≤m−11，即 m≥15。每部至少有三个三度点，且两侧的三度点之间全连，否则非边的度数和达 6。因此每部恰有三个三度点，这六个顶点形成一个与其余顶点隔离的 K₃,₃，与连通矛盾。这独立证明了原先由 534270 个矩阵检查得到的结论。</p>
+<h2 id="reg">7　正则二分图及五正则剩余阶数</h2>
+<h3 id="regular">命题 7.1　四正则的定量路径界</h3>
+<p>由 Hall 定理取完美匹配 M₀，删去它，得到生成的三正则二分图 H。H 的每个分支都是二连通的。三正则二分图的边可拆成三个完美匹配，任两种颜色的并由圈组成，故无桥。三正则图若有割点，其三个邻边中必有桥。对 m≥10 的分支 Hᵢ，Gexin Yu 在作者公开稿第 2 页的定理 1.1 给出 p(Hᵢ)≤m/10。摘要中的 ⌈m/10⌉ 是 Reed 猜想的表述。正文第 16 页对最小路径覆盖 ℘ 的赋权证明得到 10|℘|≤m，故 p(Hᵢ)≤⌊m/10⌋。这些分支若共有 L 个顶点，其路径数之和至多为 L/10。其余分支只有 6 或 8 个顶点，数量记为 c₆、c₈。六点分支为 K₃,₃，八点分支为 K₄,₄ 减一个完美匹配，二者均有哈密顿圈。八点情形可将被减的匹配编号为 xᵢyᵢ，模 4 取偏移量 1、2 的两组边，便得一个八圈。<a href="https://arxiv.org/pdf/1806.07014#page=2">Yu，定理 1.1</a> · <a href="https://arxiv.org/pdf/1806.07014#page=16">证明末段</a> · <a href="https://doi.org/10.1002/jgt.22219">期刊条目</a></p>
+<p>构造辅助图，顶点是所有六点与八点分支；当 M₀ 在两个分支之间有边时相连。在此图取任一极大匹配，大小记作 k。每个配对用对应的原图边连接两个打开的哈密顿圈，可把两条路径合并为一条。因此 p≤L/10+c₆+c₈−k。</p>
+<p>每个未匹配的六点分支有六条 M₀ 边离开它，因为 K₃,₃ 内部已经完全。这六条边都去大分支或已匹配的小分支，否则违反极大性。这些目标一共至多有 L+16k 个顶点，每个顶点只能接收一条匹配边。已匹配的六点分支至多有 2k 个，故</p>
+<p class="eq">c₆ ≤ 2k+(L+16k)/6.</p>
+<p>代入 n=L+6c₆+8c₈，得到 7p−n≤c₆−c₈−7k−3L/10≤−7k/3−c₈−2L/15。至少一项严格为负。否则只有未作任何配对的六点分支，而每个这样的分支都必须将六条匹配边送往大分支或已匹配分支，矛盾。于是 p&lt;n/7。</p>
+<p>保留误差项还能得到 p≤2n/15。由 c₆ 的上界有 n≤2L+28k+8c₈。于是 n/15≤2L/15+7k/3+c₈，代回上式得 7p−n≤−n/15。对不连通的四正则二分图，分别应用于每个分支并相加，仍有 p≤2n/15。</p>
+<p>任意最大度至多 4 的二分图都满足 p≤2n/15+η/2，其中 η=∑ᵥ(4−d(v))。取原图四份及交换两部标记的原图四份，各组编号模 4。对每个原顶点 v，令 d′=4−d(v)，将正向第 i 份的 v 连到反向第 i、…、i+d′−1 份的 v，d′=0 时不加边。所得简单二分图四正则、有 8n 个顶点，加边总数为 4η。取其最小路径覆盖，删掉所用的跨份边，每删一条至多多出一条路径，得到八份各自的路径覆盖。于是 8p≤16n/15+4η，结论成立。</p>
+<p>若最小度至少 2，则 η=n₃+2n₂。加权森林界与刚证的路径界相减，得到</p>
+<p class="eq">2f−n−p ≥ (4n−186n₃−375n₂)/420.</p>
+<h3 id="regular-five">引理 7.2　正则二分图的三因子分支阶数</h3>
+<p><strong>路径覆盖引理。</strong>设 G 是有限简单的 k 正则二分图，k≥5。它有一个生成三因子，每个连通分支至少有十点。因此 p(G)≤⌊n/10⌋。</p>
+<p>称一个平衡二分图可在异色点间哈密顿连通，若任意指定的一对异色顶点都是某条哈密顿路的端点。Takazawa 的定理 18 取参数 8：当 k≥5 时，有一个生成二因子 F，使每个至多八点、在异色点间哈密顿连通的平衡诱导子图 G[U] 都满足 |E(F[U])|≤|U|−1。这里用的是同一个 F，允许各个 U 重叠。此结论只限制这些 U，不要求 F 的所有圈长都大于八。<a href="https://doi.org/10.4230/LIPIcs.MFCS.2016.87">Takazawa，定理 18</a></p>
+<p>余图 G−E(F) 是 (k−2) 正则二分图，由 Hall 定理有完美匹配 M。取 H=F∪M。若 H 有小于十点的连通分支，其顶点集 U 上的 H 必为 K₃,₃ 或立方体。两图均可在异色点间哈密顿连通。对立方体以三位二进制串标号，由对称性只需从 000 到 001 或 111。两条路分别为 000,010,011,111,110,100,101,001 与 000,001,011,010,110,100,101,111。再加原图边仍保有这些路。可是 F 在此 U 上恰有 |U| 条边，与其选取矛盾。最后 H 的每个分支均无桥且二连通，由 Yu 正文定理 1.1 分支求和即证。<a href="https://arxiv.org/pdf/1806.07014#page=2">Yu，公开稿定理 1.1</a></p>
+<h3 id="square-prob">四圈计数　按一侧顶点的四圈数估计森林</h3>
+<p>设 H 为 G 的生成三正则子图。它的每个连通分支都是二连通三正则二分图（参见四正则一节的三边着色证明）。没有四圈时，每个分支至少有十四点：从任一点的三个邻点出发到达六个不同的同部顶点，连起点每部至少七点。由 Yu 作者公开稿定理 1.1，逐分支相加有 p(G)≤p(H)≤n/10。另一方面两部等大，保留整个 Y、对 X 排序，上面 j=0 的无四圈随机估计给出 2f−n≥37n/357&gt;n/10。取整即得原式。五正则二分图可从五个完美匹配中取三个得到 H。<a href="https://arxiv.org/pdf/1806.07014#page=2">Yu，公开稿定理 1.1</a></p>
+<p><strong>推论。</strong>若 Δ≤5，G 有一个各分支至少十点的生成三正则子图，且原图一个二分部中的每个顶点至多在八个不同的四圈上，则原式成立。特别地，若五正则二分图的一个部中每点至多在两个四圈上，则原式成立，无须再检查三正则分支的阶数。</p>
+<p>以受限色类为 X，保留整个 Y 并随机排序 X。固定 x，仍写 H 为不同两步邻点数、P 为只共享一个邻点的点数。按这一共同邻点把 P 分成大小 P₁,…,P₅ 的至多五组，不足五组用空组补足。被保留的条件是，比 x 早的两步邻点全落在某一个单共享邻点组中，允许为空。任意两组对应事件的交均为 x 早于所有两步邻点，所以保留概率精确等于</p>
+<p class="eq">πₓ=∑ᵢ 1/(H+1−Pᵢ)−4/(H+1).</p>
+<p>这里 H≤20、P≥2H−20。每个共享至少两个邻点的两步点与 x 至少形成一个四圈，故 H−P≤8。当 H≤8，概率至少 1/9；当 9≤H≤11，用 1/(H+1)+P/[H(H+1)] 及 P≥H−8，三种情况均严格大于 1/10。对 12≤H≤20，由倒数函数的凸性和 P≥2H−20，有 πₓ≥25/(25+3H)−4/(H+1)&gt;1/10。最后一个不等式的分子与 −3H²+102H−775 同号；这是凹函数，在 12 和 20 处均为正。对 X 求和得 2f−n&gt;n/10，再逐分支使用 Yu 的界即可。</p>
+<p>五正则图具有生成三正则子图。简单三正则二分图的小于十点的连通分支只能是六点的 K₃,₃ 或八点的立方体。在前者每点位于六个四圈，在后者每点位于三个四圈，均与至多两个的假设矛盾。这也给出明确的剩余条件：五正则二分反例的两个部中都必须有顶点位于至少三个四圈上。</p>
+<p>因此对五正则 G，前一节“一个部每点至多八个四圈”的结论可直接使用，生成三正则子图的分支阶数条件已自动满足。实际上只须有一侧满足 ∑πₓ&gt;|X|/10；这也允许个别点有更多四圈。</p>
+<h3 id="regular-five-order">定理 7.3　五正则二分图的阶数与等号</h3>
+<p><strong>定理。</strong>每个顶点数 n 不能被 20 整除的连通五正则二分图都满足第 40 号猜想。对其余阶数，唯一仍可能失效的参数是 n=20t、p=2t、f=11t，且 t≥2。事实上，n=20 时两部各有十点，任意两个不相邻顶点的度数和均为十，Moon–Moser 的连通二分图哈密顿路定理给出 p=1。<a href="https://doi.org/10.1007/BF02759704">Moon、Moser 原论文</a> · <a href="https://www.combinatorics.org/ojs/index.php/eljc/article/download/v22i1p13/pdf/#page=2">度数和形式的定理 3</a></p>
+<p>设两部为 X、Y，每部 a=n/2 个点。在 X 上构造允许平行边、没有自环的多重图 W，每个 y∈Y 给其五个邻点的每一对各贡献一条边。W 连通且每点度数恰为 20，重数按条计。如果 W[S] 是森林（两条平行边也构成圈），那么 G[S∪Y] 也是森林。事实上，后者的任意圈交替经过互不相同的行和列，每一列给出 W[S] 的一条边，这些边组成圈。</p>
+<p>用 Schweser–Stiebitz 的退化度分拆定理，将十个坐标的允许值全取为 2。严格 2-退化即每个非空子图都有度数至多 1 的点，正是多重图上的森林。定理说明 W 能分成十个诱导森林，例外只能由论文定义中的不可分块经割点粘合而成。逐项核对如下。若有多个块，取端块，其非割点 v 的局部向量仍为 (2,…,2)。只有一个非零坐标的 M 型和只有两个非零坐标的 C 型都不可能。K 型是等重完全多重图，块内各点度数相同；v 在块内的度数已为 20，故该块的割点也不可能再连向块外，矛盾。只有一个块时也只余 K 型：边重 λ 必须整除各坐标 2，且 λ(|X|−1)=20。因此唯一例外是 K₂₁ 和每边重二的 K₁₁。<a href="https://arxiv.org/pdf/1804.04894#page=8">Schweser、Stiebitz，定理 2 及不可分块的定义</a> · <a href="https://doi.org/10.1002/jgt.22575">期刊论文</a></p>
+<p>能分拆时取最大一类，遂有 f≥a+⌈a/10⌉，即 2f−n≥2⌈a/10⌉。上一引理给出 p≤⌊a/5⌋。当 10 不整除 a 时两端严格分开。反之若原式失效且 a=10t，两个不等式都只能取等号，给出定理中的参数。若 W=K₂₁，任何两行只共用一列，原图无四圈，已由前节得到原式。</p>
+<p>若 W 是每边重二的 K₁₁，则十一行中每对恰在十一列中的两列相遇，每列有五行。这是对称 2-(11,5,2) 设计。该设计在同构意义下唯一，可取模 11 的点和集合 {1,3,4,5,9} 的十一种平移为列。对每列 j，取到点 j+1、j+3 的两条边即得一个哈密顿圈，因为走两步使列标号增加或减少 2，而 2 生成整个加法群。因此 p=1，保留整部再加一个异色点已给出原式。<a href="https://doi.org/10.1007/s10623-011-9570-5">Blokhuis、Brouwer，十一点设计的唯一性与循环模型</a></p>
+<p>这个例外也说明为什么森林界不能在一切阶数上提高为 2f−n≥n/10。这里 f 恰为 12。若有十三点森林，记其较小部有 s 点，另一部有 13−s 点，2≤s≤6，称保留的小部点为行。设计两部都满足每对点有两个共同邻点（在循环模型中这是同一个差集计数）。s=2 时两个共同列给出四圈。s=3 时仅删一列；若它没有覆盖三行，则有一对行保留了两个共同列。若覆盖三行，三对行的另外三个共同列两两不同，否则两列共用三行，所以有六圈。s=4,5,6 时，初有 5s 条从保留行发出的边，森林至多留十二条，所删 s−2 列须至少覆盖 5s−12 条。s=4 要求两列各含全部四行；s=5 要求三列中至少两列各含至少四行；s=6 要求四列中至少两列各含全部六行中的五行。三者均迫使两列共有至少三行，矛盾。因此 2f−22=2&lt;22/10，但该图满足猜想。</p>
+<p>对每个分支阶数至少十的生成三因子，把分支记为 Hᵢ、阶数记为 Nᵢ。若在剩余阶数确有反例，则</p>
+<p class="eq">2t=p(G) ≤ ∑ p(Hᵢ) ≤ ∑ ⌊Nᵢ/10⌋ ≤ ∑ Nᵢ/10 = 2t。</p>
+<p>每步均须相等。因此每个 Nᵢ 都是 10 的倍数，且每个分支满足 p(Hᵢ)=Nᵢ/10。这允许三因子只有一个分支。分支多于一个时，余下二因子中的跨分支边若在两岸都接到可作最小覆盖端点的顶点，就能节省一路。现有三因子定理并未给出一般的端点条件。两个十点分支则不能相邻：每个都是两部各五点的三正则图，跨部非边度数和为 6&gt;5，引理 3.3 的闭包论证取五个下标，得哈密顿圈。若两分支有跨边，可从该边的两端打开两个圈、拼成一路，与上式处处取等矛盾。由 t≥2 和 G 连通，每个所述三因子至少有一个分支的阶数不小于二十。</p>
+<h2 id="gap">8　其他推论、复算与开放边界</h2>
+<p><strong>剩余情形的必要条件。</strong>设 Δ(G)≤4 且最小奇圈顶点横截集大小为二。如果连通图 G 违反原猜想，那么对每一最小横截集 {x,y}，x、y 不相邻，H=G−{x,y} 连通，且</p>
+<p class="eq">2f(H)=|H|+p(H)+2，　p(G)=p(H)+2，　f(G)=f(H)。</p>
+<p>此外 x 和 y 各自在 H 的两种颜色中都有邻点，且这些邻点都不能作为 H 任一最小路径覆盖的端点。证明如下。H 为最大诱导二分子图，相邻的 x,y 已由上述路径推论处理。记 ρ=2f(H)−|H|−p(H)≥1。因 p(G)≤p(H)+2，ρ≥3 时已经得到结论。ρ=2 时只有显示式中的参数可能失效；若某个邻点在 H 的某个最小覆盖中可作端点，立刻可少用一路。H 若有孤点，连通性保证它接触 x 或 y；若 H 有至少两个含边分支，则恰为两个、各自 ρ=1，且所有顶点均可作覆盖端点。故 ρ=2 的候选必须有 H 连通。每个外点各接触两种颜色，因为单独加回它就会产生奇圈。</p>
+<p>还须排除 ρ=1。此时只有一个含边分支 C，它是单边或有哈密顿圈的紧图，每部 a 点且 f(C)=a+1。每个外点都须在 C 的两色中各有邻点，否则该点能加入二分图。若 H 另有孤点，不妨该孤点邻接 x，把 x 接上它，独立地把 y 接到 C 的一条生成路的端点，给出 p(G)≤p(H)。以下 H=C，因能先接上 x 而有 p(G)≤2。若 C 的某一侧中，x、y 至多有一个共同邻点，保留该侧和 x,y 即为 a+2 点的森林。否则两侧各至少有两个共同邻点；由 Δ(G)≤4，x,y 都恰接触同样的每侧两个顶点。当 a≥3，从第一侧删去一个共同邻点，加入 x,y 以及第二侧的一个非共同邻点。此时 x,y 在保留的第一侧都只接触同一个点，新加的第二侧点不邻接 x,y，故所得 a+2 点成林。两次森林增益都足以给出原式。余下 a=2 时 C 为四圈，G 为三部各有两点的完全三部图；按三部循环经过六点即有哈密顿路。这样也排除了 ρ=1。</p>
+<h3 id="twomatch">判据　一般度数下的两个匹配与星形拼圈</h3>
+<p>在任意连通二分图中取一个最大匹配 M，再从删去 M 的图中取最大匹配 N。记两匹配大小分别为 k₁、k₂，并令 r 为 M∪N 中交错圈的个数。把这些圈作为顶点，由跨圈边构成辅助图，取其中一个大小为 j 的匹配。若 r−j≤k₁−k₂+1，则 G 满足第 40 号猜想。</p>
+<p>由 König 定理，删去 M 的图有大小 k₂ 的顶点覆盖 K。在 K 之外，原图的诱导子图只有匹配边和孤点。若 K 非空，添回任一 K 中顶点仍成林，因为二分性使它对每条匹配边至多接触一端。故 f≥n−k₂+1。若 K 为空，连通的原图就是一条边，原式直接成立。另一方面，M∪N 有 q=n−k₁−k₂ 个路径分支。沿辅助匹配打开并拼接圈，得 p≤q+r−j。因此 2f−n−p≥k₁−k₂+2−(r−j)，即得结论。特别地，若能选到一个最大匹配 M，使图中没有边交替属于 M 和 E(G)∖M 的圈，则 r=0，便有 2f≥n+p+2，单边图除外。</p>
+<h4>圈的邻接图为星时可不限制原图度数</h4>
+<p>设一个生成二因子有一个长度 2h₀ 的中心圈和 m 个叶圈，各叶圈只与中心圈相邻。将一个叶圈与中心圈打开、拼接，得 p≤m（m≥1）。保留叶圈上的全部 X 点、每个叶圈的一个 Y 点，以及中心圈的一个 X 点。中心 X 点删除后，所取顶点诱导互不相交的星和孤点；中心点在每个叶圈只可能接触唯一的所选 Y 点，故整体仍为森林。计数给出 2f−n≥2m+2−2h₀。所以只要 m≥2h₀−1，原式便成立，叶圈大小和顶点度数均不限。</p>
+<p>若 G 二连通而中心是四圈，则每一种叶圈数都成立。m≥3 已证，m=1 时有哈密顿路。对 m=2，每个叶圈至少接触两个不同的中心顶点。若两叶分别可以接触中心圈的两个相邻顶点，沿该边打开中心圈，接上两个打开的叶圈即得哈密顿路。否则两个接触集合必为同一对对顶点：固定第一叶的一个接触点，第二叶的接触集合只能是该点及其对点，反过来亦然。从两个叶圈各选一个与这对顶点同色的点，加上整个对侧即成林，因为这两点都没有圈外邻点。于是 2f−n≥4，而 p≤2。</p>
+<h3 id="reg-girth">补充　较大围长的正则图</h3>
+<p>设 G 为 d 正则二分图，d≥2，围长 g（最短圈长度）至少为 6。对前文随机顺序的证法可以精确计算保留概率。一个 x 的各个邻点分别对应 d 组同部的两步邻点，各组大小恰为 d−1；两组若相交就有四圈，故这些组不交。保留 x 当且仅当它之前的这些点全部落在某一个组内（允许没有点在它之前）。对指定组，这一事件的概率为 1/[1+(d−1)²]，两组以上事件的交等于所有组均无前驱，概率为 1/[1+d(d−1)]。所以</p>
+<p class="eq">Q(d)=d/[1+(d−1)²]−(d−1)/[1+d(d−1)]，　2f−n≥nQ(d).</p>
+<p>取两个边不交的完美匹配，它们的并是由 r≤n/g 个圈构成的生成子图。若 r=1 则有哈密顿路。若 r≥2，可合并至少两个圈，故 p+1≤r≤n/g。因而只要 gQ(d)≥1，原猜想便成立。比如 d=5 时 Q(5)=37/357，所以所有围长至少 10 的五正则二分图均满足原式。这一计算适用于任意 d。</p>
+<h3 id="extra-cut">归约　割集与二度路径</h3>
+<p>若某个割集 T 满足 p(G)=c(G−T)−|T|≥2，其中 c 是分支数，则对每个 v∈T 都有 p(G−v)≥p(G)+1。理由是每条路径删掉 k 个顶点后至多分成 k+1 段，在 G−v 上使用割集 T∖{v} 即可。这排除了由该割集下界取到 p 的最小反例。若 p=2α−n≥2，删除一个最大独立集外的顶点也同样使独立集给出的路径下界增加 1。</p>
+<p>若一段路径 a−u−v−b 的两个内部顶点均为二度，外端不同且 ab 不是边，把这段压缩为边 ab。此操作保持 τ，也保持最少需要删去以破坏奇圈的顶点数 o=n−b(G)：穿过这一段的圈只是缩短两条边，若删点集选了内部点，可以在缩短图里改删外端 a。反向则直接沿用缩短图的删点集。从缩短图的最大线性森林还原，若 ab 在森林中便增加两条边，否则另加孤立的边 uv，至少增加一条边。因此原图在 ℓ+o≥2τ+1 中的余量比缩短图至少多 1，无法是最小反例。</p>
+<h3 id="examples">复算　指定图与候选反例</h3>
+<p>复算文件包括<a href="../scripts/verify-wowii40-finite.mjs">有限情形的原始检查</a>、<a href="../scripts/check-wowii40.mjs">指定图的检查</a>及两者使用的<a href="../scripts/wowii40-path.mjs">哈密顿路搜索模块</a>。第 6 节对 6×6 情形给出手证。脚本还单独核对两部各有五、六、七点的三正则矩阵样本，并验证哈密顿圈的顶点序列。</p>
+<p><strong>34 顶点的 Thomassen 图。</strong>使用 igraph 的顶点编号，精确计算得到 f=25、b=26、p=2、μ=21。任一条缺失边加入后均有哈密顿路径，共检查 509 条。因此保持 p=2 的加边饱和在这个具体图上一步也不能进行。脚本从原图分别搜索最小反馈点集和最小奇圈横截集，对每个发现的圈逐顶点分支，并用不交圈数剪枝。哈密顿路径搜索对每条非边返回并核对完整的顶点序列。<a href="https://github.com/igraph/igraph/blob/main/src/constructors/famous.c">原始边表</a> · <a href="../scripts/check-wowii40.mjs">完整可复算脚本</a></p>
+<p><strong>二分亚可迹图。</strong>Jooken 预印本定理 6 中的整个构造族均有 μ≥17。它包含十个顶点不交的 D 副本，只有终端与外部相连。取一个完整的二分部，再在每个副本内从对侧选一个非终端顶点。这十个顶点的邻域分别包含于各自副本中，所以所取顶点诱导星森林。两个部等大，故 f≥n/2+10。该图亚可迹，所以 p=2 且 b=n，得到所述余量。此界针对原构造族；对跨副本任意加边后的图，需重新验证邻域条件。<a href="https://arxiv.org/html/2611.23018v1">Jooken，定理 6 及构造</a></p>
+<p><strong>四正则的度数夹逼。</strong>把七点双平面的两个部均标为模 7 的剩余类，x 在对侧的邻点为 x+2、x+4、x+5、x+6。这是 Fano 平面以差集 {0,1,3} 标号后的非关联图。检查全部 16384 个顶点子集，八点诱导森林有 266 个，九点及以上没有，故 τ=6。于是形如 c₂n₂+c₃n₃+c₄n₄ 的齐次线性泛函若对所有二分图介于 2τ 与 ℓ−1 之间，则 c₄≥6/7。但 K₄,₄ 有 ℓ−1=6，迫使 c₄≤3/4。该冲突排除了这一形式的全类统一估计。两个例子都有哈密顿路径，因而这对例子不能用来排除只在 p≥2 临界类上成立的估计。<a href="https://www.cambridge.org/core/books/abs/finite-geometries-and-combinatorics/locally-coheawood-graphs/AD48E72B4E6925BF7A20E71315919596">双平面与 co-Heawood 图</a> · <a href="../scripts/check-wowii40.mjs">逐子集检查</a></p>
+<h3 id="open">开放边界　一般二分图与非二分图</h3>
+<p>最大度至多 4 的连通二分图及其 p≥2 加强式已全部证明。对非二分图，只要某个最大诱导二分子图的最大度至多 4，且其补集中的所有顶点可由一条路径覆盖，即已排除。最大度至多 4 的非二分反例如存在，其最小奇圈顶点横截集的大小必须至少为二，且每个这样的最小集合均不能由一条路径覆盖；大小为二时，两个点必不相邻。</p>
+<p>二分反例必须有 Δ≥5，两个部各有度数至少 4 的点，且 τ≥9、ℓ≥18。若 Δ=5，反例必须含四圈或六圈。没有四圈时，它没有生成三正则子图，而且每个余边最大度至多 3 的最大 2-匹配都含六圈分支。五正则反例只能有 n=20t、p=2t、f=11t，且每个部都至少有一个顶点位于九个不同的四圈上。任意顶点数最少的反例还受到两边割定理的限制。</p>
+<p>任意二分图还可以从上文的最小割得到一个统一的界。设最小度至少 2，|X|=a≤h=|Y|，ν 为最大度数不超过 2 的生成子图的最大边数。如果 ν=2a，删去 X 除一点外的顶点即得 τ≤a−1，故 ν≥2τ+2。若 d=2a−ν&gt;0，同样取最大化 2k−m 且使 |A|+|Z| 最小的割，k=|A|−|C|，m=e(A,Z)，割上 A 与 Z 之间仅有匹配边。B、C 均非空，由最小度以及 h≥a 可知。A∪Z 有 h+k 点，加一个 B 点仍成林；当 m=0 时还可再加一个 C 点。因此 f≥h+k+1，且 m=0 时 f≥h+k+2。代入 ν−2τ=2(f−h−k)+m，得到 m≥1 时 ν−2τ≥2+m，m=0 时 ν−2τ≥4。结论给出所需边数的余富，却仍允许选出的子图有圈。若各圈只能单独打开，每个圈会损失一条边；上述割界未控制圈数随图增大的情形。</p>
+<p>定理 5.3需要每个接触 X₀ 的 Y 顶点在 S 中至多有两个邻点。一个四度顶点可以只有一个 X₀ 邻点，同时接触三个 S 顶点。此时未选边 su′ 的 u′ 可能已被另外两个 S 顶点占满，圈的刚性论证随之失效。要沿此法证明一般二分图，需要处理这类已占满的顶点，并保持匹配亏缺对反馈点集的同一步估计。任意非二分图的提升，以及 p≥2 时的一般加强式，均未在此证明。</p>
+<p><strong>协作分工。</strong>Mio 与张宇共同确定选题与研究路线，统筹证明推进、核验与版本发布；GPT-6.2Astra（AI）完成主要定理推导、最大度四与五正则剩余情形分析及文稿撰写；Gemini Neon（AI）完成独立逐行证明审计、外部文献原文核对、反例检验与策略优化。</p>
+<p><a href="../paper/main.pdf">英文论文与完整书目</a> · <a href="../README.md">版本信息与复现命令</a></p>
+</main></body></html>
