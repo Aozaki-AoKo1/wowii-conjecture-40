@@ -4,7 +4,7 @@ title: "Induced forests and path covers in bounded-degree graphs"
 type: software
 version: "1.0.0"
 authors:
-  - family-names: "Mio"
+  - name: "Mio"
   - given-names: "Yu"
     family-names: "Zhang"
   - name: "GPT-6.2Astra (AI)"
@@ -15,7 +15,7 @@ preferred-citation:
   type: report
   title: "Induced forests and path covers in bounded-degree graphs"
   authors:
-    - family-names: "Mio"
+    - name: "Mio"
     - given-names: "Yu"
       family-names: "Zhang"
     - name: "GPT-6.2Astra (AI)"
@@ -23,9 +23,7 @@ preferred-citation:
   url: "https://github.com/Aozaki-AoKo1/wowii-conjecture-40"
   year: 2026
   version: "1.0.0"
-license:
-  - MIT
-  - CC-BY-4.0
+license: "CC-BY-4.0"
 keywords:
   - graph theory
   - induced forests
