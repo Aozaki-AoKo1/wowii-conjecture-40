@@ -10,7 +10,7 @@ authors:
   - name: "GPT-6.2Astra (AI)"
   - name: "Gemini Neon (AI)"
 repository-code: "https://github.com/Aozaki-AoKo1/wowii-conjecture-40"
-# Add the version DOI after Zenodo registration.
+doi: "10.5281/zenodo.24768385"
 preferred-citation:
   type: report
   title: "Induced forests and path covers in bounded-degree graphs"
@@ -20,6 +20,7 @@ preferred-citation:
       family-names: "Zhang"
     - name: "GPT-6.2Astra (AI)"
     - name: "Gemini Neon (AI)"
+  doi: "10.5281/zenodo.24768385"
   url: "https://github.com/Aozaki-AoKo1/wowii-conjecture-40"
   year: 2026
   version: "1.0.0"

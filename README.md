@@ -3,7 +3,8 @@
 **Written on the Wall II · Graffiti.pc Conjecture 40 · v1.0.0**  
 **Mio · Yu Zhang · GPT-6.2Astra (AI) · Gemini Neon (AI)**  
 Correspondence: [GitHub Issues](https://github.com/Aozaki-AoKo1/wowii-conjecture-40/issues)  
-**Version DOI** — pending Zenodo registration.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24768385.svg)](https://doi.org/10.5281/zenodo.24768385)  
+**Archive DOI:** [`10.5281/zenodo.24768385`](https://doi.org/10.5281/zenodo.24768385) (`v1.0.1`, archival release of `v1.0.0` manuscript) · **Concept DOI (all versions):** [`10.5281/zenodo.24768384`](https://doi.org/10.5281/zenodo.24768384)
 
 For a finite simple connected graph on at least two vertices, let $f$ be the maximum number of vertices in an induced forest, $b$ the corresponding maximum for an induced bipartite subgraph, and $p$ the minimum number of vertex-disjoint paths covering all vertices. A path may consist of one vertex. Conjecture 40 asks whether $2f\ge b+p+1$ always holds. It remains open for unrestricted graphs, including unrestricted bipartite graphs. The official catalogue still lists it as open as of 2 December 2026. [Original problem, p. 23](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=23) · [Formal Conjectures statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture40.lean)
 
@@ -79,7 +80,7 @@ Mio and Yu Zhang formulated the research direction, coordinated the proof develo
 
 The scripts in `scripts/` use the MIT License. The paper, Chinese manuscript, and README use CC BY 4.0. [License terms](LICENSE) · [Citation metadata](CITATION.cff)
 
-Once Zenodo assigns the version DOI for tag `v1.0.0`, it will be added to this README and `CITATION.cff`.
+Zenodo archival record: [10.5281/zenodo.24768385](https://doi.org/10.5281/zenodo.24768385) (tag `v1.0.1`, preserving the `v1.0.0` manuscript and scripts); concept DOI [10.5281/zenodo.24768384](https://doi.org/10.5281/zenodo.24768384) always resolves to the latest version.
 
 ## 中文简介
 
